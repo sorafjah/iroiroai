@@ -225,7 +225,7 @@ const CATEGORIES = [
 ];
 
 let starOnly  = false;
-let newOnly   = false;
+let newOnly   = true;   // 初期表示はNEWタブ
 let hebiOnly  = false;
 let activeCat = 'all';
 let allApps   = [];
@@ -245,14 +245,14 @@ function buildCatButtons() {
 
   // 「すべて」ボタン
   const allBtn = document.createElement('button');
-  allBtn.className = 'cat-btn active';
+  allBtn.className = 'cat-btn' + (newOnly ? '' : ' active');
   allBtn.textContent = 'すべて';
   allBtn.onclick = function(){ setCat('all', this); };
   row.appendChild(allBtn);
 
   // 「NEW」ボタン（すべて と 時計・時間 の間）
   const newBtn = document.createElement('button');
-  newBtn.className = 'cat-btn';
+  newBtn.className = 'cat-btn' + (newOnly ? ' active' : '');
   newBtn.id = 'newCatBtn';
   newBtn.textContent = 'NEW';
   newBtn.onclick = function(){ toggleNewCat(this); };
