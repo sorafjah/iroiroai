@@ -338,6 +338,8 @@ async function loadData() {
       const db = b.date ? new Date(b.date) : new Date(0);
       return db - da;
     });
+    // 7日以内の新着アプリが1件も無いときは、NEWではなく「すべて」を初期表示にする
+    if (newOnly && !allApps.some(a => isNew(a.date))) newOnly = false;
     buildCatButtons();
     render();
   } catch(e) {
