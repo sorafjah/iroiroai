@@ -103,9 +103,17 @@ async function main() {
   const unknownCats = [...new Set(items.filter((a) => !CATEGORIES.includes(a.cat)).map((a) => a.cat))];
   if (unknownCats.length) console.warn('index.html のカテゴリ一覧にないカテゴリ（静的一覧には載せません）:', unknownCats);
 
-  // 件数に数えないカテゴリ（アプリではないもの）
+  // 件数の基準：GitHub Pages（sorafjah.github.io）で公開している自作アプリのみ
+  // （gem・GPTs・外部サイトへのリンク、および「リンク」「そのた・素材」カテゴリは数えない）
   const NOT_APP_CATS = ['リンク', 'そのた・素材'];
-  const appCount = items.filter((a) => !NOT_APP_CATS.includes(a.cat)).length;
+  const isOwnApp = (a) => {
+    try {
+      return new URL(a.url).hostname === 'sorafjah.github.io';
+    } catch {
+      return false;
+    }
+  };
+  const appCount = items.filter((a) => !NOT_APP_CATS.includes(a.cat) && isOwnApp(a)).length;
   const round = appCount >= 100 ? Math.floor(appCount / 100) * 100 : Math.floor(appCount / 10) * 10;
   console.log(`表示対象 ${items.length}件（うちアプリ ${appCount}件 → 「${round}＋」）、非表示 ${raw.length - items.length}件`);
 
