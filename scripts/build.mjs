@@ -104,7 +104,7 @@ async function main() {
   if (unknownCats.length) console.warn('index.html のカテゴリ一覧にないカテゴリ（静的一覧には載せません）:', unknownCats);
 
   const appCount = items.filter((a) => a.cat !== 'リンク').length;
-  const round = appCount >= 100 ? Math.floor(appCount / 50) * 50 : Math.floor(appCount / 10) * 10;
+  const round = appCount >= 100 ? Math.floor(appCount / 100) * 100 : Math.floor(appCount / 10) * 10;
   console.log(`表示対象 ${items.length}件（うちアプリ ${appCount}件 → 「${round}＋」）、非表示 ${raw.length - items.length}件`);
 
   const title = `${SITE_NAME}｜特別支援教育に使える無料の教育アプリ集（${round}本以上）`;
