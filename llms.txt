@@ -1,0 +1,327 @@
+# いろいろAI（AI教育アプリ集）
+
+> 特別支援学級の先生がAIで作った、無料・インストール不要の教育アプリ集。時計・計算・グラフ・理科・国語・社会・ゲームなど、iPadやスマホで使えるアプリを250本以上公開しています。
+
+特別支援教育の現場で、先生が授業用に作った単体のWebアプリを紹介するサイトです。すべて無料で、インストール不要。ブラウザで開くだけで使えます。
+
+- サイト: https://sorafjah.github.io/iroiroai/
+
+## 時計・時間
+
+- [予定のプリント](https://sorafjah.github.io/yotei-print/): 予定と時間を読み取るプリントを作る
+- [電車の乗り降り４：乗り換え](https://sorafjah.github.io/densha-nori4/): 電車に乗ってたら乗り過ごしたり遅延したりする。そのときちゃんと駅員さんに聞いたり、学校などに連絡する練習用。
+- [電車の乗り方２](https://sorafjah.github.io/densha-norikata/): 電車を待つ、電車が来る、乗る、出発する、アニメーション。ピッタリ時刻に出発する。
+- [電車の乗り降り３](https://sorafjah.github.io/densha-nori3/): 急行や逆向きも選べてしまう、電車に乗るときにありがちな間違いも体験できるシミュレーションアプリ。
+- [何時に出る２：みんなで。](https://sorafjah.github.io/nanjinideru2/): 予定の時間に着くためには何時に出たらいいか、到着時刻から出発時刻を逆算するアプリです。ディスプレイなどに表示してみんなで考える用です。
+- [何時に出る？アニメ](https://sorafjah.github.io/nanjini-anime/): 予定の時間に着くためには何時に出たらいいか、到着時刻から出発時刻を逆算するときの様子をアニメーションで見せられます。
+- [時刻表の問題プリント２](https://sorafjah.github.io/nanjininoru-print/): 時刻用を読み取って、最初に乗れる電車はどの時刻かを答えるプリント。
+- [何時に出る？プリント](https://sorafjah.github.io/nanjinideru-print/): 予定の時間に着くためには何時に出たらいいか、到着時刻から出発時刻を逆算するプリントです。時間の逆算という生活に直結する考え方を練習できます。
+- [指で動かせる時計：２つ](https://sorafjah.github.io/temawashi-tokei2/): 針を指で動かして時刻を変えられる２つの時計です。時差を保ったまま連動させられます。デジタル表示のオン・オフも選べます。iPadのタッチ操作に対応。何分前(後)の練習や、海外との時差の勉強などに。
+- [メッセージを出せるタイマー](https://sorafjah.github.io/message-timer/): 途中で応援メッセージを入れられる
+- [時刻表の見かた、電車の乗り方](https://sorafjah.github.io/Jikokuhyou-setumei/): 時刻表の読み方と、電車というものは到着を待ってから乗る、ということをアニメーションで説明するアプリです。
+- [何時に出る？](https://sorafjah.github.io/nanjinideru/): 予定の時間に着くためには何時に出たらいいか、到着時刻から出発時刻を逆算するアプリです。時間の逆算という生活に直結する考え方を練習できます。
+- [電車の乗り降り](https://sorafjah.github.io/densha-nori/): 急行や逆方向の電車も選べてしまう、みょうにリアルな乗り降りシミュレーションアプリです。
+- [何分前何分後のアプリ２](https://sorafjah.github.io/nanpun-maeato2): 時計と何分前(後)を答えるアプリ。時計はマウスまたは指でなぞって動かせる。前か後か、押すといれかえできる。解答はドラムロールで。12時間前後まで対応。左上の歯車で設定画面にいける。
+- [途中経過を知らせるタイマー](https://sorafjah.github.io/tochu-timer/): 途中で止めやすくしたインターバルタイマー。途中経過を音で知らせる。何分何秒ごとや、終わりから何分何秒ごとに音を鳴らすかなどを設定できる。
+- [筋トレ・ストレッチタイマー](https://sorafjah.github.io/interval-timer/): 30秒トレーニングして15秒休憩、のように運動と休憩を交互に繰り返せるインターバルタイマーです。時間やセット数を自由に設定できます。
+- [何分前何分後のプリント作成：ひとつの時刻から](https://sorafjah.github.io/nanpuntatta2/): ◯時◯分の△分後(前)は？のプリントを自動生成できるアプリ。 問題数・分の刻み・出題範囲・前後の切り替え可能。印刷して配布できます。
+- [時間割の問題メーカー](https://sorafjah.github.io/jikanwari/): 架空の時間割と、その読み取り問題を作成・印刷できる。
+- [時計の読み取りプリント作成](https://sorafjah.github.io/tokei-print/): 時計の読み方プリントを自動生成。何時何分か、時計の読み取りプリントを作成できる。1分ごと、5分ごとなど幅を設定できる。
+- [時刻の画像をダウンロードできるアプリ](https://sorafjah.github.io/jikoku-gazou/): 入力した時刻をアナログ時計として表示し、画像でダウンロードできるアプリです。自作教材への差し込みに。
+- [ランダムに時刻を表示するアプリ](https://sorafjah.github.io/jikoku-roulette/): 時刻の範囲と刻み幅を設定して、ランダムな時刻を表示できるアプリです。
+- [遅れてる時計](https://sorafjah.github.io/okretokei/): 針の位置を自由に調整できるアナログ時計。デフォルトで5分遅れ。「あれ〜まだ始まってないぞ？」と言いたいだけのボケ用に、１分で作った。進みすぎもできる。６の下に実は設定の歯車がある。
+- [読解問題３：時刻を含む（gem）](https://gemini.google.com/gem/16sstq2p0r7b_QwSIYiFi1bIMYmx7bNFI?usp=sharing): j時間の読み取りに関するテーマを渡すと何分かかるか・アナログ時計の図ではどれか、などを答える問題を作るgem。HTMLファイルができるので、ダウンロードして開く。とりあえずカラで送信したらなんか問題作ってくれる。
+- [時刻表の問題プリントメーカー](https://sorafjah.github.io/jikokuhyou-gemini/): 時刻表を読み取る練習プリントを自動生成できるアプリです。何時の電車に乗れるかを考える練習に。
+- [何分前何分後のプリント作成：ふたつの時刻から](https://sorafjah.github.io/nanpuntatta/): 二つの時刻から経過時間を求めるプリントを自動生成します。記述・2択・4択、数字の表示/非表示・時計画像表示/非表示をあとからでも切り替えられ、文字や数字も編集可能。生徒に合わせて出題形式を変えられます。
+- [指で動かせる時計](https://sorafjah.github.io/temawashi-tokei/): タッチとドラムロールの数字で時刻をきめられる時計。アプリスマホ・タブレットで指で分針を動かせる時計。デジタルは数字をなぞって設定。時と分が独立して動く。
+- [何分前何分後のアプリ](https://sorafjah.github.io/nanpun-maeato/): 時計を見ながら「何分前・何分後」を答えるアプリです。針を指やマウスで直接なぞって時刻を変更できます。
+
+## 計算
+
+- [お金の計算プリント](https://sorafjah.github.io/okane-print/): お金の計算をするプリントを作る
+- [連立方程式：プリント作成](https://sorafjah.github.io/renritsu/): 連立方程式のプリントを作成するアプリ。 編集もできるし、画像として一括ダウンロードできる。フォントもイイ感じ。 問題ごとの間隔を変えられる。
+- [数と式：プリント作成](https://sorafjah.github.io/sutoshiki/): 「数と式」のプリントを作成するアプリ。正負の数、文字式、累乗、平方根、の問題を作れる。編集もできるし、画像として一括ダウンロードできる。フォントもイイ感じ。
+- [一次方程式：プリント作成](https://sorafjah.github.io/houteishiki): 一次方程式のプリントを作成するアプリ。編集もできるし、画像として一括ダウンロードできる。フォントもイイ感じ。
+- [展開と因数分解：プリント作成](https://sorafjah.github.io/tenkai-insubunkai/): 展開と因数分解のプリントを作成するアプリ。編集もできるし、画像として一括ダウンロードできる。フォントもイイ感じ。
+- [二次方程式：プリント作成](https://sorafjah.github.io/houteishiki2/): 二次方程式のプリントを作成するアプリ。 編集もできるし、画像として一括ダウンロードできる。フォントもイイ感じ。 問題ごとの間隔を変えられる。
+- [買える？買えない？](https://sorafjah.github.io/kaerukana/): 所持金で商品が買えるかどうかを判定する練習アプリです。金額比較の練習にもなります。
+- [ひっ算シャトルラン２](https://sorafjah.github.io/hissan-shuttle2/): 数字を選んで筆算を解く反復練習アプリです。解くたびにテンポが早くなり、スワイプ入力にも対応しています。
+- [おち算：計算する落ちゲー](https://sorafjah.github.io/ochizan/): 落ちてくる計算問題にタップで答える、テンポの良い計算ゲームです。数字の範囲も細かく設定できます。
+- [ひっ算プリントを作るアプリ](https://sorafjah.github.io/hissan/): たし算・ひき算の筆算プリントを自動生成できるアプリです。繰り上がり・繰り下がりの有無も設定できます。
+- [おでかけしてお金を支払う練習アプリ](https://sorafjah.github.io/asobigo/): 電車やカラオケ、ファミレスなどにでかけてお金を使うシミュレーションアプリです。予算内でやりくりする感覚を練習できます。
+- [お金がいくらあるか数えるプリントをつくるアプリ](https://sorafjah.github.io/ikura-print/): お金の図を見て金額を数えるプリントを作成できます。量や並べ方も設定できます。
+- [お金をいくら払うか考えるアプリ２：複数選択](https://sorafjah.github.io/ikura-harau-claude2/): 硬貨・紙幣を選んで支払う、買い物の痬似体験アプリです。複数選択するので、より実践的に練習できます。
+- [お金をいくら払うか考えるアプリ1](https://sorafjah.github.io/ikura-harau/): 商品の値段を見て、財布から実際にお金を出して払う練習ができるアプリ。買えるかどうかの判断もアリ。
+- [お金がいくらあるか数えるアプリ](https://sorafjah.github.io/ikura-okane/): お金の図を見て、硬貨・紙幣の合計の金額を数える練習をするアプリです。
+- [計算アプリ](https://sorafjah.github.io/keisan-tablet/): タブレットでサクサク解ける計算ドリル。範囲を指定して四則演算の問題を作る。わり算あり。入力して解答する。
+- [かけ算九九のアプリ（入力）](https://sorafjah.github.io/kakezan99nrk/): 九九をクイズ形式で練習。かけ算九九のクイズ。どの段にするか複数えらべる。入力して応える。
+- [計算プリント作成アプリ１](https://sorafjah.github.io/keisan/): 好きな条件で計算プリントを自動生成。範囲を指定して四則演算のプリントを作る。わり算あり。プリントIDをコピーしておけば同じ問題や解答をあとで表示できる。
+- [かけ算九九のアプリ（二択）](https://sorafjah.github.io/kakezan99ntk/): 九九の問題に二択で素早く答えるスピードクイズです。二択なのであいまいな記憶でも答えやすく、練習したい段を複数選べるので、苦手な段だけに絞った反復練習もできます。かけ算九九の練習に、テンポの良い選択肢を。
+- [計算プリント作成アプリ２](https://sorafjah.github.io/keisan03/): 数の範囲・問題数をジャンルごとに細かく指定できる、計算プリント作成アプリ。 数の範囲・問題数をジャンルごとに細かく指定、A4印刷対応
+- [ランダムな数字を生成するアプリ](https://sorafjah.github.io/random-number/): 範囲と桁数を指定するだけで、ランダムな数字を即座に表示するアプリです。くじ引きや順番決めにぱっと使いたいときにどうぞ。
+- [日常生活での計算：gem](https://gemini.google.com/gem/1pH52OoKMqsMgvg7hOMQfnNUt5EMHv4ko?usp=sharing): 買い物やレシピなど場面を選んで計算する問題を作る。毎回AIが問題を考えてくれる。HTMLをコピーして「HTMLを編集するアプリ」で印刷。geminiにログインして使う。
+- [日常生活での計算アプリ](https://sorafjah.github.io/keisan-nichijyou/): 買い物やおつりなど生活場面に沿った計算プリントを作れるアプリです。生活に直結する計算練習にどうぞ。
+- [日常生活での計算02：claude用](https://claude.ai/public/artifacts/8e42a671-1423-45ad-abf8-707fe86a973c): BBQ・宅急便・自由記入の場面を選んで計算する問題を作る。場面は自由記述もできる。HTMLをDLして印刷するか、HTMLをコピーして「HTMLを編集するアプリ」で印刷。claudeにログインして使う。
+
+## グラフ・図形
+
+- [立方体とカードのプリント](https://sorafjah.github.io/zukei/print.html): 立方体とカードの問題のプリントを作る
+- [表とグラフのプリント](https://sorafjah.github.io/graph-print/): 表とグラフを読み取るプリントを作る
+- [重ねる折る数える：図形](https://sorafjah.github.io/zukei/): ２つの図形を重ねたり、折り紙を折って切ったり、図形の中の三角形は何個あるか数えたりする。
+- [積み木の見え方](https://sorafjah.github.io/tsumiki-miru/): 正面や横からの積み木の見え方を考えたり、積んである個数を数えたりするアプリ。
+- [フラクタル：マンデルブロ](https://sorafjah.github.io/Mandelbrot/): マンデルブロ集合をズームし続けよう。拡大しても同じ形が現れ続ける、フラクタルの不思議を体感できます。
+- [フラクタル３D](https://sorafjah.github.io/fractal3d/): フラクタルを３Dで！同じ規則を繰り返し複雑な形が生まれていく様子を回転・ズームしながら観察できる。メンガーのスポンジ、シェルピンスキー四面体、コッホ雪片などを収録。
+- [フラクタル：コッホ雪片](https://sorafjah.github.io/fractal2d/): コッホ雪片をどこまでもズーム。拡大しても同じ形が現れ続ける、フラクタルの不思議を体感できます。
+- [表からグラフ:gemini](https://gemini.google.com/share/d/1hz2opWbkCha9fr8dm2oF9niDOOyhaRVj?usp=sharing): 表からグラフを作成できる。棒グラフ、折れ線グラフ、円グラフを選べる。geminiからclassroomで共有用。
+- [表からグラフ](https://sorafjah.github.io/hyou-graph/): 表を入力すると棒グラフ・折れ線グラフ・円グラフを選んで作成できるアプリです。データの読み取り練習にどうぞ。
+- [パンダの荷物はこび(座標/番地)](https://sorafjah.github.io/panda-picker/): パンダが指示された棚から荷物を取ったり置いたりするゲームです。位置関係の理解やグラフの考え方のもとに。
+- [３D積み木アプリ２](https://sorafjah.github.io/tsumiki3d-2/): ブロックを配置・回転して立体を組み立てるアプリです。色や辺の表示、視点もカスタマイズできます。
+- [位置関係（上下左右）を答えるクイズ](https://sorafjah.github.io/basho-quiz-02/): 物の位置を見て「上下左右のどこにあるか」を答えるクイズアプリです。
+- [天気予報の折れ線グラフ](https://sorafjah.github.io/kion/): 好きな場所・好きな日付を指定すると、気温データを折れ線グラフと表で表示するアプリです。 過去の日付も指定でき、スワイプでさらに7日前まで遡れます。実測データ使用。
+- [３D積み木アプリ](https://sorafjah.github.io/tsumiki3d-rogin): 3Dの積み木を自由に組み立てて遊ぶ。まずひとつブロック（積み木）を作って、どこかの面をダブルタップしたら隣にブロックが増える。
+- [３D積み木の白黒バージョン](https://sorafjah.github.io/tsumiki3d-bw/): ダブルタップで立方体を組み立てる白黒の3D積み木アプリです。色の刺激を抑えて空間認識にじっくり集中できます。立体を数える問題にも使えます。
+- [三角定規で角度を測るプリント](https://sorafjah.github.io/kakupri/): 三角定規だけで測れる角度（30°・45°・60°・90°・120°・180°）から出題するプリントを自動作成します。問題数や角度の範囲も調整でき、印刷してそのまま配布できます。分度器を使わない角度学習の練習に。
+- [三角定規のアプリ](https://sorafjah.github.io/sankaku-j/): 三角定規を画面上で動かして使う練習アプリ。iPadで拡大・縮小・回転できる三角定規。角度の説明に使う。
+- [分度器で角度を測るプリント](https://sorafjah.github.io/kakupri03/): ボタン１つで分度器を使う角度プリントを自動生成。３時から・９時からの２パターン、５度刻みも選べて難易度調整可能。答え付き印刷もできる。
+- [三角形を描画し変形できるアプリ](https://sorafjah.github.io/sankaku/): 三角形の性質、動かしながら実感させたいときに。5種類の三角形をボタンで切り替え、回転させながら観察できます。角度や辺の関係は保たれたまま変形します。
+- [四角形を描画し変形できるアプリ](https://sorafjah.github.io/sikaku/): 四角形を描いて図形の性質を学ぶ。台形・平行四辺形・長方形・ひし形・正方形を描画し、頂点を動かすと各条件を満たしたまま変形できる。
+- [グラフシミュレーター02](https://sorafjah.github.io/kansuu02-gpt/): 1次〜3次関数・反比例を切り替え、係数も変えられるグラフシミュレーターです。
+- [グラフシミュレーター](https://sorafjah.github.io/kansuu-gemini/): 関数を選んで係数をスライダーで動かすと、グラフの形が変わるシミュレーターです。比例・反比例・一次関数・二次関数の学習にどうぞ。
+- [グラフシミュレーター03](https://sorafjah.github.io/kansuu03/): 関数の式を入力するとその場でグラフが描かれるシミュレーターです。指数・対数・三角関数などの形の変化を見せたいときにどうぞ。
+- [棒グラフのプリントメーカー](https://sorafjah.github.io/graphmaker01/): 身近なテーマから棒グラフのプリントを自動生成できます。出題パターンも複数選べます。
+- [気温の折れ線グラフプリント作成](https://sorafjah.github.io/graphmaker02/): 身近なテーマを選ぶだけで折れ線グラフのプリントを自動生成できます。グラフの読み取り練習にどうぞ。
+
+## 理科
+
+- [雨が降るしくみと循環まとめ２D](https://sorafjah.github.io/tenki/sikumi.html): 雨がふって地面からまた循環するまとめ２D
+- [寒冷前線・温暖前線３D](https://sorafjah.github.io/tenki/zensen.html): 寒冷前線と温暖前線のしくみの３D
+- [低気圧高気圧３D](https://sorafjah.github.io/tenki/kiatsu.html): 低気圧と高気圧のしくみの３D
+- [雲と雨のしくみ３D：山](https://sorafjah.github.io/tenki/): 雲ができて雨が降るしくみの３Dの、山に当たって雨が降るバージョン。
+- [雲と雨のしくみ３D](https://sorafjah.github.io/tenki/kumo.html): 雲ができて雨が降るしくみの３D
+- [太陽系の惑星３D](https://sorafjah.github.io/taiyou-k/): 太陽系の惑星のサイズ感、距離感、公転周期などを知ろう
+- [ジェットコースターの高さと速さ](https://sorafjah.github.io/jet-coaster/): ジェットコースターのコースの高さを変えたりしたら速さはどうなるだろう。
+- [太陽の南中高度](https://sorafjah.github.io/nanchu/): 春夏秋冬で太陽の南中高度が違うことを説明する用の３D。地上視点と宇宙視点を切り替えられる。
+- [月面探索２](https://sorafjah.github.io/lunar-exploration2/): 月面を歩いたり跳ねたり、こけたりして月面の重力が地球の６分の１なのを体験するアプリ。光る石を２個集めて帰ってこよう。
+- [太陽・地球・月／自転・公転](https://sorafjah.github.io/sun-earth-moon/): 太陽の周りを地球が自転しながら公転していて、地球の周りを月が自転しながら公転している３Dモデル。
+- [月面探索](https://sorafjah.github.io/lunar-exploration/): 月面カーを運転して探検する教材。月の重力は地球の1/6！急には止まれない感覚を体感しよう。石を2個集めて基地に帰還できるかな！？
+- [地球の公転３D](https://sorafjah.github.io/earth-orbit/): 地軸の傾き(23.4°)を固定したまま公転させることで「なぜ季節が生まれるのか」を動かしながら理解することをめざす。視点の切り替えが便利。
+- [地球３D：春夏秋冬](https://sorafjah.github.io/earth3D/): くるくる回せる3D地球。春夏秋冬の説明をする用。23.4°傾いて自転している。地軸や赤道、昼夜などの表示、視点の切り替えなどできる。
+- [地球と月と太陽の大きさ比較３D](https://sorafjah.github.io/earth-moon-sun): 地球・月・太陽の大きさを3Dで比較できる教材です。実際のスケール感や距離感を視覚的・直感的に学べます。視点を操作しながら観察できるので、紙の図だけでは伝わりにくいスケールの違いを実感できます。
+- [月の満ち欠け３D](https://sorafjah.github.io/moons/): 月の満ち欠けの仕組みを立体的に見せたいときに。月の満ち欠けを３Dで観察でき、視点も切り替えられます。
+- [化学反応式の係数](https://sorafjah.github.io/kagakuhannou-gemini/): 化学反応式の係数合わせをパズル感覚で練習。水の合成、酸化銀の分解などの化学反応の係数を選ぶアプリ。
+
+## 国語・読解
+
+- [漢字の読みとり](https://sorafjah.github.io/kanjiyomi/): 小中で習う漢字の読み取り問題およびプリントを作るアプリ。複数学年選べる。
+- [予定表・カレンダーの読み取り](https://sorafjah.github.io/yotei-app/): 予定表やカレンダーを読み取る練習をするアプリ。
+- [読み上げQR](https://sorafjah.github.io/yomiage-qr/): 言葉や文章をQRコードにする。そのQRコードを音声で読み上げてくれる。たとえば本にQRコード貼ってBOOKと読ませるとか、指示の文章を入れてQR宝探しとか、予定を読み上げるとか、使いかたいろいろ。
+- [フロアマップを作る５：gem](https://gemini.google.com/gem/1SpUdJKQgBd17RLOM8D45mnXKW8wnk1Vp?usp=sharing): 架空のフロアマップ画像を生成。ジャンルや営業時間などを相談して作る。相談がすんで画像を作る段階になったら「画像を生成」と「思考モード」にしておく。フロアマップの問題アプリに渡して使う。
+- [読み上げアプリ](https://sorafjah.github.io/yomiage-claude/): 入力した文章を読み上げてくれる読み上げアプリ。速度、音程を変えられる。自動停止をつけられる。claude製
+- [テーマに沿ってイラスト4枚と聞き取り問題を作るGPTs](https://chatgpt.com/g/g-68f3894c127c8191bdd29b546669fe12-kikitori8): テーマを伝えると画像8枚＋聞き取り問題文のもとを作る。GPTs版
+- [マジヤバ変換（話す書く）gem](https://gemini.google.com/gem/18-FIVhs0LzOzTPd4rK-bmdP8-FGVRU6Q?usp=sharing): 「ヤバい」「すごい」「ムカつく」といった、意味の広すぎる「マジックワード」を卒業し、豊かな表現力に。
+- [結論→理由→具体例→結論（話す書く）gem](https://gemini.google.com/gem/18ReCgAH3EplSSpCeXSP3WrNflY8FnAgB?usp=sharing): 入力したバラバラなアイデアを、世界標準の論理構成である「PREP法」に整え、より良い文章にするためのアドバイスを提供。
+- [反論する（話す書く）gem](https://gemini.google.com/gem/15BigU5nfGfYMsSXqrie0nsmV4BrnLkJD?usp=sharing): 「自分の考え」を文章で入力すると、その論理の穴、根拠の薄さ、見落としている視点を指摘することで、多角的な思考力を養う手助け。
+- [根拠チェッカー・正しさ（考える）GPTs](https://chatgpt.com/g/g-695dff8ce2488191b005dc0661600e2c-gen-ju-tietuka): 入力された文章の主張・根拠・弱点・反例・条件付き修正を短く明確に返します。
+- [結論→理由→具体例→結論（話す書く）GPTs](https://chatgpt.com/g/g-695dfce3a2dc8191b3373c514eb4e7ca-jie-lun-li-you-ju-ti-li-jie-lun): 入力された文章を論理構成である「PREP法」に変えてライティングやスピーチの参考に。
+- [聞き取り問題２：下線や丸つけ：GPTs](https://chatgpt.com/g/g-69946604a2888191aab34afbcbe6a822-wen-kiqu-rixian-wan): テーマを伝えると、プリント印刷用ふりがなつきHTMLと、読み取り用テキストを出力。HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。
+- [音読サポートアプリ](https://g.co/gemini/share/9fa39d2d0837): 音声なし・手動で進める音読サポートアプリ。
+- [オウム返しするGPTs](https://chatgpt.com/g/g-685761129df08191905d9fc9dacdad68-oumufan-sigpt): 音声入力のメモ・テキスト読み上げ用。たまに違和感と漢字の読み間違いあり。聞き取り問題などで使う。
+- [金時さんとマッスルきゅうりの大冒険（geminiで絵本）](https://g.co/gemini/share/c13f619ccc0e): いろんなアイデアをgeminiのgemのstorybookに渡して作った物語。
+- [オウム返しするgem](https://gemini.google.com/gem/15NLEihksbiClDNv8BOQBMBul54hRgcxf?usp=sharing): 音声入力のメモ・テキスト読み上げ用。たまに違和感と漢字の読み間違いあり。聞き取り問題などで使う。
+- [テーマに沿ってイラスト4枚と聞き取り問題を作るgem](https://gemini.google.com/gem/1wRCx6eBg2HPoQDK1-WPoorjAuESfEWDs?usp=sharing): テーマを伝えると画像8枚＋聞き取り問題文のもとを作る。gem版
+- [事実・主張・根拠・曖昧（読む）GPTs](https://chatgpt.com/g/g-695dfa538ff48191b166f17e49fca59e-shi-shi-zhu-zhang-gen-ju-wofen-ketedu-mu): 入力された文章を事実・主張・根拠に分けて整理し、誤解の原因（あいまいさ）も指摘して、短く要約する。
+- [事実か意見かはっきりさせる（読む）gem](https://gemini.google.com/gem/1GPyBdBOoAF7ALLi0KmTyAQxX5H0IvNVQ?usp=sharing): 入力された文章を「客観的な事実」と「主観的な意見」に分類し、論理的な分析を提供
+- [短文読解ジェネレーター gem](https://gemini.google.com/gem/1rxJLRII-m8Po9OQfFHKDWlozrbNHHDix?usp=sharing): 短い文章の読解問題を作るgem。そのまま解答するのも、コピペして印刷するのもアリ。
+- [PISA型の読解問題ジェネレーター gem](https://gemini.google.com/gem/1dpl7SU8wQ7LUipjekQdjZWAxmnF9Gx85?usp=sharing): PISA型の読解問題を作るgem。
+- [国語ミニテスト作成GPTs](https://chatgpt.com/g/g-6970c97e8b6c8191b2e9c34629f4b19b-guo-yu-minitesutozuo-cheng): 語彙・文法・読解・言語運用の4種類の問題を作ってくれる。
+- [聞き取り問題２：下線や丸つけ：gem](https://gemini.google.com/gem/1NY0LR1o3KS1BGcFn7xhqzIsOcKAgbnMP?usp=sharing): テーマを伝えると、プリント印刷用ふりがなつきHTMLと、読み取り用テキストを出力。HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。
+- [予定などの読解問題作成：claude](https://claude.ai/public/artifacts/bd022126-9899-4f39-8c15-6723233583e5): 予定表などを読んで答えるプリントを作るアプリ。HTMLをダウンロードして印刷するか、HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。claudeにログインして使う。
+- [予定などの読解問題作成：gemini](https://gemini.google.com/share/3c6e62e89681): 予定表などを読んで答えるプリントを作るアプリ。ジャンルや難易度を選べる。geminiログインして使う。
+- [フロアマップを読み取るプリント](https://gemini.google.com/share/ccb4eb93ffce): フロアマップを読んで答えるプリント作成アプリ。HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。
+- [フロアマップの内容にそって問題を作る：claude](https://claude.ai/public/artifacts/d719c19e-b1b8-44ad-88de-5377fbaaeb49): フロアマップ画像を渡すとその内容に沿った問題ができる。HTMLをダウンロードして印刷するか、HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷する。claudeにログインして使う。
+- [読み取り問題メーカー](https://claude.ai/public/artifacts/c970ee21-b2d0-49ad-a686-e1ceb18d9676): 文章の量と難易度を別々に設定できる。claudeにログインして使う。HTMLをコピーして「HTMLを開くアプリ」に渡して印刷。
+
+## 社会・自活
+
+- [パワーショベルの仕事](https://sorafjah.github.io/yumbo2/): パワーショベルの仕事を体験する3Dアプリです。動かす前に「まわりよし！」と確認してホーンを鳴らし、土の山から土をすくって、ダンプの荷台に積みます。
+- [電車の運転士さん](https://sorafjah.github.io/densha2/): 電車の運転士さんの仕事を体験する3Dアプリです。運転席から見える町を走り、駅に止まって、ドアを開け、お客さんが乗り降りしたら、発車します。
+- [バスの運転士さん](https://sorafjah.github.io/bus/): バスの運転士さんの仕事を体験する3Dアプリです。運転席から見える町を走り、バス停に止まって、ドアを開け、お客さんが乗り降りしたらドアを閉め、発車します。
+- [地図の読み取り２](https://sorafjah.github.io/chizu-yomi2/): 地図や案内板を読み取る力を、ゲーム感覚で練習できるアプリです。バス・案内板・道順・電車・公園の5つのジャンルから選べます。問題は毎回自動で作られ、答えたあとは地図の上に線や丸を重ねて、どこを見ればよかったかを教えてくれます。A4印刷に対応。
+- [左右と東西南北](https://sorafjah.github.io/muki/): 左右と東西南北を考えたり、そのことを練習したりする。移動したり、方角を答えたりする。地図の読み取りの前に。
+- [おつかいチャレンジ](https://sorafjah.github.io/otukai): メモを見て、頼まれたものを用意、棚入れ、配達しよう。分からないとき、困ったときは相談しよう。
+- [地震で揺れる感じのアニメーションを見せるアプリ](https://sorafjah.github.io/jishin2): 教室が地震で揺れる感じの演出のアニメーション動画を作るアプリ。MP3で出力できる。
+- [100均バーコードリーダー２](https://sorafjah.github.io/barcode-reader/): バーコードをスキャンすると110円と言うアプリ。値段をランダムにできる。値段の読み上げができる。
+- [筋トレ２週間](https://sorafjah.github.io/kintre2weeks/): 筋トレ２週間集中トレーニング。ゴールが決まってるのでやりやすいはず。
+- [QRレジアプリ](https://sorafjah.github.io/register/): QRコードを読み取り、受け取り金額・お釣りを計算する練習アプリです。レジ業務に近い形式で練習できます。QRコードの作成もできます。
+- [栄養素ぶんるいゲーム](https://sorafjah.github.io/eiyouso3/): 食べ物を炭水化物・たんぱく質・脂質に分類していくゲームです。手を動かしながら理解を深められます。
+- [ストレッチか筋トレか：ルーレット](https://sorafjah.github.io/sutokinrrt/): ボタン１つでその日の運動メニューをルーレット形式で決めるアプリです。YouTubeでやり方も確認できます。
+- [節約・貯金・浪費とか記録アプリ](https://sorafjah.github.io/chokin2rouhi/): お金の使い方・貯金について考える教材。貯金、節約できたか、浪費したかを記録するアプリ。iPhoneでホーム画面に保存するとアプリのようにふるまう。
+- [ストレッチと筋トレ記録アプリ](https://sorafjah.github.io/kintre03/): 日々のストレッチ・筋トレを記録するアプリ。内容は書き直せる。iPhoneでホーム画面に保存するとアプリのようにふるまう。
+- [食事の栄養記録アプリ](https://sorafjah.github.io/magowayasasi4/): バランスの良い食事（まごわやさしい）を学ぶ教材。1週間でバランスよく栄養を取れたか記録する。iPhoneでホーム画面に保存するとアプリのようにふるまう。
+- [ひびのきろくアプリ](https://sorafjah.github.io/hayane02/): 睡眠時間や体調など、日々の記録をつけたいときに。カレンダー形式で記録。長押しで項目・絵文字・コメントを自由に変更できます。iPhoneならホーム画面に追加してアプリのように使えます。
+- [方向を学ぶアプリ２D](https://sorafjah.github.io/idou01/): グリッド上でスタートからゴールまでの移動を設定し、方向感覚を養う教材です。地図学習やプログラミング学習にどうぞ。
+- [方向を学ぶアプリ３D](https://sorafjah.github.io/idou3d/): グリッド上でキャラクターの移動をあらかじめプログラミングし、ゴールまで導く3D教材です。絶対方位・相対方位モードや通過地点を順番に取るモードもあり、地図学習からプログラミング的思考の練習まで幅広く活用できます。
+- [地図に円を描くアプリ２](https://sorafjah.github.io/mapnien/): 「ある地点からここまで何km」を、地図に円を描いて伝えたい。タップ・スワイプするだけで距離を数値指定して正確な円も描けます。
+- [いろんな国の「あけましておめでとう」](https://sorafjah.github.io/happynewyear/): 世界各地の新年のあいさつを紹介する教材。OSの音声合成で各国語の新年のあいさつを読み上げる。
+- [選挙シミュレータ01](https://sorafjah.github.io/senkyo01/): 選挙の仕組みを体験できるシミュレーター。投票率の大切さを学ぶシミュレーターの１作目。
+- [投票率シミュレータ](https://sorafjah.github.io/senkyo03c/): 投票率や得票数を変えながら選挙結果の変化を確認できるシミュレーターです。「1票の重み」や「投票率を上げる大切さ」を実感させたいときにどうぞ。
+- [歩行者信号機](https://sorafjah.github.io/singow/): 青で信号機を渡る練習をしたい。赤・青・青点滅の時間を自由設定、タブレットの画面がそのまま歩行者用信号機に。自動／手動モードで生徒のペースに合わせられます。
+
+## みる・まねる
+
+- [ポーズでゲーム２](https://sorafjah.github.io/manekko3): iPadのカメラで手の動きを読み取り、大きな画面に映して体を動かして遊ぶアプリです。手と足と使います。タッチ、ポーズ、バランスのゲームあり。カメラの映像はipadの中だけで使い、保存や送信はしていません。
+- [ポーズでゲーム](https://sorafjah.github.io/manekko2): iPadのカメラで手の動きを読み取り、大きな画面に映して体を動かして遊ぶアプリです。タッチ、おいかけ、じゅんばん、なぞりなど８つの遊びがあります。なぞりでは形のほかにひらがなやアルファベットなどもあります。カメラの映像はipadの中だけで使い、保存や送信はしていません。
+- [まねっこポーズ](https://sorafjah.github.io/manekko): 「見たものと同じポーズをする」模倣の練習のパート４。画面のポーズと同じ動きをします。できたかどうかはカメラで判定します。カメラの映像はipadの中だけで使い、保存や送信はしていません。
+- [あとだしじゃんけん２：カメラ](https://sorafjah.github.io/atodashi2/): 「かってね」「まけてね」などの指示通りに手を出すゲームです。カメラで判定します。勝つ手を出したい気持ちを抑え、指示通りの手を出します。瞬時の判断力や、衝動のコントロールの練習をしたいときにどうぞ。
+- [同じポーズをしよう３：カメラ](https://sorafjah.github.io/onaji-pose3/): 「見たものと同じポーズをする」模倣の練習に。 画面のポーズと同じ動きをします。できたかどうかはカメラで判定します。カメラの映像はipadの中だけで使い、保存や送信はしていません。左右対称、左右非対称、身体のまん中を超える３段階。
+- [じゃんけん：カメラ](https://sorafjah.github.io/janken): ジャンケンをカメラが判定して勝ち負け判定。HTMLの機能で「MediaPipeのHand Landmarker」というのを使 うらしい。「じゃんけん」の練習にも。
+- [同じ絵とマッチング](https://sorafjah.github.io/onajino/): 「同じものを見つける」マッチングの基本練習に。表示された絵と同じものを選ぶシンプルなクイズです。歯車アイコンから難易度も調整できます。
+- [リズムゲーム３３７](https://sorafjah.github.io/otoge337/): 三三七拍子に合わせて手拍子する音ゲームです。プロジェクターに映してみんなで手拍子しよう。設定からリズムの変更ができます。
+- [同じポーズをしようゲーム１](https://sorafjah.github.io/onaji-pose/): お手本と同じポーズを目指すゲーム。見た通りのことをマネするトレーニング。
+- [ビジョントレーニング７：数える/顔文字](https://sorafjah.github.io/vision-emoji7): 一瞬チャレンジシリーズの難易度調整版。一瞬出てきた顔文字を数える。顔文字ばっかり(>_<)/ むずかしい。ランダム選択とかできる。
+- [同じ手のカタチを出そうゲーム](https://sorafjah.github.io/onajite/): グーチョキパーを画面に表示、子どもがマネして手のカタチにする。模倣・注視のトレーニングアプリです。ときどき出る「サプライズの手」で注視力も。
+- [同じ手のカタチを出そうゲーム両手](https://sorafjah.github.io/onajite2/): グーチョキパーなど真似するゲーム。ビジョントレーニング・目と手の協応。速度変更付き。「もっと」を選ぶとグーチョキパー以外の手も出る。かなり難しい。同じ手のカタチを出そうの発展版
+- [ビジョントレーニングのアプリ](https://sorafjah.github.io/vision01/): 動く円を目で追いかけたり、同じ色にタッチしたりするトレーニングです。目と指の連動を鍘えたいときなどに。
+- [ビジョントレーニング2・瞬間視/周辺視](https://sorafjah.github.io/vision03/): 数字や文字を短時間だけ画面に表示し、それを覚える瞬間視・周辺視のトレーニングアプリです。桁数・文字数・表示時間（0.5秒〜）を細かく設定できるため、生徒の力に合わせて段階的に難易度を変えながら繰り返し練習できます。
+- [あとだしじゃんけん](https://sorafjah.github.io/atodashi/): 「かってね」「まけてね」などの指示通りに手を出すゲームです。勝つ手を出したい気持ちを抑え、指示通りの手を出します。瞬時の判断力や、衝動のコントロールの練習をしたいときにどうぞ。
+- [ビジョントレーニング３・数える](https://sorafjah.github.io/vision-nanko/): 一瞬表示された数を数える瞬間認知トレーニング。一瞬出てきた図形を数える。図形・色・大きさ・数など細かく設定できる。
+- [色と形のマッチング](https://sorafjah.github.io/irokatachi/): 色・形の名前を見て、同じものを選ぶマッチング教材です。色と形の理解を組み合わせて練習したいときに。
+- [ビジョントレーニング５：数える/絵文字](https://sorafjah.github.io/vision-emoji5): 絵文字が一瞬だけ表示され、その個数を数えるトレーニングです。楽しみながら瞬間認知の練習をさせたいときにどうぞ。
+
+## ゲーム
+
+- [AIでオセロ上達](https://claude.ai/artifact/NXw77BQuHgAqUTDFcGac2r): コンピュータと対戦しながらオセロの考え方を学ぶ。勝つコツの解説つき。claudeにログインすると、AIコーチが打った手ごとにアドバイスし、相談にも答える。
+- [オセロロジック](https://sorafjah.github.io/othello2/): オセロの上達をめさすアプリ。ルールは知ってるけどどうすれば勝てるのか、どんな考え方でオセロを打てばいいのかを練習する。マスにさわると、置いたあとの様子が見える。おすすめの手と見比べられる。
+- [つんでパッカーン！](https://sorafjah.github.io/tsundepa/): 積み木をつんで、ボールを当ててパッカーン！とぶっ壊そう！
+- [クレーンゲーム](https://sorafjah.github.io/crane-game/): 予算を気にせずに好きなだけぬいぐるみをゲットだぜ♪
+- [ピタゴラ６](https://sorafjah.github.io/pitagora6): 球を転がしてドミノ倒したりしながらゴールを目指す
+- [ピタゴラ５](https://sorafjah.github.io/pitagora5): 球を壁沿いに転がしてゴールを目指す
+- [いとでビューン](https://sorafjah.github.io/swing5/): くも糸を飛ばしてびゅんびゅん飛んでいくゲームついに第５弾！fable5.2でやったらサクッとこのレベルができたすげぇ♪
+- [カタチめいろ](https://sorafjah.github.io/maze-katachi/): ハート、りんご、さかな、などのカタチの迷路。難易度６段階。
+- [ムズめいろ](https://sorafjah.github.io/maze-muzui/): やさしい、ふつう、ちょいむず、２倍ムズ、３倍ムズ、5倍ムズ。
+- [ハンバーガータワー２](https://sorafjah.github.io/burger-tower2/): おちてくる具材をキャッチしてハンバーガータワーを作ろう。
+- [３Dシューティング](https://sorafjah.github.io/shooting-3d/): ３Dのシューティングゲーム。ロックオンして雷で攻撃するのがきもちいい。
+- [つるつるろうか](https://sorafjah.github.io/turuturu/): つるつるのろうかを上手に滑って教室まで行こう！
+- [ブロック崩し３D](https://sorafjah.github.io/3d-brock/): ブロック崩しを３D化。だいぶおもしろい♪
+- [ポップシューター３D](https://sorafjah.github.io/pop-shooter3d/): ポップなシューティングゲームの３D
+- [ポップシューター](https://sorafjah.github.io/pop-shooter/): ポップなシューティングゲーム
+- [くもいとスウィング４](https://sorafjah.github.io/swing4/): くもの糸をシュッと出してビョーンと飛ぶゲーム
+- [ピタゴラ４](https://sorafjah.github.io/pitagora4/): ピタゴラなゲーム４
+- [3Dピンボール２](https://sorafjah.github.io/pinball2/): いわゆるピンボール。
+- [グライダー飛ばそう！](https://sorafjah.github.io/glider/): ジャンプ台からグライダーでビューンと飛び立とう♪
+- [トリさんミッション](https://sorafjah.github.io/kotori/): ゆったり空を飛んでミッションをクリアしよう♪
+- [隕石撃墜！](https://sorafjah.github.io/inseki/): 飛んでくる隕石を撃墜しよう！
+- [電車にぬりえ](https://sorafjah.github.io/densha-nurie/): 電車にぬりえをして線路で走らせて遂べるアプリです。画像の読み込みにも対応しています。
+- [ぴよタンク](https://sorafjah.github.io/piyo-tank/): パンダ、いぬ、ねこ、ぴよがタンクに乗って敵の基地を破壊するゲームです。
+- [ぴよカート](https://sorafjah.github.io/piyo-kart/): カートでレースを楽しむゲームです。キャラクターごとに異なる走りの特性をよく考えて。
+- [ぴよシューティング](https://sorafjah.github.io/piyo-shooting/): せまりくる降石を擃ち落とす3Dシューティングゲームです。無料のAI（claude）でつくりました。
+- [ナイショのごはん](https://sorafjah.github.io/kossori-dog/): ロボ犬が飼い主にバレないように食べ物をこっそり集めるステルスゲームです。バレたらあまえてごまかしましょう。
+- [ハンバーガータワー](https://sorafjah.github.io/burger-tower/): ハンバーガーの具材を積み上げていくゲームです。物理演算でバランスをとっています。崩れないように積み上げよう。
+- [わすれんぼオバケ](https://sorafjah.github.io/wasurenbo-obake/): 学校に忘れ物をしたオバケに荷物を届けてあげよう。
+- [温泉卓球](https://sorafjah.github.io/onsen-takkyuu/): 浴衣を着てスリッパで打つ、温泉旅館風の卓球ゲームです。ラリーが続くとノッてきます。
+- [３D玉ころがし２](https://sorafjah.github.io/tamakoro2/): iPadを傾けて球を転がし、ゴールを目指すゲームです。傾きセンサーで体感的な操作を楽しめます。
+- [オセロ２人用](https://sorafjah.github.io/othello/): ２人で対戦できるオセロゲームです。ルールをまちがえたら案内が出るので、順番やルールの理解を助けたいときにも。
+- [まつりの射的](https://sorafjah.github.io/shatekix/): たまに当たらないのがお祭りの射的♪
+- [エアホッケー２人用](https://sorafjah.github.io/air-hockey/): iPadで２人同時に対戦できるエアホッケーゲームです。友達と気軽に遊べます。
+- [ビリヤード：2人用](https://sorafjah.github.io/billiard/): 3Dで再現されたビリヤード台で遊べる2人用ゲームです。ミニゲームも収録されています。
+- [ドローンおばけ退治２](https://sorafjah.github.io/obake-drone2/): ドローンを操作しておばけをライトで照らして退治するゲームです。
+- [自分が大怪獣](https://sorafjah.github.io/kaijyuu/): 大怪獣になってレーザー光線やパンチで街を壊せるゲームです。力いっぱい暴れていろいろ発散したいときにどうぞ。
+- [パンダころころ](https://sorafjah.github.io/pandas/): かわいいパンダを愛でるだけ♪気持ちやすらぐ視覚コンテンツ。タップで笹を置く、パンダをなでる、持ち上げる。8匹それぞれ違う性格でコロコロ動き回ります。
+- [パンダさんぽ](https://sorafjah.github.io/panda-runner/): パンダがてくてくお散歩している。ササ大好きニンジンはきらい。
+- [ドローンレース２](https://sorafjah.github.io/drone-race2/): 実際のドローンと同じ操作の仕方でゴールを目指す。
+- [つみきくずし](https://sorafjah.github.io/tsumiki-kuzushi/): ボールを投げてつみきをくずしたり、つみきを積んだり。
+- [電車を運転](https://sorafjah.github.io/densha/): 電車を動かして、駅のちょうどいい場所に定刻に止めるゲームです。運転の感覚を疰似体験できます。
+- [武士ゲー](https://sorafjah.github.io/sword/): 光る剣で戦う剣術格ゲー
+- [レジのバイトでバーコード](https://sorafjah.github.io/barcode-hunter/): 商品を回転させて隠れたバーコードを探し、スキャンするゲームです。客を怒らせないように〜
+- [ユンボ：パワーショベル３D](https://sorafjah.github.io/yumbo/): ハサミのついたパワーショベルで荷物を運ぶ♪
+- [ドローンレース１](https://sorafjah.github.io/drone-race/): ドローンの楽しさを気軽に体験。高速飛行を楽しめるレースゲーム。自動で進む仕様なので、操作に不慣れでも爽快感を味わえます。
+- [ドローンシミュレーター](https://sorafjah.github.io/drone-delivery/): 本物のドローンと同じ操作の仕方で荷物を運ぶ♪
+- [侍スラッシュ](https://sorafjah.github.io/samurai/): 迫ってくるアイテムを次々に斬っていくアクションゲームです。反射神経や手先の操作をテンポよく鍘えたいときにどうぞ。
+- [モトクロス](https://sorafjah.github.io/piyo-cross/): モトクロスレースで突っ走る！
+- [はちゃめちゃ！ぴよレーサー♪](https://sorafjah.github.io/city-racer/): 街中を走りまわるレースゲームです。ぶつかったりひっくり返ったり！爨快なアクションを楽しめます。
+- [アシュランチ](https://sorafjah.github.io/ash-lunch/): 阿修羅が食べ放題ランチ。ときどき筋トレ。食べ過ぎたら…
+- [ストラックアウト](https://sorafjah.github.io/batter1000): ノックして１から９の的に当てるゲーム。スワイプ時の高さや角度で打ち分けられるらしい。
+- [海中さんぽ](https://sorafjah.github.io/submarine/): 海の中を進みながら魚介類をつかまえる、iPad向けの探索ゲームです。のんびりムードでリラックスして楽しめます。
+- [ぴよランナー２](https://sorafjah.github.io/piyo-runner2/): ヒヨコが走る3Dランゲームです。タイム制でBGMも流れ、時間内にゴールを目指す達成感を味わえます。
+- [シューティングゲーム](https://sorafjah.github.io/shoot01/): シンプルなシューティングゲーム。「シューティングゲームを作ってください。」のひとことでできた。2025年5月ごろのchatGPT
+- [ぐるぐるラン](https://sorafjah.github.io/metrunner01/): なぜか自分がぐるぐる回って走り続けるシンプルなランゲームです。長押しでジャンプを続けられ、1回だけ2段ジャンプも可能。下スワイプで即着地もできます。反射神経やタイミングを合わせる操作の練習に。
+- [ぴよランチ：スマホ用](https://sorafjah.github.io/piyomeshi-i01/): サクッと遊べる短時間ゲーム。ヒヨコにエサをあげるだけのシンプル操作。スマホで直感的に楽しめます。
+- [ぴよランチ：タブレット用](https://sorafjah.github.io/piyomeshi03/): サクッと遊べる短時間ゲーム。ヒヨコにエサをあげるだけのシンプル操作。タブレットで直感的に楽しめます。
+- [ぴよランナー](https://sorafjah.github.io/piyo-runner/): ぴよキャラを操作する横スクロールランゲーム。ヒヨコが走る3D。タイヤゲットで爆走、唐辛子で減速。ipad横向きで遊ぶ。
+- [ブロック崩し](https://sorafjah.github.io/brock-kuzushi-gemini03/): ネオン演出のブロック崩しゲーム。「ブロック崩しを作ってください。」のひとことでできた。音やレベルアップもgeminiが入れてくれた。
+- [迷路を作るアプリ３](https://sorafjah.github.io/maze-claude3/): 「やさしい」「ふつう」「ちょいむず」の3段階から難易度を選び、ボタン1つで迷路を自動生成、印刷できます。何度でも新しい迷路を作り直せるので、繰り返し使えます。
+
+## 制作ツール
+
+- [プログラミックス](https://sorafjah.github.io/programing/): ブロックやカードを並べて動かしながら、プログラミングの考え方を体験できるアプリのあつまりです。
+- [えスロット](https://sorafjah.github.io/eslot/): 絵でスロットするアプリ。３個、２個、１個の絵で回せる。ランダムにするのも、出る目を先に決めておくこともできる。画像はローカルにだけ保存。どこかに送信したりしない。
+- [AIアプリづくりの指示文](https://sorafjah.github.io/sijibun/): この文章をClaudeの「プロジェクトの指示」に入れるか、チャットのプロンプトとして貼るだけ。授業で使えるアプリが、ぐっとつくりやすくなる。
+- [みんなで答える授業アプリ集](https://sorafjah.github.io/minnade-apps/index.html): 先生が問題を出し、生徒は自分のタブレットで一斉回答。Googleスプレッドシートで結果にまとめられる無料のアプリ集です。自分のドリル、みんなで答えるクイズ、絵のマッチング、アンケートなど。どれも、Googleスプレッドシートにコードを貼りつけるなどの設定がいります。が、生徒が手元で応えられる効果は大きいです！
+- [クイズ](https://sorafjah.github.io/quizis/): 大型ディスプレイに映して使うクイズアプリ。 4択・○×・口頭での解答に対応。ヒントや制限時間、画像を少しずつ見せる仕掛けもあり。正解と不正解は、ふくろうのイラストに仕込んだ見えないボタンで、こっそり出す。
+- [メロディ](https://sorafjah.github.io/melody-sample/): ちょっとしたメロディをいくつか作ってもらった。データをコピーして他のアプリに追加できる。
+- [楽譜のキー変換とコード追加](https://sorafjah.github.io/gakufu-henkan/): musicXML形式の楽譜を読み込んで、調を変えたりコードを付けたりして出力するアプリ。伴奏がついてる方がコードつけやすいらしい。musicXMLへの変換は「Audiveris」や「Soundslice」などで行う。ってかNewzikてゆう無料アプリの方がイイらしい。
+- [画像編集・ペイントツール](https://sorafjah.github.io/gazouhosei/): レイヤー・ブラシ・切り抜きなど、必要な機能だけを盛り込んだ画像編集アプリです。ブラウザで動き、インストール不要。ダウンロードすればオフラインで使えます。
+- [３Dモデラ―：ipad用](https://sorafjah.github.io/modeler-ipad/): ipad用にさらに機能をしぼった簡易３Dモデラ―を作ってもらった。
+- [３Dモデラ―：PC用](https://sorafjah.github.io/modeler/): 3Dモデリングを体験。12種類以上の基本図形を配置し、移動・回転・拡縮しながらモデルを作れます。回転の中心ピボット位置指定や色選択にも対応。
+- [URLからQRコードを作るアプリ](https://sorafjah.github.io/-qr-generator/): URLや文字列を入力するだけでQRコードを生成できるアプリです。資料や配布物への掲載に。
+- [写真を撮って〇×クイズ](https://sorafjah.github.io/picture-marubatsu/): 撮った写真をもとに〇×クイズを作れるアプリです。写真は送信・保存されないので、顔写真の教材にも安心です。
+- [2択問題をJSON化するGPTs](https://chatgpt.com/g/g-68e79a810ad48191b8433cf72d5ea89b-2ze-json): 2択問題を渡すとJSON形式にしてくれる。2択問題アプリと一緒に使う。
+- [２択〇×クイズアプリ２](https://sorafjah.github.io/quiz-2tf/): 2択・○×クイズを作成できるアプリです。問題文や選択肢に画像も挿入できます。AIで問題文を作り、JSON形式にしてもらって、読み込んで一括作成できます。
+- [スライドを作るアプリ３](https://sorafjah.github.io/slidemaker3/): 画像入りのスライドを手軽に作成・表示できるアプリです。HTML形式でも保存できます。
+- [２択４択問題アプリを作るアプリ２](https://sorafjah.github.io/sentakumondai2/): 画像入りの２択４択問題が作れる。画面左上にある極うすい歯車から編集画面にいける。
+- [指で動かせるスライドを作るアプリ](https://sorafjah.github.io/picture-mover/): 画像やテキストを指やマウスで自由に動かせるスライドアプリです。たとえば背景の上の電車の絵を指で動かしたりできます。
+- [HTMLファイルを開くアプリ](https://sorafjah.github.io/htmlopener/): せっかくAIで作ったHTML作品をipadでも気軽に開きたい！ファイルを選ぶ・コードを貼るだけでプレビュー。 画像もつけられる。
+- [フラッシュカードやスライドを作るアプリ](https://sorafjah.github.io/flash-slide/): 画像とテキストのフラッシュカード&スライドを作るアプリです。 すばやく、ランダムで反復練習、手動で送ればスライドに。 HTMLファイルとして保存・共有できます。
+- [小中学生向け印刷用プリントアプリを作成するgem](https://gemini.google.com/gem/1hHdu3VpkdPFwpWUtlghKufAZuEJwEvVB?usp=sharing): こんなアプリを作ってほしいと頼むと「印刷して使うプリントをつくるアプリ」を作成できるようにしてある。HTMLとJAVAスクリプトを使ってほしい、漢字にふりがなをつけてほしい、など伝えてある。
+- [小中学生向けスマホ・タブレット用アプリを作成するgem](https://gemini.google.com/gem/13kAgd2i7GZoqTXGvX_Hd9immaJ49Kq8J?usp=sharing): こんなアプリを作ってほしいと頼むと「スマホ・タブレット用アプリ」を作成できるようにしてある。HTMLとJAVAスクリプトを使ってほしい、漢字にふりがなをつけてほしい、など伝えてある。
+- [2択4択のプリントを作るアプリ](https://sorafjah.github.io/mondai-maker/): 問題プリントを自動生成する汎用ツール。記述、2択、4択が選べる。ふりがなもつけられる。
+- [テーマに沿って白黒のイラスト・間違い探しの元をつくるGPTs](https://chatgpt.com/g/g-68f479bbae1c8191af1da4a7cc930035-matikaisakasinomoto): テーマを伝えると間違い探しの1枚目または塗り絵につかえるイラストを作成するGPTs。 gemini(nanobanana）に頼めばそれを元に２枚目も作れる。
+- [ランダムに絵文字をだすアプリ１](https://sorafjah.github.io/emoji/): 絵文字や記号を並べる教材。5×5マスに食べ物・植物・天気の絵文字を表示する。
+- [ランダムに絵文字をだすアプリ２](https://sorafjah.github.io/emoji01/): 5×5マスにいろんな絵文字をランダムに表示する教材です。数える練習や見分ける練習に。
+- [テーマに沿って白黒のイラスト・間違い探しの元をつくるgem](https://gemini.google.com/gem/1T5AUIa_QrqqqA3sNvgC6GOCK1qtS2PX2?usp=sharing): テーマを伝えると間違い探しの1枚目または塗り絵につかえるイラストを作成するgem。gemini(nanobanana）に頼めばそれを元に２枚目も作れる。
+- [おてがるスライドメーカー２](https://sorafjah.github.io/slidemaker2/): テキストからスライドを作り、画像も入れられるアプリです。PPTやPDFで保存できます。
+- [台形補正アプリ](https://sorafjah.github.io/daikeihosei/): ゆがんだ写真を長方形に整えるだけのアプリ。割と重宝している。
+- [選択問題メーカー](https://sorafjah.github.io/sentakumondai/): 貼り付けたデータを選択問題として出題。chat GPTやgeminiに選択問題を作ってもらうか自作して、リンクしてあるGPTsでJSON化して選択問題にするアプリ。２択でも４択でもOK。
+- [フリガナをAIにつけてもらい、それを編集するアプリ](https://sorafjah.github.io/html-print/): AIが付けたふりがなを編集・調整できるアプリです。ルビの修正・追加、画像挿入、印刷までできます。
+- [白黒イラスト作成 gem](https://gemini.google.com/gem/1F-qQ-h1SAJjQ9MJva_96ts_jnC9tRRnG?usp=sharing): プリント挿入用の白黒線画を作るgem。背景白・影なし・太めの黒線で印刷しても消えない用。
+
+## そのた・素材
+
+- [キャラパーツ](https://sorafjah.github.io/threejs/): ３Dでキャラを出すためのプリセット
+- [画像を量産する方法](https://sites.google.com/view/gazous): テーマに沿って画像をたくさん作る方法。フラッシュカードとかスライドとかに便利。
+- [AIにアプリを作ってもらう方法](https://sites.google.com/view/apri-how2make): いつもAIにアプリを作ってもらってるので、そのやり方。ちなみにプログラミングのことはまったく分からない。
+- [掲示板：BBS](https://sorafjah.github.io/iroiroai-bbs/): だれでも書き込める掲示板.気になったことがあったらお気軽にご記入ください。こんなアプリがあったらいいな、とかも。
+- [このサイトとclaude](https://claude.ai/): ⭐はオススメ、🌻はまず見てほしいオススメ。プログラミングは分からないけどAIがアプリを作ってくれる。PCでもipadでも使えるように、だいたいHTMLとjavaスクリプトで。このサイトもclaudeが作ってくれたし自分は手伝っただけ。ありがとうclaude。
+- [プロンプトやログ（製作過程）](https://sites.google.com/view/iroiroai/2026): ログ（製作過程）とかその中のプロンプトとかを載せている。自作やカスタムしたい方むけ。2026年11月分まで。他サイトへリンク
+- [生成AIガイドラインとかのnotebookLM](https://notebooklm.google.com/notebook/89925f93-3754-4403-8f2d-2687689c8dc8): 文科省の「情報教育セキュリティーポリシー」と「生成AIガイドライン」、文化庁「AIと著作権に関するチェックリスト＆ガイダンス」からだけで応えるnotebookLM
+- [学習指導要領ぜんぶ入りnotebookLM](https://notebooklm.google.com/notebook/c9476d81-156a-456f-85a7-41f46fcb468d): 小中高特支の学習指導要領解説を全部入れたnotebookLM共有版。geminiから呼び出しも可。
+- [GitHubに載せる方法](https://sites.google.com/view/go2github): HTMLやJavaScriptで作ったものをGitHub PagesでWeb公開するときに自分がやってるやり方。
+- [よくプロンプトに入れがちなもの](https://docs.google.com/document/d/1_9didaNYBFEUThIVSawd3j0jWDVGTgaFIt6tEAWqI4M/edit?usp=sharing): アプリ作成依頼によく使うプロンプトのメモ集。
+
+## リンク
+
+- [ぴよゲームズ](https://sorafjah.github.io/piyo-games/): このサイトのゲームの部分だけのリンク集
+- [Eyes on the Solar System](https://eyes.nasa.gov/apps/solar-system): 【リンク】太陽系の惑星の動き方とかをNASAクオリティで。
+- [Newzik](https://newzik.com/ja): 【リンク】移調、キー変更、楽譜管理、再生アプリ。でだいぶいい、らしい。日本語。
+- [MuseScore studio](https://musescore.org/ja): 【リンク】楽譜のキー変換とかができる無料アプリ。日本語対応。コード追加は人力でやる、自動ではできない。musicXML形式の楽譜を用意するのは別のアプリに任せる。
+- [Audiveris](https://audiveris.com/): 【リンク】楽譜をmusicXMLデータへ変換するアプリ。「楽譜変換」アプリと一緒に使ったりする。ダウンロードして使う。無料。
+- [Soundslice](https://www.soundslice.com/): 【リンク】楽譜をmusicXMLデータへ変換するアプリ。「楽譜変換」アプリと一緒に使ったりする。ブラウザでできる。無料は月2回・1ページ32小節まで。
+- [Piano Sheet Converter](https://piano-sheet-converter.beta.yamaha.com/): 【リンク】YAMAHA製、曲を読み込ませるだけでピアノ譜面を作れる“自動AI耳コピツール”無料。キーを変えるとかもできるらしい。
+- [浸水体験AR](https://www.cbr.mlit.go.jp/kisojyo/portal_bousai/shinsui_taiken_ar/index.html): 【リンク】豪雨などで浸水した感じをARで体験できる。国土交通省作インストール不要・無料。ひざまで使ってる！どうする？階段上って上の階に行こう！を自然に体験できる。
+- [SUNO.com](https://suno.com/): 【リンク】曲を作るサービス
+- [solarsystemscope](https://www.solarsystemscope.com/): 【リンク】太陽系と夜景の無料オンラインモデル。太陽系の惑星の無料テクスチャ。
+- [Vrew：動画・スライド編集](https://vrew.ai/ja/): 【リンク】AIで手軽に動画編集するのがウリ。スライドに音声をカンタンに入れられるのがイイ感じ。
+- [Reality Composer](https://apps.apple.com/jp/app/reality-composer/id1462358802): 【リンク】Appleが提供している、プログラミングの知識がなくても直感的にARコンテンツを作れるアプリ
+- [GeminiNotebook：アップしたデータからだけで答えるAIツール](https://notebooklm.google.com/): 【リンク】いろんなデータをいれるとその内容からだけで答えてくれる。スライド作成とか音声概要（音声によるラジオ化）とかとにかくすばらしい。他サイトへリンク
+- [notion：データを管理する場所](https://www.notion.com/): 【リンク】いろんなデータを管理する場所らしい。このサイト（授業いろいろAI）のデータベースもnotionに（claudeが）作ってくれた。他サイトへリンク
+- [GitHub：コードを置いておくところ](https://github.co.jp/): 【リンク】コード（プログラム）ができたらGitHubに載せています。AIで毎回ちがうものを作る場合などは載せません。他サイトへリンク
+- [「教育情報セキュリティポリシーに関するガイドライン」公表について（文科省）](https://www.mext.go.jp/a_menu/shotou/zyouhou/detail/1397369.htm): 【リンク】教育情報セキュリティポリシーに関するガイドライン(2025年3月)を含む：文科省のサイトへリンク
+- [生成AIの利用について（文科省）](https://www.mext.go.jp/a_menu/other/mext_02412.html): 【リンク】初等中等教育段階における生成 AI の利活用に関するガイドライン（Ver.2.0）（2024年12月26日公表）を含む：文科省のサイトへリンク
+- [AIと著作権に関するチェックリスト＆ガイダンス（文化庁）](https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/seisaku/r06_02/pdf/94089701_05.pdf): 【リンク】文化庁のサイトへリンク、PDF
+- [VOICEBOX：音声合成](https://voicevox.hiroshiba.jp/): 【リンク】かなり多くの音声で読み上げてくれる。イントネーションなど設定も細かくできる。ソフトをダウンロードして使う。音声ファイル(.mp3)として保存できる。他サイトへリンク
+- [音読さん：音声合成](https://ondoku3.com/ja/): 【リンク】ブラウザ上のテキストボックスに文章を入力すると好みの音声で読み上げてくれる。音声ファイル(.mp3)としてダウンロードできる。他サイトへリンク
+- [Tinkercad：３D作成アプリ](https://www.tinkercad.com/): 【リンク】Tinkercadは、無料で使える3Dデザインのウェブアプリで、積み木のように3Dの形を組み合わせてモデリングできる。別サイトへリンク
+- [GYAZO：画像をUPしてURLを取得](https://gyazo.com/): 【リンク】GYAZOというアプリをPCに入れると、スクショするだけで画像をUPしてURLを取得できる。他サイトへリンク
+- [Eleven Labs：作曲とかAI音声とかAI](https://elevenlabs.io): 【リンク】AI音声が作れる。音声いろいろとても得意。作曲してくれる。歌詞はテキストで渡す。本格的な音楽が無料で作れる。他サイトへリンク
+- [Nani!? ：AIで翻訳](https://nani.now/ja): 【リンク】複数の表現を提案してくれたり速くていろいろイイらしい。chatGPTとかGeminiに相談してる？らしい。他サイトへリンク
+- [とうきょうの情報教育の教員向けサイト](https://infoedu.metro.tokyo.lg.jp/GenAI.html): 【リンク】こざっぱりまとまってたり資料があったり。教員向けAI活用情報。他サイトへリンク
