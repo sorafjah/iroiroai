@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI教育アプリ100＋</title>
+<!-- SEO:START -->
+<title>いろいろAI｜特別支援教育に使える無料の教育アプリ集</title>
+<meta name="description" content="特別支援学級の先生がAIで作った、無料・インストール不要の教育アプリ集。">
+<link rel="canonical" href="https://sorafjah.github.io/iroiroai/">
+<!-- SEO:END -->
 <!-- iPhoneホーム画面アイコン -->
 <link rel="apple-touch-icon" href="https://sorafjah.github.io/iroiroai/iroiroai540.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -182,7 +186,7 @@ footer a { color: var(--accent); }
 
 <header>
   <div class="header-text">
-    <h1>📚 AI 教育アプリ100＋</h1>
+    <h1><!-- H1:START -->📚 AI 教育アプリ100＋<!-- H1:END --></h1>
     <p>　　 無料・インストール不要</p>
   </div>
   <div class="qr-wrap" onclick="this.classList.toggle('open')">
@@ -209,7 +213,11 @@ footer a { color: var(--accent); }
   </div>
 </div>
 
-<main id="main"><div class="loading">データを読み込み中<span class="spinner"></span></div></main>
+<main id="main">
+<!-- STATIC-LIST:START -->
+<div class="loading">データを読み込み中<span class="spinner"></span></div>
+<!-- STATIC-LIST:END -->
+</main>
 <div class="no-results" id="noResults">一致するアプリが見つかりませんでした。</div>
 
 <footer>
@@ -343,6 +351,8 @@ async function loadData() {
     buildCatButtons();
     render();
   } catch(e) {
+    // 最初から書き込まれている一覧（自動生成）があるときは、それをそのまま見せる
+    if (document.querySelector('#main .cat-section')) return;
     document.getElementById('main').innerHTML =
       `<div class="error-msg">⚠️ データの取得に失敗しました。<br><small>${e.message}</small></div>`;
   }

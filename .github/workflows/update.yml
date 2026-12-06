@@ -1,0 +1,40 @@
+name: 一覧を自動更新
+
+on:
+  schedule:
+    # UTC 21:00 = 日本時間 毎朝 6:00
+    - cron: '0 21 * * *'
+  workflow_dispatch: # GitHubの Actions 画面から手動でも実行できる
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 取得に失敗したらここで止まり、今のページは変わらない
+      - name: 一覧ページを生成
+        run: node scripts/build.mjs
+
+      - name: 変更があるときだけコミット
+        run: |
+          git add index.html llms.txt sitemap.xml
+          if git diff --cached --quiet; then
+            echo "変更なし。コミットしません。"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: アプリ一覧を自動更新"
+            git push
+          fi
