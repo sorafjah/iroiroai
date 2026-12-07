@@ -8,7 +8,7 @@
 
 ## 時計・時間
 
-- [予定のプリント](https://sorafjah.github.io/yotei-print/): 予定と時間を読み取るプリントを作る
+- [予定のプリント](https://sorafjah.github.io/yotei-print/): 予定表を見て、予定や時刻を読み取る問題のプリントを自動で作って印刷できるアプリ。
 - [電車の乗り降り４：乗り換え](https://sorafjah.github.io/densha-nori4/): 電車に乗ってたら乗り過ごしたり遅延したりする。そのときちゃんと駅員さんに聞いたり、学校などに連絡する練習用。
 - [電車の乗り方２](https://sorafjah.github.io/densha-norikata/): 電車を待つ、電車が来る、乗る、出発する、アニメーション。ピッタリ時刻に出発する。
 - [電車の乗り降り３](https://sorafjah.github.io/densha-nori3/): 急行や逆向きも選べてしまう、電車に乗るときにありがちな間違いも体験できるシミュレーションアプリ。
@@ -17,7 +17,7 @@
 - [時刻表の問題プリント２](https://sorafjah.github.io/nanjininoru-print/): 時刻用を読み取って、最初に乗れる電車はどの時刻かを答えるプリント。
 - [何時に出る？プリント](https://sorafjah.github.io/nanjinideru-print/): 予定の時間に着くためには何時に出たらいいか、到着時刻から出発時刻を逆算するプリントです。時間の逆算という生活に直結する考え方を練習できます。
 - [指で動かせる時計：２つ](https://sorafjah.github.io/temawashi-tokei2/): 針を指で動かして時刻を変えられる２つの時計です。時差を保ったまま連動させられます。デジタル表示のオン・オフも選べます。iPadのタッチ操作に対応。何分前(後)の練習や、海外との時差の勉強などに。
-- [メッセージを出せるタイマー](https://sorafjah.github.io/message-timer/): 途中で応援メッセージを入れられる
+- [メッセージを出せるタイマー](https://sorafjah.github.io/message-timer/): 設定した時間の途中で、応援メッセージを表示できるタイマー。活動中の時間管理に。
 - [時刻表の見かた、電車の乗り方](https://sorafjah.github.io/Jikokuhyou-setumei/): 時刻表の読み方と、電車というものは到着を待ってから乗る、ということをアニメーションで説明するアプリです。
 - [何時に出る？](https://sorafjah.github.io/nanjinideru/): 予定の時間に着くためには何時に出たらいいか、到着時刻から出発時刻を逆算するアプリです。時間の逆算という生活に直結する考え方を練習できます。
 - [電車の乗り降り](https://sorafjah.github.io/densha-nori/): 急行や逆方向の電車も選べてしまう、みょうにリアルな乗り降りシミュレーションアプリです。
@@ -25,7 +25,7 @@
 - [途中経過を知らせるタイマー](https://sorafjah.github.io/tochu-timer/): 途中で止めやすくしたインターバルタイマー。途中経過を音で知らせる。何分何秒ごとや、終わりから何分何秒ごとに音を鳴らすかなどを設定できる。
 - [筋トレ・ストレッチタイマー](https://sorafjah.github.io/interval-timer/): 30秒トレーニングして15秒休憩、のように運動と休憩を交互に繰り返せるインターバルタイマーです。時間やセット数を自由に設定できます。
 - [何分前何分後のプリント作成：ひとつの時刻から](https://sorafjah.github.io/nanpuntatta2/): ◯時◯分の△分後(前)は？のプリントを自動生成できるアプリ。 問題数・分の刻み・出題範囲・前後の切り替え可能。印刷して配布できます。
-- [時間割の問題メーカー](https://sorafjah.github.io/jikanwari/): 架空の時間割と、その読み取り問題を作成・印刷できる。
+- [時間割の問題メーカー](https://sorafjah.github.io/jikanwari/): 架空の時間割を作り、読み取り問題とあわせて作成・印刷できるアプリ。時間割の見方の練習に。
 - [時計の読み取りプリント作成](https://sorafjah.github.io/tokei-print/): 時計の読み方プリントを自動生成。何時何分か、時計の読み取りプリントを作成できる。1分ごと、5分ごとなど幅を設定できる。
 - [時刻の画像をダウンロードできるアプリ](https://sorafjah.github.io/jikoku-gazou/): 入力した時刻をアナログ時計として表示し、画像でダウンロードできるアプリです。自作教材への差し込みに。
 - [ランダムに時刻を表示するアプリ](https://sorafjah.github.io/jikoku-roulette/): 時刻の範囲と刻み幅を設定して、ランダムな時刻を表示できるアプリです。
@@ -38,7 +38,7 @@
 
 ## 計算
 
-- [お金の計算プリント](https://sorafjah.github.io/okane-print/): お金の計算をするプリントを作る
+- [お金の計算プリント](https://sorafjah.github.io/okane-print/): お金の計算問題のプリントを自動で作って印刷できるアプリ。
 - [連立方程式：プリント作成](https://sorafjah.github.io/renritsu/): 連立方程式のプリントを作成するアプリ。 編集もできるし、画像として一括ダウンロードできる。フォントもイイ感じ。 問題ごとの間隔を変えられる。
 - [数と式：プリント作成](https://sorafjah.github.io/sutoshiki/): 「数と式」のプリントを作成するアプリ。正負の数、文字式、累乗、平方根、の問題を作れる。編集もできるし、画像として一括ダウンロードできる。フォントもイイ感じ。
 - [一次方程式：プリント作成](https://sorafjah.github.io/houteishiki): 一次方程式のプリントを作成するアプリ。編集もできるし、画像として一括ダウンロードできる。フォントもイイ感じ。
@@ -65,8 +65,8 @@
 
 ## グラフ・図形
 
-- [立方体とカードのプリント](https://sorafjah.github.io/zukei/print.html): 立方体とカードの問題のプリントを作る
-- [表とグラフのプリント](https://sorafjah.github.io/graph-print/): 表とグラフを読み取るプリントを作る
+- [立方体とカードのプリント](https://sorafjah.github.io/zukei/print.html): 立方体とカードの問題のプリントを自動で作って印刷できるアプリ。
+- [表とグラフのプリント](https://sorafjah.github.io/graph-print/): 表とグラフを読み取る問題のプリントを自動で作って印刷できるアプリ。
 - [重ねる折る数える：図形](https://sorafjah.github.io/zukei/): ２つの図形を重ねたり、折り紙を折って切ったり、図形の中の三角形は何個あるか数えたりする。
 - [積み木の見え方](https://sorafjah.github.io/tsumiki-miru/): 正面や横からの積み木の見え方を考えたり、積んである個数を数えたりするアプリ。
 - [フラクタル：マンデルブロ](https://sorafjah.github.io/Mandelbrot/): マンデルブロ集合をズームし続けよう。拡大しても同じ形が現れ続ける、フラクタルの不思議を体感できます。
@@ -93,12 +93,12 @@
 
 ## 理科
 
-- [雨が降るしくみと循環まとめ２D](https://sorafjah.github.io/tenki/sikumi.html): 雨がふって地面からまた循環するまとめ２D
-- [寒冷前線・温暖前線３D](https://sorafjah.github.io/tenki/zensen.html): 寒冷前線と温暖前線のしくみの３D
-- [低気圧高気圧３D](https://sorafjah.github.io/tenki/kiatsu.html): 低気圧と高気圧のしくみの３D
+- [雨が降るしくみと循環まとめ２D](https://sorafjah.github.io/tenki/sikumi.html): 雨が降り、水が地面からまた空へ循環するしくみを、2Dの図でまとめて確認できる理科の教材。
+- [寒冷前線・温暖前線３D](https://sorafjah.github.io/tenki/zensen.html): 寒冷前線と温暖前線のしくみを、3Dで見て理解できる理科（天気）の教材。
+- [低気圧高気圧３D](https://sorafjah.github.io/tenki/kiatsu.html): 低気圧と高気圧のしくみを、3Dで見て理解できる理科（天気）の教材。
 - [雲と雨のしくみ３D：山](https://sorafjah.github.io/tenki/): 雲ができて雨が降るしくみの３Dの、山に当たって雨が降るバージョン。
-- [雲と雨のしくみ３D](https://sorafjah.github.io/tenki/kumo.html): 雲ができて雨が降るしくみの３D
-- [太陽系の惑星３D](https://sorafjah.github.io/taiyou-k/): 太陽系の惑星のサイズ感、距離感、公転周期などを知ろう
+- [雲と雨のしくみ３D](https://sorafjah.github.io/tenki/kumo.html): 雲ができて雨が降るしくみを、3Dで見て理解できる理科（天気）の教材。
+- [太陽系の惑星３D](https://sorafjah.github.io/taiyou-k/): 太陽系の惑星の大きさ・距離・公転周期などを、3Dで見ながら知る理科の教材。
 - [ジェットコースターの高さと速さ](https://sorafjah.github.io/jet-coaster/): ジェットコースターのコースの高さを変えたりしたら速さはどうなるだろう。
 - [太陽の南中高度](https://sorafjah.github.io/nanchu/): 春夏秋冬で太陽の南中高度が違うことを説明する用の３D。地上視点と宇宙視点を切り替えられる。
 - [月面探索２](https://sorafjah.github.io/lunar-exploration2/): 月面を歩いたり跳ねたり、こけたりして月面の重力が地球の６分の１なのを体験するアプリ。光る石を２個集めて帰ってこよう。
@@ -113,7 +113,7 @@
 ## 国語・読解
 
 - [漢字の読みとり](https://sorafjah.github.io/kanjiyomi/): 小中で習う漢字の読み取り問題およびプリントを作るアプリ。複数学年選べる。
-- [予定表・カレンダーの読み取り](https://sorafjah.github.io/yotei-app/): 予定表やカレンダーを読み取る練習をするアプリ。
+- [予定表・カレンダーの読み取り](https://sorafjah.github.io/yotei-app/): 予定表やカレンダーを見て、予定を読み取る練習ができるアプリ。生活で使う力の練習に。
 - [読み上げQR](https://sorafjah.github.io/yomiage-qr/): 言葉や文章をQRコードにする。そのQRコードを音声で読み上げてくれる。たとえば本にQRコード貼ってBOOKと読ませるとか、指示の文章を入れてQR宝探しとか、予定を読み上げるとか、使いかたいろいろ。
 - [フロアマップを作る５：gem](https://gemini.google.com/gem/1SpUdJKQgBd17RLOM8D45mnXKW8wnk1Vp?usp=sharing): 架空のフロアマップ画像を生成。ジャンルや営業時間などを相談して作る。相談がすんで画像を作る段階になったら「画像を生成」と「思考モード」にしておく。フロアマップの問題アプリに渡して使う。
 - [読み上げアプリ](https://sorafjah.github.io/yomiage-claude/): 入力した文章を読み上げてくれる読み上げアプリ。速度、音程を変えられる。自動停止をつけられる。claude製
@@ -123,18 +123,18 @@
 - [反論する（話す書く）gem](https://gemini.google.com/gem/15BigU5nfGfYMsSXqrie0nsmV4BrnLkJD?usp=sharing): 「自分の考え」を文章で入力すると、その論理の穴、根拠の薄さ、見落としている視点を指摘することで、多角的な思考力を養う手助け。
 - [根拠チェッカー・正しさ（考える）GPTs](https://chatgpt.com/g/g-695dff8ce2488191b005dc0661600e2c-gen-ju-tietuka): 入力された文章の主張・根拠・弱点・反例・条件付き修正を短く明確に返します。
 - [結論→理由→具体例→結論（話す書く）GPTs](https://chatgpt.com/g/g-695dfce3a2dc8191b3373c514eb4e7ca-jie-lun-li-you-ju-ti-li-jie-lun): 入力された文章を論理構成である「PREP法」に変えてライティングやスピーチの参考に。
-- [聞き取り問題２：下線や丸つけ：GPTs](https://chatgpt.com/g/g-69946604a2888191aab34afbcbe6a822-wen-kiqu-rixian-wan): テーマを伝えると、プリント印刷用ふりがなつきHTMLと、読み取り用テキストを出力。HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。
-- [音読サポートアプリ](https://g.co/gemini/share/9fa39d2d0837): 音声なし・手動で進める音読サポートアプリ。
-- [オウム返しするGPTs](https://chatgpt.com/g/g-685761129df08191905d9fc9dacdad68-oumufan-sigpt): 音声入力のメモ・テキスト読み上げ用。たまに違和感と漢字の読み間違いあり。聞き取り問題などで使う。
+- [聞き取り問題２：下線や丸つけ：GPTs](https://chatgpt.com/g/g-69946604a2888191aab34afbcbe6a822-wen-kiqu-rixian-wan): ChatGPT版：テーマを伝えると、プリント印刷用ふりがなつきHTMLと、読み取り用テキストを出力。HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。
+- [音読サポートアプリ](https://g.co/gemini/share/9fa39d2d0837): 音声は出さず、手動で1つずつ進めながら音読の練習ができるサポートアプリ（Geminiで作成）。
+- [オウム返しするGPTs](https://chatgpt.com/g/g-685761129df08191905d9fc9dacdad68-oumufan-sigpt): ChatGPT版：音声入力のメモ・テキスト読み上げ用。たまに違和感と漢字の読み間違いあり。聞き取り問題などで使う。
 - [金時さんとマッスルきゅうりの大冒険（geminiで絵本）](https://g.co/gemini/share/c13f619ccc0e): いろんなアイデアをgeminiのgemのstorybookに渡して作った物語。
-- [オウム返しするgem](https://gemini.google.com/gem/15NLEihksbiClDNv8BOQBMBul54hRgcxf?usp=sharing): 音声入力のメモ・テキスト読み上げ用。たまに違和感と漢字の読み間違いあり。聞き取り問題などで使う。
+- [オウム返しするgem](https://gemini.google.com/gem/15NLEihksbiClDNv8BOQBMBul54hRgcxf?usp=sharing): Gemini版：音声入力のメモ・テキスト読み上げ用。たまに違和感と漢字の読み間違いあり。聞き取り問題などで使う。
 - [テーマに沿ってイラスト4枚と聞き取り問題を作るgem](https://gemini.google.com/gem/1wRCx6eBg2HPoQDK1-WPoorjAuESfEWDs?usp=sharing): テーマを伝えると画像8枚＋聞き取り問題文のもとを作る。gem版
 - [事実・主張・根拠・曖昧（読む）GPTs](https://chatgpt.com/g/g-695dfa538ff48191b166f17e49fca59e-shi-shi-zhu-zhang-gen-ju-wofen-ketedu-mu): 入力された文章を事実・主張・根拠に分けて整理し、誤解の原因（あいまいさ）も指摘して、短く要約する。
 - [事実か意見かはっきりさせる（読む）gem](https://gemini.google.com/gem/1GPyBdBOoAF7ALLi0KmTyAQxX5H0IvNVQ?usp=sharing): 入力された文章を「客観的な事実」と「主観的な意見」に分類し、論理的な分析を提供
 - [短文読解ジェネレーター gem](https://gemini.google.com/gem/1rxJLRII-m8Po9OQfFHKDWlozrbNHHDix?usp=sharing): 短い文章の読解問題を作るgem。そのまま解答するのも、コピペして印刷するのもアリ。
-- [PISA型の読解問題ジェネレーター gem](https://gemini.google.com/gem/1dpl7SU8wQ7LUipjekQdjZWAxmnF9Gx85?usp=sharing): PISA型の読解問題を作るgem。
-- [国語ミニテスト作成GPTs](https://chatgpt.com/g/g-6970c97e8b6c8191b2e9c34629f4b19b-guo-yu-minitesutozuo-cheng): 語彙・文法・読解・言語運用の4種類の問題を作ってくれる。
-- [聞き取り問題２：下線や丸つけ：gem](https://gemini.google.com/gem/1NY0LR1o3KS1BGcFn7xhqzIsOcKAgbnMP?usp=sharing): テーマを伝えると、プリント印刷用ふりがなつきHTMLと、読み取り用テキストを出力。HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。
+- [PISA型の読解問題ジェネレーター gem](https://gemini.google.com/gem/1dpl7SU8wQ7LUipjekQdjZWAxmnF9Gx85?usp=sharing): PISA型（文章を読んで考えて答える形式）の読解問題を作ってくれるGeminiのgem。
+- [国語ミニテスト作成GPTs](https://chatgpt.com/g/g-6970c97e8b6c8191b2e9c34629f4b19b-guo-yu-minitesutozuo-cheng): 国語の語彙・文法・読解・言語運用の4種類のミニテストを作ってくれるChatGPTのGPTs。
+- [聞き取り問題２：下線や丸つけ：gem](https://gemini.google.com/gem/1NY0LR1o3KS1BGcFn7xhqzIsOcKAgbnMP?usp=sharing): Gemini版：テーマを伝えると、プリント印刷用ふりがなつきHTMLと、読み取り用テキストを出力。HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。
 - [予定などの読解問題作成：claude](https://claude.ai/public/artifacts/bd022126-9899-4f39-8c15-6723233583e5): 予定表などを読んで答えるプリントを作るアプリ。HTMLをダウンロードして印刷するか、HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。claudeにログインして使う。
 - [予定などの読解問題作成：gemini](https://gemini.google.com/share/3c6e62e89681): 予定表などを読んで答えるプリントを作るアプリ。ジャンルや難易度を選べる。geminiログインして使う。
 - [フロアマップを読み取るプリント](https://gemini.google.com/share/ccb4eb93ffce): フロアマップを読んで答えるプリント作成アプリ。HTMLをコピーして「HTMLを編集・印刷するアプリ」に渡して印刷。
@@ -192,54 +192,54 @@
 
 - [AIでオセロ上達](https://claude.ai/artifact/NXw77BQuHgAqUTDFcGac2r): コンピュータと対戦しながらオセロの考え方を学ぶ。勝つコツの解説つき。claudeにログインすると、AIコーチが打った手ごとにアドバイスし、相談にも答える。
 - [オセロロジック](https://sorafjah.github.io/othello2/): オセロの上達をめさすアプリ。ルールは知ってるけどどうすれば勝てるのか、どんな考え方でオセロを打てばいいのかを練習する。マスにさわると、置いたあとの様子が見える。おすすめの手と見比べられる。
-- [つんでパッカーン！](https://sorafjah.github.io/tsundepa/): 積み木をつんで、ボールを当ててパッカーン！とぶっ壊そう！
-- [クレーンゲーム](https://sorafjah.github.io/crane-game/): 予算を気にせずに好きなだけぬいぐるみをゲットだぜ♪
-- [ピタゴラ６](https://sorafjah.github.io/pitagora6): 球を転がしてドミノ倒したりしながらゴールを目指す
-- [ピタゴラ５](https://sorafjah.github.io/pitagora5): 球を壁沿いに転がしてゴールを目指す
+- [つんでパッカーン！](https://sorafjah.github.io/tsundepa/): 積み木を積み上げて、ボールを当ててパッカーンと壊す爽快ゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [クレーンゲーム](https://sorafjah.github.io/crane-game/): 予算を気にせず、好きなだけぬいぐるみをゲットできるクレーンゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [ピタゴラ６](https://sorafjah.github.io/pitagora6): 球を転がし、ドミノを倒しながらゴールを目指す、ピタゴラ装置のようなしかけゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [ピタゴラ５](https://sorafjah.github.io/pitagora5): 球を壁沿いに転がして、ゴールを目指すピタゴラ装置のようなゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [いとでビューン](https://sorafjah.github.io/swing5/): くも糸を飛ばしてびゅんびゅん飛んでいくゲームついに第５弾！fable5.2でやったらサクッとこのレベルができたすげぇ♪
-- [カタチめいろ](https://sorafjah.github.io/maze-katachi/): ハート、りんご、さかな、などのカタチの迷路。難易度６段階。
+- [カタチめいろ](https://sorafjah.github.io/maze-katachi/): ハート・りんご・さかななどのカタチをした迷路を解くゲーム。難易度は6段階。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [ムズめいろ](https://sorafjah.github.io/maze-muzui/): やさしい、ふつう、ちょいむず、２倍ムズ、３倍ムズ、5倍ムズ。
-- [ハンバーガータワー２](https://sorafjah.github.io/burger-tower2/): おちてくる具材をキャッチしてハンバーガータワーを作ろう。
+- [ハンバーガータワー２](https://sorafjah.github.io/burger-tower2/): 落ちてくる具材をキャッチして、ハンバーガータワーを高く積み上げるゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [３Dシューティング](https://sorafjah.github.io/shooting-3d/): ３Dのシューティングゲーム。ロックオンして雷で攻撃するのがきもちいい。
-- [つるつるろうか](https://sorafjah.github.io/turuturu/): つるつるのろうかを上手に滑って教室まで行こう！
-- [ブロック崩し３D](https://sorafjah.github.io/3d-brock/): ブロック崩しを３D化。だいぶおもしろい♪
-- [ポップシューター３D](https://sorafjah.github.io/pop-shooter3d/): ポップなシューティングゲームの３D
-- [ポップシューター](https://sorafjah.github.io/pop-shooter/): ポップなシューティングゲーム
-- [くもいとスウィング４](https://sorafjah.github.io/swing4/): くもの糸をシュッと出してビョーンと飛ぶゲーム
-- [ピタゴラ４](https://sorafjah.github.io/pitagora4/): ピタゴラなゲーム４
-- [3Dピンボール２](https://sorafjah.github.io/pinball2/): いわゆるピンボール。
-- [グライダー飛ばそう！](https://sorafjah.github.io/glider/): ジャンプ台からグライダーでビューンと飛び立とう♪
-- [トリさんミッション](https://sorafjah.github.io/kotori/): ゆったり空を飛んでミッションをクリアしよう♪
-- [隕石撃墜！](https://sorafjah.github.io/inseki/): 飛んでくる隕石を撃墜しよう！
+- [つるつるろうか](https://sorafjah.github.io/turuturu/): つるつるの廊下を上手に滑って、教室までたどり着くゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [ブロック崩し３D](https://sorafjah.github.io/3d-brock/): 定番のブロック崩しを3Dにしたゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [ポップシューター３D](https://sorafjah.github.io/pop-shooter3d/): ポップな雰囲気の3Dシューティングゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [ポップシューター](https://sorafjah.github.io/pop-shooter/): ポップな雰囲気のシューティングゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [くもいとスウィング４](https://sorafjah.github.io/swing4/): くもの糸を出してビョーンと飛び移っていくアクションゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [ピタゴラ４](https://sorafjah.github.io/pitagora4/): ピタゴラのようなしかけを動かして遊ぶゲーム（シリーズ4作目）。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [3Dピンボール２](https://sorafjah.github.io/pinball2/): ボールをはじいて点数をねらう、3Dのピンボールゲーム（2作目）。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [グライダー飛ばそう！](https://sorafjah.github.io/glider/): ジャンプ台からグライダーで飛び立つゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [トリさんミッション](https://sorafjah.github.io/kotori/): 鳥になってゆったり空を飛び、ミッションをクリアしていくゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [隕石撃墜！](https://sorafjah.github.io/inseki/): 飛んでくる隕石を撃ち落とすシューティングゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [電車にぬりえ](https://sorafjah.github.io/densha-nurie/): 電車にぬりえをして線路で走らせて遂べるアプリです。画像の読み込みにも対応しています。
 - [ぴよタンク](https://sorafjah.github.io/piyo-tank/): パンダ、いぬ、ねこ、ぴよがタンクに乗って敵の基地を破壊するゲームです。
 - [ぴよカート](https://sorafjah.github.io/piyo-kart/): カートでレースを楽しむゲームです。キャラクターごとに異なる走りの特性をよく考えて。
 - [ぴよシューティング](https://sorafjah.github.io/piyo-shooting/): せまりくる降石を擃ち落とす3Dシューティングゲームです。無料のAI（claude）でつくりました。
 - [ナイショのごはん](https://sorafjah.github.io/kossori-dog/): ロボ犬が飼い主にバレないように食べ物をこっそり集めるステルスゲームです。バレたらあまえてごまかしましょう。
 - [ハンバーガータワー](https://sorafjah.github.io/burger-tower/): ハンバーガーの具材を積み上げていくゲームです。物理演算でバランスをとっています。崩れないように積み上げよう。
-- [わすれんぼオバケ](https://sorafjah.github.io/wasurenbo-obake/): 学校に忘れ物をしたオバケに荷物を届けてあげよう。
+- [わすれんぼオバケ](https://sorafjah.github.io/wasurenbo-obake/): 学校に忘れ物をしたオバケに、荷物を届けてあげるゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [温泉卓球](https://sorafjah.github.io/onsen-takkyuu/): 浴衣を着てスリッパで打つ、温泉旅館風の卓球ゲームです。ラリーが続くとノッてきます。
 - [３D玉ころがし２](https://sorafjah.github.io/tamakoro2/): iPadを傾けて球を転がし、ゴールを目指すゲームです。傾きセンサーで体感的な操作を楽しめます。
 - [オセロ２人用](https://sorafjah.github.io/othello/): ２人で対戦できるオセロゲームです。ルールをまちがえたら案内が出るので、順番やルールの理解を助けたいときにも。
-- [まつりの射的](https://sorafjah.github.io/shatekix/): たまに当たらないのがお祭りの射的♪
+- [まつりの射的](https://sorafjah.github.io/shatekix/): お祭りの射的で遊ぶゲーム。たまに当たらないのも、お祭りらしさ。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [エアホッケー２人用](https://sorafjah.github.io/air-hockey/): iPadで２人同時に対戦できるエアホッケーゲームです。友達と気軽に遊べます。
 - [ビリヤード：2人用](https://sorafjah.github.io/billiard/): 3Dで再現されたビリヤード台で遊べる2人用ゲームです。ミニゲームも収録されています。
 - [ドローンおばけ退治２](https://sorafjah.github.io/obake-drone2/): ドローンを操作しておばけをライトで照らして退治するゲームです。
 - [自分が大怪獣](https://sorafjah.github.io/kaijyuu/): 大怪獣になってレーザー光線やパンチで街を壊せるゲームです。力いっぱい暴れていろいろ発散したいときにどうぞ。
 - [パンダころころ](https://sorafjah.github.io/pandas/): かわいいパンダを愛でるだけ♪気持ちやすらぐ視覚コンテンツ。タップで笹を置く、パンダをなでる、持ち上げる。8匹それぞれ違う性格でコロコロ動き回ります。
 - [パンダさんぽ](https://sorafjah.github.io/panda-runner/): パンダがてくてくお散歩している。ササ大好きニンジンはきらい。
-- [ドローンレース２](https://sorafjah.github.io/drone-race2/): 実際のドローンと同じ操作の仕方でゴールを目指す。
-- [つみきくずし](https://sorafjah.github.io/tsumiki-kuzushi/): ボールを投げてつみきをくずしたり、つみきを積んだり。
+- [ドローンレース２](https://sorafjah.github.io/drone-race2/): 実際のドローンと同じ操作で、コースのゴールを目指すレースゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [つみきくずし](https://sorafjah.github.io/tsumiki-kuzushi/): ボールを投げて積み木を崩したり、積み木を積んだりして遊ぶゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [電車を運転](https://sorafjah.github.io/densha/): 電車を動かして、駅のちょうどいい場所に定刻に止めるゲームです。運転の感覚を疰似体験できます。
-- [武士ゲー](https://sorafjah.github.io/sword/): 光る剣で戦う剣術格ゲー
+- [武士ゲー](https://sorafjah.github.io/sword/): 光る剣で戦う、剣術の対戦アクションゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [レジのバイトでバーコード](https://sorafjah.github.io/barcode-hunter/): 商品を回転させて隠れたバーコードを探し、スキャンするゲームです。客を怒らせないように〜
-- [ユンボ：パワーショベル３D](https://sorafjah.github.io/yumbo/): ハサミのついたパワーショベルで荷物を運ぶ♪
+- [ユンボ：パワーショベル３D](https://sorafjah.github.io/yumbo/): ハサミのついたパワーショベルを操作して、荷物を運ぶ3Dゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [ドローンレース１](https://sorafjah.github.io/drone-race/): ドローンの楽しさを気軽に体験。高速飛行を楽しめるレースゲーム。自動で進む仕様なので、操作に不慣れでも爽快感を味わえます。
-- [ドローンシミュレーター](https://sorafjah.github.io/drone-delivery/): 本物のドローンと同じ操作の仕方で荷物を運ぶ♪
+- [ドローンシミュレーター](https://sorafjah.github.io/drone-delivery/): 本物のドローンと同じ操作で荷物を運ぶ、ドローン操縦の体験ゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [侍スラッシュ](https://sorafjah.github.io/samurai/): 迫ってくるアイテムを次々に斬っていくアクションゲームです。反射神経や手先の操作をテンポよく鍘えたいときにどうぞ。
-- [モトクロス](https://sorafjah.github.io/piyo-cross/): モトクロスレースで突っ走る！
+- [モトクロス](https://sorafjah.github.io/piyo-cross/): モトクロスバイクでコースを走り抜けるレースゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [はちゃめちゃ！ぴよレーサー♪](https://sorafjah.github.io/city-racer/): 街中を走りまわるレースゲームです。ぶつかったりひっくり返ったり！爨快なアクションを楽しめます。
-- [アシュランチ](https://sorafjah.github.io/ash-lunch/): 阿修羅が食べ放題ランチ。ときどき筋トレ。食べ過ぎたら…
+- [アシュランチ](https://sorafjah.github.io/ash-lunch/): 阿修羅になって食べ放題ランチを楽しむゲーム。ときどき筋トレも。食べ過ぎたらどうなる？ iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [ストラックアウト](https://sorafjah.github.io/batter1000): ノックして１から９の的に当てるゲーム。スワイプ時の高さや角度で打ち分けられるらしい。
 - [海中さんぽ](https://sorafjah.github.io/submarine/): 海の中を進みながら魚介類をつかまえる、iPad向けの探索ゲームです。のんびりムードでリラックスして楽しめます。
 - [ぴよランナー２](https://sorafjah.github.io/piyo-runner2/): ヒヨコが走る3Dランゲームです。タイム制でBGMも流れ、時間内にゴールを目指す達成感を味わえます。
