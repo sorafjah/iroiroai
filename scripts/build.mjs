@@ -117,7 +117,7 @@ async function main() {
   const round = appCount >= 100 ? Math.floor(appCount / 100) * 100 : Math.floor(appCount / 10) * 10;
   console.log(`表示対象 ${items.length}件（うちアプリ ${appCount}件 → 「${round}＋」）、非表示 ${raw.length - items.length}件`);
 
-  const title = `${SITE_NAME}｜特別支援教育に使える無料の教育アプリ集（${round}本以上）`;
+  const title = `AI 教育アプリ${round}＋`; // タブ・リンクのタイトル・h1 を同じ表記にそろえる
   const description =
     `特別支援学級の先生がAIで作った、無料・インストール不要の教育アプリ集。` +
     `時計・計算・グラフ・理科・国語・社会・ゲームなど、iPadやスマホで使えるアプリを${round}本以上公開しています。`;
