@@ -126,6 +126,12 @@ async function main() {
   const byCat = new Map(CATEGORIES.map((c) => [c, []]));
   items.forEach((a) => { if (byCat.has(a.cat)) byCat.get(a.cat).push(a); });
 
+  const NEW_DAYS = 7; // index.html の NEW_DAYS と同じ
+  const isNew = (a) => {
+    const t = a.date ? new Date(a.date).getTime() : NaN;
+    return !isNaN(t) && (Date.now() - t) / 86400000 <= NEW_DAYS;
+  };
+
   const cardHtml = (a) => {
     const url = safeUrl(a.url);
     const marks = `${a.hebi ? '🌻' : ''}${a.star ? '⭐' : ''}`;
@@ -134,7 +140,9 @@ async function main() {
       (marks ? `<span class="marks">${marks}</span>` : '') +
       `<span class="card-title">${escHtml(oneLine(a.title))}</span></div>` +
       `<div class="card-desc">${escHtml(oneLine(a.desc))}</div>` +
-      (a.tool ? `<div class="card-footer"><span class="tag tool">${escHtml(oneLine(a.tool))}</span></div>` : '') +
+      (a.tool || isNew(a)
+        ? `<div class="card-footer">${a.tool ? `<span class="tag tool">${escHtml(oneLine(a.tool))}</span>` : ''}${isNew(a) ? '<span class="tag new">NEW</span>' : ''}</div>`
+        : '') +
       `</div>`;
     return url
       ? `<a class="card${a.hebi ? ' is-hebi' : ''}" href="${escHtml(url)}" target="_blank" rel="noopener">${body}</a>`
@@ -185,7 +193,17 @@ async function main() {
   let html = await readFile(indexPath, 'utf8');
   html = replaceBlock(html, 'SEO', seoHtml);
   html = replaceInline(html, 'H1', `📚 AI 教育アプリ${round}＋`);
-  html = replaceBlock(html, 'STATIC-LIST', listHtml);
+  // 見えるところ：NEWタブと同じ表示（JSの初期表示と一致させ、切り替わりのちらつきを防ぐ）
+  // NEWが1件も無いときは、JSと同じく「すべて」を最初から見せる
+  const newApps = items.filter(isNew);
+  const newHtml = newApps.length
+    ? `<section class="cat-section"><div class="cat-header"><span class="cat-title">新しいアプリ</span>` +
+      `<span class="cat-count">${newApps.length}件</span></div>` +
+      `<div class="cards">\n${newApps.map(cardHtml).join('\n')}\n</div></section>`
+    : listHtml;
+  html = replaceBlock(html, 'STATIC-LIST', newHtml);
+  // 検索エンジン・AI向け：全アプリ分のリンク（ふだんは画面に出さない）
+  html = replaceBlock(html, 'SEO-LIST', newApps.length ? listHtml : '');
   await writeFile(indexPath, html);
 
   // ----- llms.txt -----
