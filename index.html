@@ -542,6 +542,10 @@ footer a { color: var(--accent); }
 </div></section>
 <!-- STATIC-LIST:END -->
 </main>
+<div id="seoList" hidden>
+<!-- SEO-LIST:START -->
+<!-- SEO-LIST:END -->
+</div>
 <div class="no-results" id="noResults">一致するアプリが見つかりませんでした。</div>
 
 <footer>
@@ -691,6 +695,11 @@ async function loadData() {
     render();
   } catch(e) {
     // 最初から書き込まれている一覧（自動生成）があるときは、それをそのまま見せる
+    const seo = document.getElementById('seoList');
+    if (seo && seo.querySelector('.cat-section')) { // データが取れないときは、全アプリ一覧を見せる
+      document.getElementById('main').innerHTML = seo.innerHTML;
+      return;
+    }
     if (document.querySelector('#main .cat-section')) return;
     document.getElementById('main').innerHTML =
       `<div class="error-msg">⚠️ データの取得に失敗しました。<br><small>${e.message}</small></div>`;
