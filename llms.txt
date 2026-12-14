@@ -196,8 +196,12 @@
 
 ## ゲーム
 
-- [ドラゴン3D(試作)](https://sorafjah.github.io/dragon/): ドラゴンに乗って渓谷と洞窟を飛び、ほのおで氷をとかして宝石を集める3Dゲーム（試作）。iPadなどのタブレット向け。PC・スマホでも遊べます。アイデア募集中。
-- [バトル3D（試作）](https://sorafjah.github.io/battle3d/): ロボットで1対1に戦う3D対戦アクション。スティックで動き、「うつ」「きる」「ブースト」の3ボタンで撃つ・斬る・ダッシュ・ジャンプ。ロックオンは自動。試作版。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [冒険野郎：claude試作２](https://sorafjah.github.io/boukenyarou/sonnet2.html): 差が歴然としてるのでclaudeだけ続きを作った。
+- [冒険野郎：gemini試作](https://sorafjah.github.io/boukenyarou/gemini.html): geminiとclaudeで同じプロンプトで試作したgemini：neon版 ３Dアクションゲームを作りたいので相談に載ってほしい。主人公は人型ロボ。テンガロンハットをかぶっていてジーパン。（中略）スマホを基本にしつつipadやらPCでも使いたい。githubに載せて使うつもり。
+- [冒険野郎：claude試作](https://sorafjah.github.io/boukenyarou/sonnet.html): geminiとclaudeで同じプロンプトで試作したclaude：sonnet版 ３Dアクションゲームを作りたいので相談に載ってほしい。主人公は人型ロボ。テンガロンハットをかぶっていてジーパン。（中略）スマホを基本にしつつipadやらPCでも使いたい。githubに載せて使うつもり。
+- [デカい敵を倒せ！(試作)](https://sorafjah.github.io/dekai/): ローラー戦士で巨大なザリガニ・キャタピラロボ・氷のドラゴンと戦う3Dボス戦。スティックで動き、ジャンプとアタックで戦う。弱点をねらい、かぶとわりで大ダメージ。iPadなどのタブレット向け。PC・スマホでも遊べます。よくなるアイデア募集中
+- [ドラゴン3D(試作)](https://sorafjah.github.io/dragon/): ドラゴンに乗って けいこく・どうくつ・よぞら の3ステージを飛ぶ3Dゲーム（試作）。わかれみちを自分でえらび、ほのおで氷をとかし、レーザーで岩やおばけをうつ。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [バトル3D（試作）](https://sorafjah.github.io/battle3d/): ロボットで1対1に戦う3D対戦アクション。スティックとアタック・ブースト・ジャンプの3ボタンで操作。近いとソード、遠いとビームに自動で切り替わる。全3ステージ。試作版。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [ドローンショー(AIで)](https://claude.ai/artifact/1YmGTop12FGD7qnW6Qsv5N): 「でんしゃが せんろを はしって、そらへ とんでいく」のように文章で書くと、Claudeが形と動きを組み立てて、光るドローン1000機のショーにする。できたショーを文章でなおすこともできる。BGMつき。claudeにログインして使います。
 - [ドローンショー](https://sorafjah.github.io/droneshow/): 光るドローン1000機で夜空にショーをつくる3Dアプリ。スタンプ・文字・おえかきで形をえらび、BGMに合わせて上演する。かんたん・ふつう・じゆうの3段階。iPadなどのタブレット向け。PC・スマホでも使えます。
 - [ジェットスライダー](https://sorafjah.github.io/slider/): ウォータースライダーのように上下左右に曲がるコースを高速ですべる3Dゲーム。ゆびを横に動かしてリングを集め、ブーストをつないで加速する。コースの長さは「ふつう」「ながい」から選べる。iPadなどのタブレット向け。PC・スマホでも遊べます。
@@ -219,8 +223,8 @@
 - [３Dシューティング](https://sorafjah.github.io/shooting-3d/): ３Dのシューティングゲーム。ロックオンして雷で攻撃するのがきもちいい。
 - [つるつるろうか](https://sorafjah.github.io/turuturu/): つるつるの廊下を上手に滑って、教室までたどり着くゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [ブロック崩し３D](https://sorafjah.github.io/3d-brock/): 定番のブロック崩しを3Dにしたゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
-- [ポップシューター３D](https://sorafjah.github.io/pop-shooter3d/): ポップな雰囲気の3Dシューティングゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
-- [ポップシューター](https://sorafjah.github.io/pop-shooter/): ポップな雰囲気のシューティングゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [ポップシューティング３D](https://sorafjah.github.io/pop-shooter3d/): ポップな雰囲気の3Dシューティングゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
+- [ポップシューティング](https://sorafjah.github.io/pop-shooter/): ポップな雰囲気のシューティングゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [くもいとスウィング４](https://sorafjah.github.io/swing4/): くもの糸を出してビョーンと飛び移っていくアクションゲーム。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [ピタゴラ４](https://sorafjah.github.io/pitagora4/): ピタゴラのようなしかけを動かして遊ぶゲーム（シリーズ4作目）。iPadなどのタブレット向け。PC・スマホでも遊べます。
 - [3Dピンボール２](https://sorafjah.github.io/pinball2/): ボールをはじいて点数をねらう、3Dのピンボールゲーム（2作目）。iPadなどのタブレット向け。PC・スマホでも遊べます。
