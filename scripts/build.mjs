@@ -104,8 +104,8 @@ async function main() {
   if (unknownCats.length) console.warn('index.html のカテゴリ一覧にないカテゴリ（静的一覧には載せません）:', unknownCats);
 
   // 件数の基準：GitHub Pages（sorafjah.github.io）で公開している自作アプリのみ
-  // （gem・GPTs・外部サイトへのリンク、および「リンク」「そのた・素材」カテゴリは数えない）
-  const NOT_APP_CATS = ['リンク', 'そのた・素材'];
+  // （gem・GPTs・外部サイトへのリンク、および「リンク」「そのた・素材」「ゲーム」カテゴリは数えない）
+  const NOT_APP_CATS = ['リンク', 'そのた・素材', 'ゲーム'];
   const isOwnApp = (a) => {
     try {
       return new URL(a.url).hostname === 'sorafjah.github.io';
