@@ -616,7 +616,7 @@ const CATEGORIES = [
 let starOnly  = false;
 let newOnly   = true;   // 初期表示はNEWタブ
 let hebiOnly  = false;
-let dateSort  = false;  // 「すべて」を新しい順1本で表示
+let dateSort  = true;   // 「すべて」を新しい順1本で表示（ボタンで解除するとジャンル別）
 let activeCat = 'all';
 let allApps   = [];
 
@@ -667,6 +667,7 @@ function setCat(cat, btn) {
   if (hebiOnly) return; // まずみて中はジャンル切り替え不可
   activeCat = cat;
   newOnly = false;
+  if (cat === 'all') dateSort = true; // 「すべて」を選んだら新しい順から
   document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   render();
@@ -681,6 +682,7 @@ function toggleNewCat(btn) {
     activeCat = 'all';
   } else {
     // NEWを解除したら「すべて」をアクティブに戻す
+    dateSort = true;
     const allBtn = document.querySelector('.cat-row .cat-btn');
     if (allBtn) allBtn.classList.add('active');
   }
