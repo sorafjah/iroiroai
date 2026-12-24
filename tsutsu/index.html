@@ -60,7 +60,7 @@ b.m{font-variant-numeric:tabular-nums}
 <div class="row" role="group" aria-label="筒の種類">
 <button id="kC">片方をふさぐ</button><button id="kO">両方あける</button></div>
 <canvas id="cv" role="img" aria-label="筒の中の空気の動き"></canvas>
-<p class="cap">白い点は空気、黄色い線は空気が左右に動く幅です。ゆっくりにして描いています。筒の太さは大きめに描いています。</p>
+<p class="cap">白い点と黄色い点は空気のつぶで、左右に行ったり来たりします。黄色い線の長さが、黄色い点の動く幅（ξ の大きさの2倍）です。ゆっくりにして描いています。筒の太さは大きめに描いています。</p>
 <div class="read"><div><div id="note"></div><div id="hz"></div></div><button id="play">音を鳴らす</button></div>
 <div class="lab"><span>筒の長さ L</span><span id="vL"></span></div>
 <div class="ctl"><button id="Lm" aria-label="0.1cm短く">−</button><input id="L" type="range" min="15" max="100" step="0.1" aria-label="筒の長さ"><button id="Lp" aria-label="0.1cm長く">＋</button></div>
@@ -121,7 +121,7 @@ b.m{font-variant-numeric:tabular-nums}
 <div class="st"><div><h3>なぜ筒は、決まった音だけ鳴るのか</h3>
 <p>筒の口をフーッと吹くと、いろいろな回数のゆれがまざって入ります。ゆれは筒の端ではね返り、中を行ったり来たりします。</p>
 <p>ブランコは、ちょうどよいタイミングで押すと大きくなります。筒も同じで、<b>はね返ってきたゆれと、次のゆれのタイミングが合う音だけ</b>が大きくなります。ほかの音は打ち消し合って消えます。</p>
-<p>行きの波と帰りの波を足すと、黄色い線のようになります。右へも左へも進まず、その場でゆれるだけの波です。これを定在波（ていざいは）と呼びます。</p></div>
+<p>行きの波と帰りの波を足すと、黄色い線のようになります。これは空気が<b>左右に</b>ずれた大きさを高さにしたグラフで、空気が上下に動くわけではありません。右へも左へも進まず、その場でゆれるだけの波です。これを定在波（ていざいは）と呼びます。</p></div>
 <canvas id="c5" role="img" aria-label="行きの波と帰りの波を足すと定在波になる"></canvas></div>
 <div class="st"><div><h3>ξ で見ると：空気の箱が縮んだり、ふくらんだり</h3>
 <p>空気の中に、小さな箱を考えます。音が通ると、箱の左の壁と右の壁が、それぞれ行ったり来たりします。<b>壁が動いた長さが ξ（クサイ）</b>です。</p>
@@ -145,6 +145,7 @@ b.m{font-variant-numeric:tabular-nums}
 <section class="why band"><div class="in">
 <h2>なぜ「4倍」や「2倍」なのか</h2>
 <p>筒に入っているのは、波の一部だけです。ふさいだ側では、空気は壁にぶつかるので動けません。あいた側では、空気がいちばん大きく動きます。この2つに合う、いちばん長い波が鳴ります。</p>
+<p><b>下の図の曲線は、グラフです。</b>空気は上下には動きません。線が中心からはなれている場所ほど、空気が<b>左右に</b>大きく動きます。</p>
 <div class="two">
 <figure><svg id="fC" viewBox="0 0 320 120" role="img" aria-label="片方をふさいだ筒には波の4分の1が入る"></svg><figcaption>片方をふさぐ：波の 1/4 が入る → λ = 4L</figcaption></figure>
 <figure><svg id="fO" viewBox="0 0 320 120" role="img" aria-label="両方あいた筒には波の2分の1が入る"></svg><figcaption>両方あける：波の 1/2 が入る → λ = 2L</figcaption></figure>
@@ -285,7 +286,7 @@ details{border-top:1px solid var(--line);margin-top:20px}summary{font-weight:700
 </style>
 <section class="band"><div class="in">
 <h2>記号の読み方</h2>
-<div class="big"><i>ξ</i><div><b>クサイ（グザイ、クシーとも読む）</b><p>空気のつぶが、もとの場所からどれだけ動いたか。「ためす」の図の、黄色い線がこれです。音の高さを出すだけなら、ξ の値を計算する必要はありません。</p></div></div>
+<div class="big"><i>ξ</i><div><b>クサイ（グザイ、クシーとも読む）</b><p>空気のつぶが、もとの場所からどれだけ動いたか。「ためす」の図で、黄色い点が左右に動くずれがこれです。音の高さを出すだけなら、ξ の値を計算する必要はありません。</p></div></div>
 <div class="sym" id="sym"></div>
 <details><summary>ξ の式から「4倍」「2倍」を出す（大学の書き方）</summary>
 <p>筒の中の空気は、次の波動方程式にしたがいます。c は音の速さです。</p>
@@ -364,15 +365,18 @@ const size=()=>{W=cv.clientWidth;const q=Math.min(devicePixelRatio||1,2);cv.widt
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const frame=ms=>{
   if(W){
-    const x0=10,len=S.L*(W-24)/100,h=62+S.d*(S.fine?5:0)+(S.fine?0:20),mid=88,top=mid-h/2,C=S.kind==='C';
+    const x0=12,len=S.L*(W-44)/100,h=62+S.d*(S.fine?5:0)+(S.fine?0:20),mid=88,top=mid-h/2,C=S.kind==='C';
     const w=Math.cos(still.matches?0:ms/1000*3),xi=u=>C?Math.sin(u*Math.PI/2):Math.cos(u*Math.PI);
     cx.clearRect(0,0,W,H);
     cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(x0,top,len,h);
     cx.fillStyle='rgba(255,255,255,.75)';
-    const nc=Math.max(6,Math.round(len/11)),amp=Math.min(11,len*.09);
-    for(let i=0;i<=nc;i++){const u=i/nc,x=x0+u*len+xi(u)*amp*w;for(let j=0;j<5;j++){cx.beginPath();cx.arc(x,top+h*(j+.5)/5,1.9,0,7);cx.fill();}}
-    const line=(s,a,lw)=>{cx.globalAlpha=a;cx.lineWidth=lw;cx.beginPath();for(let i=0;i<=50;i++){const u=i/50;cx.lineTo(x0+u*len,mid-xi(u)*s*(h/2-6));}cx.stroke();cx.globalAlpha=1;};
-    cx.strokeStyle='#ffd23f';line(1,.45,1.5);line(-1,.45,1.5);line(w,1,3.5);
+    const nc=Math.max(6,Math.round(len/11)),amp=Math.min(18,len*.11);
+    for(let i=0;i<=nc;i++){const u=i/nc,x=x0+u*len+xi(u)*amp*w;for(const j of[0,1,3,4]){cx.beginPath();cx.arc(x,top+h*(j+.5)/5,1.9,0,7);cx.fill();}}
+    for(const u of[0,.5,1]){
+      const c=x0+u*len,r=Math.abs(xi(u))*amp;
+      cx.strokeStyle='#ffd23f';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(c-r,mid+9);cx.lineTo(c+r,mid+9);cx.moveTo(c-r,mid-7);cx.lineTo(c-r,mid+13);cx.moveTo(c+r,mid-7);cx.lineTo(c+r,mid+13);cx.stroke();
+      cx.fillStyle='#ffd23f';cx.beginPath();cx.arc(c+xi(u)*amp*w,mid,5,0,7);cx.fill();
+    }
     cx.fillStyle='#e2935a';cx.fillRect(x0,top-8,len,8);cx.fillRect(x0,top+h,len,8);
     cx.fillStyle='#f6c8a2';cx.fillRect(x0,top-8,len,2.5);cx.fillRect(x0,top+h,len,2.5);
     if(C){cx.fillStyle='#e2935a';cx.fillRect(x0-8,top-8,8,h+16);}
