@@ -1,197 +1,86 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>初めての重積分</title>
-<meta name="description" content="高校の積分から二重積分、馬の鞍の曲面、馬蹄形の極座標、三重積分まで9章で学ぶ。図を指で回し、スライダーで動かして確かめる。確認問題つき。">
+<meta name="description" content="長方形を曲げてバウムクーヘンにするところから始める重積分。ページをめくって答えを先に見て、式はボタンで開く。馬の鞍、三重積分まで。">
 <link rel="canonical" href="https://sorafjah.github.io/iroiroai/juusekibun/">
-<meta property="og:type" content="website"><meta property="og:title" content="初めての重積分"><meta property="og:description" content="高校の積分から二重積分、馬の鞍の曲面、馬蹄形の極座標、三重積分まで9章で学ぶ。図を指で回し、スライダーで動かして確かめる。確認問題つき。"><meta property="og:url" content="https://sorafjah.github.io/iroiroai/juusekibun/"><meta property="og:image" content="https://sorafjah.github.io/iroiroai/juusekibun/ogp.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="初めての重積分"><meta property="og:description" content="長方形を曲げてバウムクーヘンにするところから始める重積分。ページをめくって答えを先に見て、式はボタンで開く。馬の鞍、三重積分まで。"><meta property="og:url" content="https://sorafjah.github.io/iroiroai/juusekibun/"><meta property="og:image" content="https://sorafjah.github.io/iroiroai/juusekibun/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#13120d);--ink:light-dark(#15140f,#f4f0e2);--sub:light-dark(#57544a,#b9b3a0);--y:light-dark(#ffce2e,#453700);--b:light-dark(#1f3fd6,#8299ff);--b2:light-dark(#1730a8,#5f78e6);--b3:light-dark(#6f86f0,#b3c0ff);--r:light-dark(#d9331c,#ff7a60);--line:light-dark(#d8d5ca,#3b382d);--on:light-dark(#fff,#13120d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13120d);--ink:light-dark(#15140f,#f4f0e2);--y:light-dark(#ffce2e,#453700);--b:light-dark(#1f3fd6,#8299ff);--b2:light-dark(#1730a8,#5f78e6);--b3:light-dark(#6f86f0,#b3c0ff);--r:light-dark(#d9331c,#ff7a60);--line:light-dark(#d8d5ca,#3b382d);--on:light-dark(#fff,#13120d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "BIZ UDPGothic","Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-x:clip}
-section,header,footer{padding:clamp(36px,6vw,72px) max(5vw,16px)}
-.in{max-width:1160px;margin:auto}
-h1{font-size:clamp(34px,7vw,52px);line-height:1.15;margin:0 0 12px}
-h2{font-size:clamp(25px,4.4vw,34px);line-height:1.35;margin:0 0 14px;word-break:auto-phrase}
-.t .katex-display{margin:.3em 0}
-p{margin:0 0 14px;max-width:38em}
-.two{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
-.t{overflow-x:auto;overflow-y:hidden;margin:0 0 14px;padding:4px 0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-x:clip}
+header{background:var(--y);padding:10px 16px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+main{max-width:1100px;margin:auto;padding:16px 16px 100px}
+h2{font-size:clamp(24px,5vw,34px);line-height:1.3;margin:4px 0 12px;word-break:auto-phrase}
+p{margin:0 0 12px}
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px}
+.page>h2{grid-column:1/-1}
+@media(min-width:800px){.page{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .fig svg,.fig canvas{display:block;width:100%;height:auto}
 canvas{touch-action:pan-y;cursor:grab}
-label{display:block;font-size:15px;margin-top:10px}
+label{display:block;font-size:15px}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--b)}
-.num{font-size:18px;margin:8px 0 0;font-variant-numeric:tabular-nums}.num b{font-size:26px;color:var(--r)}
-button{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;border:2px solid var(--b);border-radius:6px;background:none;color:var(--b);cursor:pointer}
-button[aria-pressed=true]{background:var(--b);color:var(--on)}
+.pon{font-size:18px;border:3px solid var(--ink);border-radius:14px;padding:12px 16px;text-align:center}
+.pon b{display:block;font-size:clamp(34px,9vw,48px);line-height:1.3;color:var(--r)}
+.num{text-align:center;font-variant-numeric:tabular-nums;font-size:15px}
+button{font:inherit;font-size:16px;min-height:44px;padding:6px 18px;border:2px solid var(--b);border-radius:8px;background:none;color:var(--b);cursor:pointer}
+button[aria-pressed=true],.go{background:var(--b);color:var(--on)}
+button:disabled{opacity:.35}
 :focus-visible{outline:3px solid var(--r);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.q{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
-.q p{margin-bottom:10px}.a{margin-top:10px;min-height:1.8em}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.steps{border-top:2px solid var(--line);margin-top:12px;padding-top:12px}
+.t{overflow-x:auto;overflow-y:hidden}.t .katex-display{margin:.4em 0 .9em}
 text{font-family:inherit;fill:var(--ink)}
-.y{background:var(--y)}.y input{accent-color:var(--ink)}
-.y .num b{color:inherit}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+nav button{min-width:110px}
+#ai{max-width:1100px;margin:-80px auto 0;padding:0 16px 100px}
+#ai div.box{border-top:2px solid var(--line);padding-top:14px}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#log p{white-space:pre-wrap;overflow-wrap:anywhere}#log .me{font-weight:700}
 </style></head><body>
-<header class="y"><div class="in two" style="align-items:center">
-<div><h1>初めての<wbr>重積分</h1>
-<p>高校の「線の上の積分」から出発して、面の上、立体の中へ進みます。途中で馬の鞍が出てきたり、長方形がぐにゃっと馬蹄形になったりします。</p>
-<p>高校の積分をなんとなく知っていれば始められます。大学の数学は初めてで大丈夫です。</p>
-<label for="h">長方形を曲げてみる</label><input type="range" id="h" min="0" max="100" value="100"></div>
-<div class="fig"><svg id="hs" viewBox="0 0 440 270" role="img" aria-label="長方形の格子が馬蹄形に曲がる図"></svg></div>
-</div></header>
-<nav><section style="padding-bottom:0"><div class="in"><h2>進む順番</h2><div id="toc" class="row"></div></div></section></nav>
-
-<section id="s1"><div class="in two"><div><h2>積分は、細く切って足すこと</h2>
-<p>曲線の下の面積は、細い長方形をたくさん並べれば近づけます。1本の面積は、高さ × 幅です。</p>
-<div class="t" data-x="\underbrace{f(x)}_{\text{高さ}}\times\underbrace{dx}_{\text{幅}}"></div>
-<p>これを全部足したものが積分です。記号 ∫ は Sum の S を縦に伸ばした形で、「足す」と読んでかまいません。</p>
-<div class="t" data-x="\int_0^1 x^2\,dx=\left[\frac{x^3}{3}\right]_0^1=\frac13"></div>
-<p>この先も、することは同じです。変わるのは「何を細かく切るか」だけです。</p></div>
-<div class="fig"><svg id="f1" viewBox="0 0 440 320" role="img" aria-label="放物線の下を長方形で埋める図"></svg>
-<label for="n1">切る本数</label><input type="range" id="n1" min="2" max="60" value="8"><p class="num" id="o1" aria-live="polite"></p></div></div></section>
-
-<section id="s2"><div class="in two"><div><h2>床の上に柱を立てると、二重積分</h2>
-<p>今度は床に広がりがあります。床を小さな四角に切り、それぞれの上に柱を立てます。1本の体積は、高さ × 底面積です。</p>
-<div class="t" data-x="\underbrace{f(x,y)}_{\text{高さ}}\times\underbrace{dx\,dy}_{\text{底面積}}"></div>
-<p>柱を全部足すと、曲がった屋根の下の体積になります。床の範囲を D と書きます。</p>
-<div class="t" data-x="\iint_D f(x,y)\,dx\,dy"></div>
-<p>∫ が2つあるのは、横方向と奥行き方向の2回足すからです。図の屋根は、次の式です。</p>
-<div class="t" data-x="f(x,y)=2-x^2-y^2\quad(0\le x\le1,\ 0\le y\le1)"></div></div>
-<div class="fig"><canvas id="c2" height="340" role="img" aria-label="床の上に柱を並べた立体"></canvas>
-<label for="n2">1辺を切る数（図は横になぞると回ります）</label><input type="range" id="n2" min="2" max="24" value="6"><p class="num" id="o2" aria-live="polite"></p></div></div></section>
-
-<section id="s3"><div class="in two"><div><h2>計算は、食パンのように1枚ずつ</h2>
-<p>柱を一気に足すのは大変なので、まず1列だけ足して「断面積」を出します。このとき y は、ただの数だと思って止めておきます。</p>
-<div class="t" data-x="A(y)=\int_0^1(2-x^2-y^2)\,dx=\frac53-y^2"></div>
-<p>次に、その断面を y 方向へ足します。</p>
-<div class="t" data-x="\int_0^1\left(\frac53-y^2\right)dy=\frac53-\frac13=\frac43"></div>
-<p>つまり二重積分は、高校の積分を2回するだけです。内側から順番に片づけます。片方の文字を止めるこの考え方は、大学1年で習う「偏微分」と同じです。</p></div>
-<div class="fig"><canvas id="c3" height="340" role="img" aria-label="立体の断面を1枚選んだ図"></canvas>
-<label for="n3">断面の位置 y</label><input type="range" id="n3" min="0" max="15" value="6"><p class="num" id="o3" aria-live="polite"></p></div></div></section>
-
-<section id="saddle"><div class="in two"><div><h2>馬の鞍の形をした曲面</h2>
-<p>屋根の形は、山や谷だけではありません。引き算が入ると、馬の背に置く鞍のように反った面になります。</p>
-<div class="t" data-x="z=x^2-y^2"></div>
-<p>y を止めて x 方向に切ると、断面は谷の形です。馬の頭としっぽの側が上がります。</p>
-<p>x を止めて y 方向に切ると、今度は山の形です。足を下ろす側が下がります。</p>
-<p>真ん中の点では、どちら向きの傾きも 0 です。</p>
-<div class="t" data-x="\frac{\partial z}{\partial x}=2x=0,\qquad\frac{\partial z}{\partial y}=-2y=0"></div>
-<p>それなのに、頂上でも谷底でもありません。1つの文字だけで見る世界と大きく違うところで、この点を「鞍点（あんてん）」と呼びます。</p>
-<p>積分では、床より下の部分はマイナスとして足します。床を -1 から 1 の正方形にすると、上と下がちょうど打ち消し合います。</p>
-<div class="t" data-x="\int_{-1}^{1}\!\int_{-1}^{1}(x^2-y^2)\,dx\,dy=0"></div></div>
-<div class="fig"><canvas id="cs" height="340" role="img" aria-label="馬の鞍の形の曲面。床より上が青、下が赤"></canvas>
-<p>青は床より上、赤は床より下です。横になぞると回ります。</p>
-<div class="row"><button id="sx" aria-pressed="true">x 方向に切る</button><button id="sy" aria-pressed="false">y 方向に切る</button></div>
-<label for="ns">切る位置</label><input type="range" id="ns" min="0" max="20" value="10"><p class="num" id="os" aria-live="polite"></p></div></div></section>
-
-<section id="s4"><div class="in two"><div><h2>床が四角でないときは、端が動く</h2>
-<p>床が三角形だと、切る場所によって線の長さが変わります。だから内側の積分の端に、文字が入ります。</p>
-<p>縦に切ると、y は 0 から x までです。</p>
-<div class="t" data-x="\int_0^1\!\left(\int_0^{x}xy\,dy\right)dx=\int_0^1\frac{x^3}{2}\,dx=\frac18"></div>
-<p>横に切ると、x は y から 1 までです。</p>
-<div class="t" data-x="\int_0^1\!\left(\int_y^{1}xy\,dx\right)dy=\int_0^1\frac{y-y^3}{2}\,dy=\frac18"></div>
-<p>同じ床なので、答えも同じです。迷ったら床の絵を描き、線を1本引いて、どこから入ってどこへ出るかを見ます。</p></div>
-<div class="fig"><svg id="f4" viewBox="0 0 440 340" role="img" aria-label="三角形の範囲を縦または横に切る図"></svg>
-<div class="row"><button id="bv" aria-pressed="true">縦に切る</button><button id="bh" aria-pressed="false">横に切る</button></div>
-<label for="n4">切る位置</label><input type="range" id="n4" min="5" max="95" value="65"><p class="num" id="o4" aria-live="polite"></p></div></div></section>
-
-<section id="s5" class="y"><div class="in two"><div><h2>長方形が馬蹄形になる、極座標</h2>
-<p>丸い範囲を x と y で書くと、端がルートだらけになります。そこで、中心からの距離 r と角度 θ で場所を表します。</p>
-<div class="t" data-x="x=r\cos\theta,\qquad y=r\sin\theta"></div>
-<p>r が 1 から 2、θ が 0 から π の範囲は、r と θ の世界ではただの長方形です。それを x と y の世界に置くと、馬蹄形になります。</p>
-<p>ただし、曲げると外側ほど引き伸ばされます。小さなマスの横幅は dθ ではなく、弧の長さ r dθ です。だから面積に r が付きます。</p>
-<div class="t" data-x="dx\,dy=r\,dr\,d\theta"></div>
-<p>馬蹄形の面積は、こう出ます。</p>
-<div class="t" data-x="\int_0^{\pi}\!\int_1^2 r\,dr\,d\theta=\pi\cdot\frac{4-1}{2}=\frac{3\pi}{2}"></div>
-<p>半円から半円を引いた (4π − π) ÷ 2 と、ちゃんと合います。</p></div>
-<div class="fig"><svg id="f5" viewBox="0 0 440 270" role="img" aria-label="曲げると外側のマスが大きくなる図"></svg>
-<label for="t5">曲げぐあい</label><input type="range" id="t5" min="0" max="100" value="100">
-<label for="r5">赤いマスの位置（内側から外側へ）</label><input type="range" id="r5" min="0" max="4" value="4"><p class="num" id="o5" aria-live="polite"></p></div></div></section>
-
-<section id="s6"><div class="in two"><div><h2>伸び縮みの倍率が、ヤコビアン</h2>
-<p>極座標の r は、「マスの面積が何倍になったか」でした。ほかの変換でも同じように倍率を掛けます。</p>
-<p>とても小さなマスは、変換すると平行四辺形になります。その面積は、2本の辺の矢印から出せます。これが行列式です。</p>
-<div class="t" data-x="\text{面積}=\left|\det\begin{pmatrix}a&c\\b&d\end{pmatrix}\right|=|ad-bc|"></div>
-<p>矢印の中身は「u を少し動かすと x と y がどれだけ動くか」、つまり偏微分です。</p>
-<div class="t" data-x="J=\begin{vmatrix}\dfrac{\partial x}{\partial u}&\dfrac{\partial x}{\partial v}\\[2mm]\dfrac{\partial y}{\partial u}&\dfrac{\partial y}{\partial v}\end{vmatrix}"></div>
-<p>極座標で計算すると、さっきの r が出てきます。</p>
-<div class="t" data-x="\begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix}=r(\cos^2\theta+\sin^2\theta)=r"></div></div>
-<div class="fig"><svg id="f6" viewBox="0 0 440 320" role="img" aria-label="2本の矢印が作る平行四辺形"></svg>
-<label for="a6">青い矢印の横 a</label><input type="range" id="a6" min="5" max="30" value="20">
-<label for="c6">赤い矢印の横 c</label><input type="range" id="c6" min="0" max="20" value="8">
-<label for="d6">赤い矢印の縦 d</label><input type="range" id="d6" min="0" max="20" value="15"><p class="num" id="o6" aria-live="polite"></p></div></div></section>
-
-<section id="s7"><div class="in two"><div><h2>ごほうび、釣鐘の体積</h2>
-<p>次の積分は、統計の正規分布に出てくる大事なものです。でも、高校のやり方では原始関数が書けません。</p>
-<div class="t" data-x="I=\int_{-\infty}^{\infty}e^{-x^2}dx"></div>
-<p>そこで2つ掛けて、面の上の積分に変えてしまいます。形は図のような釣鐘です。</p>
-<div class="t" data-x="I^2=\iint e^{-(x^2+y^2)}\,dx\,dy"></div>
-<p>釣鐘は丸いので、極座標にします。すると、付いてきた r のおかげで計算できます。</p>
-<div class="t" data-x="I^2=\int_0^{2\pi}\!\int_0^{\infty}e^{-r^2}r\,dr\,d\theta=2\pi\cdot\frac12=\pi"></div>
-<div class="t" data-x="I=\sqrt{\pi}"></div>
-<p>次元を上げたほうが簡単になる、重積分の名場面です。</p></div>
-<div class="fig"><canvas id="c7" height="340" role="img" aria-label="釣鐘形の立体"></canvas><p>横になぞると回ります。</p></div></div></section>
-
-<section id="s8"><div class="in two"><div><h2>いよいよ xyz、三重積分</h2>
-<p>立体の中を、小さなサイコロに切ります。サイコロ1個の体積は dx dy dz です。</p>
-<p>「高さ」はもう使い切ったので、f は密度だと考えます。密度 × 小さな体積で重さになり、全部足すと全体の重さです。</p>
-<div class="t" data-x="\iiint_V \underbrace{f(x,y,z)}_{\text{密度}}\,\underbrace{dx\,dy\,dz}_{\text{小さな体積}}"></div>
-<p>たとえば1辺1の立方体で、上ほど重く、密度が 1 + z のとき。内側から3回積分します。</p>
-<div class="t" data-x="\int_0^1\!\!\int_0^1\!\!\int_0^1(1+z)\,dz\,dy\,dx=\frac32"></div>
-<p>密度を 1 にすれば体積です。球なら球座標を使い、倍率は次のようになります（φ は真上から測った角度）。</p>
-<div class="t" data-x="dx\,dy\,dz=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta"></div>
-<div class="t" data-x="\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^1\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot2\cdot\frac13=\frac{4\pi}{3}"></div>
-<p>中学で覚えた球の体積の公式が、ここで出てきます。</p></div>
-<div class="fig"><canvas id="c8" height="380" role="img" aria-label="小さなサイコロで作った半径1の球"></canvas>
-<label for="n8">直径を切る数（図は横になぞると回ります）</label><input type="range" id="n8" min="4" max="28" step="2" value="10"><p class="num" id="o8" aria-live="polite"></p></div></div></section>
-
-<footer class="y"><div class="in"><h2>結局、覚えることは3つ</h2>
-<p>小さく切って足す。内側から1文字ずつ片づける。座標を変えたら倍率を掛ける。</p>
-<p>途中で少しだけ使った偏微分と行列式が、次に学ぶのにちょうどいい題材です。</p></div></footer>
+<header><span>初めての重積分</span><span id="pg"></span></header>
+<main>
+<section class="page" id="" hidden><h2>長方形を曲げて、バウムクーヘン</h2><div class="fig"><svg id="bk" viewBox="0 0 440 290" role="img" aria-label="長方形が曲がってバウムクーヘンになる図"></svg><label for="h">ここを右へ動かすと曲がります</label><input type="range" id="h" min="0" max="100" value="0" step="1"><div class="row"><button id="play" class="go">ぐるっと曲げる</button></div></div><div><p>細長いスポンジを、ぐるっと一周曲げます。外側がのびて、面積がふえます。</p><p class="pon">ガラガラポン！<b id=o1>3π</b></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>曲げる前は、横 2π、縦 1 の長方形です。</p><div class="t" data-x="2\pi\times1=2\pi"></div><p>曲げた後の位置は、中心からの距離 r と角度 θ で表します。面積には r がかかります。</p><div class="t" data-x="\int_0^{2\pi}\!\int_1^2 r\,dr\,d\theta"></div><p>内側の r から計算します。</p><div class="t" data-x="\int_1^2 r\,dr=\left[\frac{r^2}{2}\right]_1^2=\frac32"></div><p>次に θ で一周ぶん足します。</p><div class="t" data-x="\int_0^{2\pi}\frac32\,d\theta=3\pi"></div></div></div></section>
+<section class="page" id="" hidden><h2>外側の層ほど、大きい</h2><div class="fig"><svg id="f5" viewBox="0 0 440 290" role="img" aria-label="バウムクーヘンの1マスを赤くした図"></svg><label for="r5">赤いマスを内側から外側へ</label><input type="range" id="r5" min="0" max="4" value="0" step="1"></div><div><p>同じ幅のマスでも、外側にあるほど横に長くなります。</p><p class="pon">ガラガラポン！<b id=o5></b></p><p>この「何倍」が、式に出てくる r です。</p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>小さなマスは、縦が dr、横が弧の長さ r dθ です。</p><div class="t" data-x="dx\,dy=r\,dr\,d\theta"></div></div></div></section>
+<section class="page" id="" hidden><h2>積分は、細く切って足すこと</h2><div class="fig"><svg id="f1" viewBox="0 0 440 320" role="img" aria-label="放物線の下を長方形で埋める図"></svg><label for="n1">切る本数</label><input type="range" id="n1" min="2" max="60" value="8" step="1"></div><div><p>曲線の下を、細い長方形で埋めて足します。</p><p class="pon">ガラガラポン！<b>1/3</b></p><p class="num" id="s1n"></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>高さ x² の長方形を、0 から 1 まで足します。</p><div class="t" data-x="\int_0^1 x^2\,dx=\left[\frac{x^3}{3}\right]_0^1=\frac13"></div></div></div></section>
+<section class="page" id="" hidden><h2>床に柱を立てる</h2><div class="fig"><canvas id="c2" height="320" role="img" aria-label="床の上に柱を並べた立体"></canvas><label for="n2">柱の細かさ（図は横になぞると回ります）</label><input type="range" id="n2" min="2" max="24" value="6" step="1"></div><div><p>今度は床の上に柱を並べて、体積を足します。これが二重積分です。</p><p class="pon">ガラガラポン！<b>4/3</b></p><p class="num" id="o2"></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>屋根の形はこの式です。</p><div class="t" data-x="f(x,y)=2-x^2-y^2"></div><p>床は、x も y も 0 から 1 の正方形です。</p><div class="t" data-x="\int_0^1\!\int_0^1(2-x^2-y^2)\,dx\,dy=\frac43"></div></div></div></section>
+<section class="page" id="" hidden><h2>食パンみたいに1枚ずつ</h2><div class="fig"><canvas id="c3" height="320" role="img" aria-label="立体の断面を1枚選んだ図"></canvas><label for="n3">どの1枚を見るか</label><input type="range" id="n3" min="0" max="15" value="6" step="1"></div><div><p>柱を1列まとめると、食パン1枚。それを全部足しても、同じ体積です。</p><p class="pon">ガラガラポン！<b>4/3</b></p><p class="num" id="o3"></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>y を止めて、x だけ積分します。これが1枚の面積です。</p><div class="t" data-x="A(y)=\int_0^1(2-x^2-y^2)\,dx=\frac53-y^2"></div><p>その面積を y の方向に足します。</p><div class="t" data-x="\int_0^1\left(\frac53-y^2\right)dy=\frac53-\frac13=\frac43"></div></div></div></section>
+<section class="page" id="" hidden><h2>馬の鞍</h2><div class="fig"><canvas id="cs" height="320" role="img" aria-label="馬の鞍の形の曲面。床より上が青、下が赤"></canvas><div class="row"><button id="sx" aria-pressed="true">x 方向に切る</button><button id="sy" aria-pressed="false">y 方向に切る</button></div><label for="ns">切る位置</label><input type="range" id="ns" min="0" max="20" value="10" step="1"><p class="num" id="os"></p></div><div><p>切る向きで、谷にも山にもなります。青は床より上、赤は床より下。下はマイナスで足すので、ちょうど打ち消し合います。</p><p class="pon">ガラガラポン！<b>0</b></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>曲面の式です。</p><div class="t" data-x="z=x^2-y^2"></div><p>内側の x から。</p><div class="t" data-x="\int_{-1}^{1}(x^2-y^2)\,dx=\frac23-2y^2"></div><p>次に y で足します。</p><div class="t" data-x="\int_{-1}^{1}\left(\frac23-2y^2\right)dy=\frac43-\frac43=0"></div><p>真ん中の点は、傾きが 0 でも頂上や谷底ではありません。鞍点といいます。</p><div class="t" data-x="\frac{\partial z}{\partial x}=2x,\quad\frac{\partial z}{\partial y}=-2y"></div></div></div></section>
+<section class="page" id="" hidden><h2>床が三角でも大丈夫</h2><div class="fig"><svg id="f4" viewBox="0 0 440 340" role="img" aria-label="三角形の範囲を縦または横に切る図"></svg><div class="row"><button id="bv" aria-pressed="true">縦に切る</button><button id="bh" aria-pressed="false">横に切る</button></div><label for="n4">切る位置</label><input type="range" id="n4" min="5" max="95" value="65" step="1"><p class="num" id="o4"></p></div><div><p>縦に切っても横に切っても、答えは同じです。</p><p class="pon">ガラガラポン！<b>1/8</b></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>縦に切ると、y は 0 から x まで。</p><div class="t" data-x="\int_0^1\!\int_0^{x}xy\,dy\,dx=\int_0^1\frac{x^3}{2}\,dx=\frac18"></div><p>横に切ると、x は y から 1 まで。</p><div class="t" data-x="\int_0^1\!\int_y^{1}xy\,dx\,dy=\int_0^1\frac{y-y^3}{2}\,dy=\frac18"></div></div></div></section>
+<section class="page" id="" hidden><h2>のび縮みの倍率</h2><div class="fig"><svg id="f6" viewBox="0 0 440 320" role="img" aria-label="2本の矢印が作る平行四辺形"></svg><label for="a6">青い矢印の横</label><input type="range" id="a6" min="5" max="30" value="20" step="1"><label for="c6">赤い矢印の横</label><input type="range" id="c6" min="0" max="20" value="8" step="1"><label for="d6">赤い矢印の縦</label><input type="range" id="d6" min="0" max="20" value="15" step="1"></div><div><p>四角いマスを変形すると、ななめの四角になります。その面積が「倍率」です。名前はヤコビアン。</p><p class="pon">ガラガラポン！<b id=o6></b></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>矢印が (a, b) と (c, d) のとき。</p><div class="t" data-x="\text{面積}=|ad-bc|"></div><p>極座標では、この倍率が r になります。</p><div class="t" data-x="\begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix}=r"></div></div></div></section>
+<section class="page" id="" hidden><h2>ごほうび、釣鐘</h2><div class="fig"><canvas id="c7" height="320" role="img" aria-label="釣鐘形の立体"></canvas><p class="num">横になぞると回ります。</p></div><div><p>高校のやり方では解けない積分も、面にして丸く足すと解けます。釣鐘の体積は π、もとの積分はそのルートです。</p><p class="pon">ガラガラポン！<b>√π</b></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>解きたい積分です。</p><div class="t" data-x="I=\int_{-\infty}^{\infty}e^{-x^2}dx"></div><p>2つ掛けると、釣鐘の体積になります。</p><div class="t" data-x="I^2=\iint e^{-(x^2+y^2)}\,dx\,dy"></div><p>丸いので極座標にします。</p><div class="t" data-x="I^2=\int_0^{2\pi}\!\int_0^{\infty}e^{-r^2}r\,dr\,d\theta=2\pi\cdot\frac12=\pi"></div><p>ルートをとります。</p><div class="t" data-x="I=\sqrt{\pi}"></div></div></div></section>
+<section class="page" id="" hidden><h2>サイコロで球、三重積分</h2><div class="fig"><canvas id="c8" height="360" role="img" aria-label="小さなサイコロで作った半径1の球"></canvas><label for="n8">サイコロの細かさ（図は横になぞると回ります）</label><input type="range" id="n8" min="4" max="28" value="10" step="2"><p class="num" id="o8"></p></div><div><p>立体を小さなサイコロに切って、全部足します。半径1の球の体積は、こうなります。</p><p class="pon">ガラガラポン！<b>4π/3</b></p><button class="more" aria-expanded="false">式を見る</button><div class="steps" hidden><p>サイコロ1個は dx dy dz。丸い座標に直すと、倍率が付きます。</p><div class="t" data-x="dx\,dy\,dz=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta"></div><p>3回、順番に足します。</p><div class="t" data-x="\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^1\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot2\cdot\frac13=\frac{4\pi}{3}"></div></div></div></section>
+<section class="page" id="" hidden><h2>おしまい</h2><div class="fig"><svg id="hs" viewBox="0 0 440 290" role="img" aria-label="バウムクーヘン"></svg></div><div><p>覚えておくのは3つだけです。</p><p><b>小さく切って足す。</b><br><b>1方向ずつ片づける。</b><br><b>曲げたら倍率を掛ける。</b></p><div class="row"><button id="top">最初から見る</button></div></div></section>
+</main>
+<div id="ai" hidden><div class="box"><p><b>このページについてAIに質問</b></p><div id="log" aria-live="polite"></div>
+<textarea id="q" rows="2" placeholder="例：r って何？" aria-label="質問"></textarea><div class="row"><button id="ask" class="go">質問する</button></div></div></div>
+<nav><button id="prev">← 前へ</button><span id="pg2"></span><button id="next" class="go">次へ →</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script>{
 const $=i=>document.getElementById(i),P=Math.PI;
-const tex=(e,s,d)=>window.katex?katex.render(s,e,{displayMode:d,throwOnError:false}):e.textContent=s;
-document.querySelectorAll('[data-x]').forEach(e=>tex(e,e.dataset.x,true));
-// 確認問題 [章, 問い, 式, 選択肢, 正解番号, 解説]
-const Q=[
-['s1','次の積分はいくつでしょう。','\\int_0^2x^2\\,dx',['4','8/3','2'],1,'x³/3 に 2 を入れて 8/3 です。'],
-['s2','縦2、横3の床に、高さ4の平らな屋根。二重積分の値は？','\\iint_D4\\,dx\\,dy',['6','12','24'],2,'底面積6に高さ4を掛けて24。ただの直方体です。'],
-['s3','内側の x から計算してみましょう。','\\int_0^1\\!\\int_0^2xy\\,dx\\,dy',['1','2','4'],0,'内側は y を止めて 2y、それを 0 から 1 まで足して 1 です。'],
-['saddle','床を x は 0 から 2、y は 0 から 1 に変えると？','\\int_0^1\\!\\int_0^2(x^2-y^2)\\,dx\\,dy',['0','2','8/3'],1,'内側が 8/3 − 2y²、それを足して 8/3 − 2/3 = 2 です。'],
-['s4','同じ三角形の床で f = 1 とすると、値は？','\\int_0^1\\!\\int_0^x1\\,dy\\,dx',['1','1/2','1/3'],1,'高さ1なので、三角形の面積 1/2 と同じです。'],
-['s5','半径3の円の面積を極座標で出すと？','\\int_0^{2\\pi}\\!\\int_0^3r\\,dr\\,d\\theta',['6π','9π','3π'],1,'r の積分が 9/2、2π を掛けて 9π。r を忘れると 6π になってしまいます。'],
-['s6','x = 2u、y = 3v と変換すると、面積は何倍？','dx\\,dy=\\ ?\\ du\\,dv',['5','6','1'],1,'横に2倍、縦に3倍なので6倍です。'],
-['s8','1辺1の立方体で、密度が 2z のとき、重さは？','\\int_0^1\\!\\!\\int_0^1\\!\\!\\int_0^12z\\,dz\\,dy\\,dx',['1/2','1','2'],1,'z の積分が 1。x と y は 1 を掛けるだけなので、答えも 1 です。']];
-for(const[s,q,x,o,k,w]of Q){const d=document.createElement('div');d.className='q';
- d.innerHTML=`<p><b>確認</b>　${q}</p><div class="t"></div><div class="row">${o.map(v=>`<button aria-pressed="false">${v}</button>`).join('')}</div><div class="a" aria-live="polite"></div>`;
- tex(d.children[1],x,true);const B=[...d.querySelectorAll('button')];
- B.forEach((b,i)=>b.onclick=()=>{B.forEach(c=>c.setAttribute('aria-pressed',c===b));d.lastChild.textContent=i===k?'正解です。'+w:'おしい。もう一度考えてみましょう。'});
- $(s).querySelector('.two>div').append(d)}
-$('toc').innerHTML=['線の積分','柱を立てる','1枚ずつ','馬の鞍','動く端','馬蹄形','倍率','釣鐘','三重積分'].map((n,i)=>`<a href="#${['s1','s2','s3','saddle','s4','s5','s6','s7','s8'][i]}" style="color:var(--b);padding:9px 14px 9px 0">${i+1}. ${n}</a>`).join('');
-
+document.querySelectorAll('[data-x]').forEach(e=>window.katex?katex.render(e.dataset.x,e,{displayMode:true,throwOnError:false}):e.textContent=e.dataset.x);
 const on=(ids,f)=>{ids.forEach(i=>$(i).addEventListener('input',f));f()};
 const line=(a,b,c,d,s,w=2)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}"/>`;
-// 1
+// バウムクーヘン
+const ring=(id,t,sel)=>{const S=62,pt=(r,f)=>{const x=t<1e-3?f:(1/t+r-1)*Math.sin(t*f),y=t<1e-3?r:(1/t+r-1)*Math.cos(t*f)-1/t+1;return[(220+x*S).toFixed(1),(145-(y-(1-t)*1.5)*S).toFixed(1)]};
+ const cell=(r,f,dr,df)=>{const a=[],b=[];for(let i=0;i<=5;i++){a.push(pt(r,f+df*i/5));b.unshift(pt(r+dr,f+df*i/5))}return a.concat(b).join(' ')};
+ const edge=r=>{let p=[];for(let i=0;i<=90;i++)p.push(pt(r,-P+i*P/45));return`<polyline points="${p.join(' ')}" fill="none" stroke="#7a4310" stroke-width="5"/>`};
+ let s='';const N=24,M=5;for(let j=0;j<M;j++)for(let i=0;i<N;i++){const c=sel===j&&i===N/2?'#d9331c':j%2?'#d99a3d':'#f7d887';s+=`<polygon points="${cell(1+j/M,-P+i*2*P/N,1/M,2*P/N)}" fill="${c}" stroke="${sel<0?c:'#a8691f'}" stroke-width="1"/>`}
+ $(id).innerHTML=s+edge(1)+edge(2)};
+const bend=()=>{const t=$('h').value/100;ring('bk',t,-1);$('o1').textContent=t>.995?'3π':t<.005?'2π':(P*(2+t)).toFixed(2)};
+on(['h'],bend);let raf=0;
+$('play').onclick=()=>{cancelAnimationFrame(raf);let s;const go=n=>{s??=n;const k=Math.min((n-s)/2200,1);$('h').value=Math.round(k*100);bend();if(k<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
+on(['r5'],()=>{const j=+$('r5').value;ring('f5',1,j);$('o5').textContent=(1+(j+.5)/5).toFixed(1)+'倍'});
+ring('hs',1,-1);
 on(['n1'],()=>{const n=+$('n1').value,X=x=>40+x*370,Y=y=>285-y*250;let s='',sum=0;
  for(let i=0;i<n;i++){const h=((i+.5)/n)**2;sum+=h/n;s+=`<rect x="${X(i/n)}" y="${Y(h)}" width="${370/n}" height="${285-Y(h)}" fill="var(--b)" stroke="var(--bg)" stroke-width="${n>30?.5:1.5}"/>`}
  let p='';for(let i=0;i<=50;i++)p+=`${i?'L':'M'}${X(i/50)} ${Y((i/50)**2)}`;
- $('f1').innerHTML=s+`<path d="${p}" fill="none" stroke="var(--r)" stroke-width="4"/>`+line(40,285,425,285,'var(--ink)')+line(40,20,40,285,'var(--ink)')+`<text x="250" y="90" font-size="18">y = x²</text><text x="36" y="308" font-size="16">0</text><text x="404" y="308" font-size="16">1</text>`;
- $('o1').innerHTML=`長方形の合計 <b>${sum.toFixed(4)}</b>（本当は 0.3333…）`});
-// 馬蹄形: 内側の縁の長さ π を保ったまま曲げる
-const bend=(id,t,sel)=>{const S=62,pt=(r,f)=>{const x=t<1e-3?f:(1/t+r-1)*Math.sin(t*f),y=t<1e-3?r:(1/t+r-1)*Math.cos(t*f)-1/t+1;return[220+x*S*1.5,(215+(1-t)*10)-(y*S*1.5)]};
- const cell=(r,f,dr,df)=>{let a=[],b=[];for(let i=0;i<=6;i++){a.push(pt(r,f+df*i/6).map(v=>v.toFixed(1)));b.unshift(pt(r+dr,f+df*i/6).map(v=>v.toFixed(1)))}return a.concat(b).join(' ')};
- let s='';const N=12,M=5;for(let j=0;j<M;j++)for(let i=0;i<N;i++){const hit=sel===j&&i===8;s+=`<polygon points="${cell(1+j/M,-P/2+i*P/N,1/M,P/N)}" fill="var(--${hit?'r':(i+j)%2?'b':'b2'})" stroke="var(--y)" stroke-width="1.5"/>`}
- $(id).innerHTML=s};
-on(['h'],()=>bend('hs',$('h').value/100,-1));
-on(['t5','r5'],()=>{const t=$('t5').value/100,j=+$('r5').value;bend('f5',t,j);const m=1+t*((j+.5)/5);
- $('o5').innerHTML=`赤いマスは元の <b>${m.toFixed(2)}</b> 倍<br>全体の面積は <b>${(P*(1+t/2)).toFixed(2)}</b>（長方形のとき ${P.toFixed(2)}）`});
+ $('f1').innerHTML=s+`<path d="${p}" fill="none" stroke="var(--r)" stroke-width="4"/>`+line(40,285,425,285,'var(--ink)')+line(40,20,40,285,'var(--ink)');
+ $('s1n').textContent=`${n}本で足すと ${sum.toFixed(4)}`});
 // 4
 let hz=false;const d4=()=>{const v=$('n4').value/100,X=x=>50+x*290,Y=y=>310-y*290,x2=hz?1:v,y1=hz?v:0,x1=v;
  $('f4').innerHTML=`<polygon points="${X(0)},${Y(0)} ${X(1)},${Y(0)} ${X(1)},${Y(1)}" fill="var(--b)"/>`+line(X(0),Y(0),X(1.15),Y(0),'var(--ink)')+line(X(0),Y(0),X(0),Y(1.02),'var(--ink)')+line(X(x1),Y(y1),X(x2),Y(v),'var(--r)',9)+
@@ -202,7 +91,7 @@ $('bv').onclick=()=>{hz=false;d4()};$('bh').onclick=()=>{hz=true;d4()};on(['n4']
 // 6
 on(['a6','c6','d6'],()=>{const a=$('a6').value/10,b=.5,c=$('c6').value/10,d=$('d6').value/10,X=x=>25+x*78,Y=y=>290-y*100,A=(x,y,k,n)=>{const g=Math.atan2(Y(y)-Y(0),X(x)-X(0)),q=e=>`${X(x)-16*Math.cos(g+e)},${Y(y)-16*Math.sin(g+e)}`;return line(X(0),Y(0),X(x),Y(y),k,5)+`<polygon points="${X(x)},${Y(y)} ${q(.4)} ${q(-.4)}" fill="${k}"/><text x="${X(x)+(n[0]=='('&&n.includes('a')?6:-20)}" y="${Y(y)+(n.includes('a')?24:-12)}" font-size="17">${n}</text>`};
  const D=a*d-b*c;$('f6').innerHTML=`<polygon points="${X(0)},${Y(0)} ${X(a)},${Y(b)} ${X(a+c)},${Y(b+d)} ${X(c)},${Y(d)}" fill="var(--y)"/>`+line(10,290,430,290,'var(--line)')+line(25,10,25,305,'var(--line)')+A(a,b,'var(--b)','(a, b)')+A(c,d,'var(--r)','(c, d)');
- $('o6').innerHTML=`${a.toFixed(1)} × ${d.toFixed(1)} − 0.5 × ${c.toFixed(1)} = ${D.toFixed(2)}<br>面積は <b>${Math.abs(D).toFixed(2)}</b>（b は 0.5 に固定）`});
+ $('o6').textContent=Math.abs(D).toFixed(2)+'倍'});
 // 立体: 箱を奥から順に描く
 const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
 const col=n=>{probe.style.color=`var(--${n})`;return getComputedStyle(probe).color};
@@ -224,9 +113,9 @@ const solid=(id,make,scale,cy,byZ)=>{const c=$(id),H=+c.getAttribute('height');l
 const grid=(n,R,F,ex=()=>({}))=>{const L=[],w=2*R/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=-R+(i+.5)*w,y=-R+(j+.5)*w;L.push({x,y,z:0,w,h:F(x,y),...ex(i,j)})}return L};
 const roof=(x,y)=>2-(x+.5)**2-(y+.5)**2;
 const a2=solid('c2',()=>grid(+$('n2').value,.5,roof),112,268);
-on(['n2'],()=>{const n=+$('n2').value,s=grid(n,.5,roof).reduce((a,o)=>a+o.h/n/n,0);$('o2').innerHTML=`柱は ${n*n} 本、合計 <b>${s.toFixed(4)}</b>（本当は 1.3333…）`;a2()});
+on(['n2'],()=>{const n=+$('n2').value,s=grid(n,.5,roof).reduce((a,o)=>a+o.h/n/n,0);$('o2').textContent=`柱 ${n*n} 本で足すと ${s.toFixed(4)}`;a2()});
 const a3=solid('c3',()=>{const s=+$('n3').value;return grid(16,.5,roof,(i,j)=>j===s?{c:'r'}:j>s?{g:1,h:0}:{})},112,268);
-on(['n3'],()=>{const y=(+$('n3').value+.5)/16;$('o3').innerHTML=`y = ${y.toFixed(2)} の断面積は <b>${(5/3-y*y).toFixed(3)}</b>`;a3()});
+on(['n3'],()=>{const y=(+$('n3').value+.5)/16;$('o3').textContent=`この1枚の面積は ${(5/3-y*y).toFixed(3)}`;a3()});
 let along=true;const ds=solid('cs',()=>{const n=21,w=2/n,m=+$('ns').value,L=[],F=(x,y)=>[x,y,(x*x-y*y)*.75];
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=-1+i*w,y=-1+j*w,X=x+w/2,Y=y+w/2;L.push({x:X,y:Y,z:0,q:[F(x,y),F(x+w,y),F(x+w,y+w),F(x,y+w)],c:(along?j:i)===m?'k':X*X-Y*Y>=-1e-9?'b':'r',i:0})}return L},112,175);
 const us=()=>{const v=(+$('ns').value-10)*2/21,q=(v*v).toFixed(2);$('os').innerHTML=along?`y = ${v.toFixed(2)} で切ると <b>谷</b>（z = x² − ${q}）`:`x = ${v.toFixed(2)} で切ると <b>山</b>（z = ${q} − y²）`;$('sx').setAttribute('aria-pressed',along);$('sy').setAttribute('aria-pressed',!along);ds()};
@@ -235,8 +124,30 @@ solid('c7',()=>grid(24,2.2,(x,y)=>3*Math.exp(-x*x-y*y)),58,235);
 const ball=()=>{const n=+$('n8').value,w=2/n,L=[];let N=0;const I=(i,j,k)=>[i,j,k].reduce((a,v)=>a+(-1+(v+.5)*w)**2,0)<=1;
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++)if(I(i,j,k)){N++;if(!(I(i+1,j,k)&&I(i-1,j,k)&&I(i,j+1,k)&&I(i,j-1,k)&&I(i,j,k+1)))L.push({x:-1+(i+.5)*w,y:-1+(j+.5)*w,z:-1+k*w,w,h:w})}return{L,N,V:N*w**3}};
 const a8=solid('c8',()=>ball().L,134,190,true);
-on(['n8'],()=>{const b=ball();$('o8').innerHTML=`サイコロ ${b.N} 個、体積 <b>${b.V.toFixed(3)}</b>（本当は 4.189）`;a8()});
-const fit=()=>document.querySelectorAll('.t').forEach(e=>{e.style.fontSize='';const k=e.clientWidth/e.scrollWidth;if(k<1)e.style.fontSize=Math.max(.72,k*.98)+'em'});
-document.fonts.ready.then(fit);const all=()=>{fit();solids.forEach(f=>f())};const ro=new ResizeObserver(all);document.querySelectorAll('canvas').forEach(c=>ro.observe(c.parentElement));
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',all);const mo=new MutationObserver(all);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+on(['n8'],()=>{const b=ball();$('o8').innerHTML=`サイコロ ${b.N} 個で ${b.V.toFixed(3)}`;a8()});
+
+// ページめくり
+const S=[...document.querySelectorAll('.page')];let cur=0,ctl=null;const hist={};
+const fit=()=>document.querySelectorAll('.t').forEach(e=>{if(!e.clientWidth)return;e.style.fontSize='';const k=e.clientWidth/e.scrollWidth;if(k<1)e.style.fontSize=Math.max(.7,k*.97)+'em'});
+const redraw=()=>{solids.forEach(f=>f());fit()};
+const show=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.hidden=k!==cur);$('pg').textContent=$('pg2').textContent=`${cur+1} / ${S.length}`;$('prev').disabled=!cur;$('next').disabled=cur===S.length-1;scrollTo(0,0);redraw();drawLog();try{localStorage.setItem('juu-page',cur)}catch{}};
+document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling;d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden);b.textContent=d.hidden?'式を見る':'式を閉じる';fit()});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('top').onclick=()=>show(0);
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+// AIに質問（Claudeのアーティファクトで開いたときだけ）
+const drawLog=()=>{$('log').replaceChildren(...(hist[cur]||[]).map(m=>{const p=document.createElement('p');p.textContent=m.content;if(m.role==='user')p.className='me';return p}))};
+window.claude?.use?.('sample').then(sample=>{if(!sample)return;$('ai').hidden=false;
+ $('ask').onclick=async()=>{const q=$('q').value.trim();if(!q||ctl)return;const n=cur,h=hist[n]??=[],s=S[n];
+  const ctx=s.querySelector('h2').textContent+'\n'+[...s.querySelectorAll('p')].map(p=>p.textContent).join('\n')+'\n式: '+[...s.querySelectorAll('[data-x]')].map(e=>e.dataset.x).join(' / ');
+  const rule=`あなたは大学の重積分を初めて学ぶ大人に教える先生です。相手は高校の積分もうろ覚えです。問題は出さず、解かせようとせず、やさしい日本語で短く答えてください。LaTeXやMarkdownの記号は使わず、式は ∫ や ² のような文字で書きます。いま相手が見ているページ:\n${ctx}\n\n質問: `;
+  const sent=h.map((m,i)=>i?m:{role:'user',content:rule+m.content});
+  h.push({role:'user',content:q});sent.push({role:'user',content:h.length===1?rule+q:q});
+  const a={role:'assistant',content:'考えています…'};h.push(a);$('q').value='';drawLog();ctl=new AbortController();$('ask').disabled=true;
+  try{const r=await sample(sent,{signal:ctl.signal,cache:false,modelTier:'default',onText:({text})=>{a.content=text;if(cur===n)drawLog()}});a.content=r.text}
+  catch(e){h.splice(-2,2);$('q').value=q;if(e.code==='not_granted')$('ai').hidden=true;else{drawLog();const p=document.createElement('p');p.textContent=e.code==='rate_limited'?'いまは混み合っています。少し待ってから質問してください。':'答えを受け取れませんでした。もう一度押してください。';$('log').append(p);ctl=null;$('ask').disabled=false;return}}
+  ctl=null;$('ask').disabled=false;drawLog()}});
+let start=0;try{start=+localStorage.getItem('juu-page')||0}catch{}
+show(start);document.fonts.ready.then(redraw);
+new ResizeObserver(redraw).observe(document.querySelector('main'),{box:'border-box'});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redraw);new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }</script></body></html>
