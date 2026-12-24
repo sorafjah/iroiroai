@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>筒の音の計算</title>
-<meta property="og:title" content="筒の音の計算"><meta property="og:description" content="筒の長さから、ドレミのどの音が出るかを計算できるようになるアプリ"><meta property="og:image" content="https://sorafjah.github.io/iroiroai/tsutsu/ogp.jpg"><meta property="og:url" content="https://sorafjah.github.io/iroiroai/tsutsu/"><meta name="twitter:card" content="summary_large_image">
+<title>はじめての音響工学()</title>
+<meta property="og:title" content="はじめての音響工学()"><meta property="og:description" content="筒の長さから、ドレミのどの音が出るかを計算できるようになるアプリ"><meta property="og:image" content="https://sorafjah.github.io/iroiroai/tsutsu/ogp.jpg"><meta property="og:url" content="https://sorafjah.github.io/iroiroai/tsutsu/"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="筒（パイプ・気柱）の長さや太さから、ドレミのどの音が出るかを計算できるようになる学習アプリ。筒の長さをスライダーで変えると音が鳴り、空気の動きと計算のとちゅうが見える。λやξなどの記号の説明、ドレミの筒、公式を分数で表し、値を代入して音を出す例つき。音とは何か、Hz、波長、反射、ドレミの数字の決まり方まで、動く図で前の段階から順に読める。音響工学・気柱の共鳴・定在波・開口端補正の入門。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
@@ -55,6 +55,7 @@ b.m{font-variant-numeric:tabular-nums}
 .cap{font-size:14px;margin:2px 0 8px;color:#d5ebe9;max-width:none}
 </style>
 <section class="hero band"><div class="in">
+<p style="margin:0;font-size:19px;font-weight:700">はじめての音響工学()</p>
 <h1>この筒は、何の音？</h1>
 <div class="row" role="group" aria-label="筒の種類">
 <button id="kC">片方をふさぐ</button><button id="kO">両方あける</button></div>
@@ -122,6 +123,17 @@ b.m{font-variant-numeric:tabular-nums}
 <p>ブランコは、ちょうどよいタイミングで押すと大きくなります。筒も同じで、<b>はね返ってきたゆれと、次のゆれのタイミングが合う音だけ</b>が大きくなります。ほかの音は打ち消し合って消えます。</p>
 <p>行きの波と帰りの波を足すと、黄色い線のようになります。右へも左へも進まず、その場でゆれるだけの波です。これを定在波（ていざいは）と呼びます。</p></div>
 <canvas id="c5" role="img" aria-label="行きの波と帰りの波を足すと定在波になる"></canvas></div>
+<div class="st"><div><h3>ξ で見ると：空気の箱が縮んだり、ふくらんだり</h3>
+<p>空気の中に、小さな箱を考えます。音が通ると、箱の左の壁と右の壁が、それぞれ行ったり来たりします。<b>壁が動いた長さが ξ（クサイ）</b>です。</p>
+<p>左右の壁が同じだけ動けば、箱は引っ越すだけです。<b>動き方がちがうと、箱の大きさが変わります。</b>そのちがいを、箱のはばでわったものが <span class="fr"><span>∂ξ</span><span>∂x</span></span> です。</p>
+<p>縮むと空気はぎゅうぎゅうになり（圧力が上がる）、ふくらむとすかすかになります（圧力が下がる）。これが耳にとどく「音」です。</p></div>
+<div><canvas id="e1" role="img" aria-label="音が通ると空気の箱の左右の壁がずれて、縮んだりふくらんだりする"></canvas><p class="out" id="oe1"></p></div></div>
+
+<div class="st"><div><h3>広がる音は3方向：ξ と η と ζ</h3>
+<p>筒の中の音は、ほぼ一方向にしか進みません。外でたいこをたたくと、音は四方八方に広がります。</p>
+<p>ななめに動いた空気は、<b>よこに動いた分 ξ</b> と <b>たてに動いた分 η（イータ）</b> に分けて書けます。紙から手前にとび出す向きが <b>ζ（ゼータ）</b> です。</p>
+<p>3つの向きの伸びを足すと、箱がどれだけふくらんだかになります。これが<a href="#shiki">「式」の章</a>の長い分数の正体です。</p></div>
+<canvas id="e2" role="img" aria-label="音が輪になって広がり、ななめの空気の動きをよことたてに分ける"></canvas></div>
 </div></section>
 </div>
 <div class="pg" id="p-naze" hidden>
@@ -476,6 +488,30 @@ setup('c7',(x,w,t)=>{
   x.fillStyle='#e2935a';x.fillRect(a,y-8,b-a,8);x.fillRect(a,y+h,b-a,8);if(C)x.fillRect(a-9,y-8,9,h+16);
   txt(x,C?'ふさいだ端':'あいた口',4,168);txt(x,'あいた口',w-4,168,'right');
   const m=end?`もとにもどった：進んだ長さは ${n}L`:`進んだ長さ：${d.toFixed(1)} L`;if(m!==last7)$('o7').textContent=last7=m;
+});
+let lastE='';
+setup('e1',(x,w,t)=>{
+  const lam=Math.max(230,w*.85),k=2*Math.PI/lam,A=16,om=1.6,xi=u=>A*Math.sin(k*u-om*t),x0=w*.34,bw=lam*.25;
+  for(let i=0;i*14<w+20;i++)for(let j=0;j<6;j++){x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(i*14+xi(i*14),44+j*17,2.2,0,7);x.fill();}
+  const L=x0+xi(x0),R=x0+bw+xi(x0+bw),r=(R-L-bw)/bw*100;
+  x.fillStyle=r<0?'rgba(255,154,77,.38)':'rgba(143,227,230,.25)';x.fillRect(L,32,R-L,112);
+  x.strokeStyle='#ffd23f';x.lineWidth=3;x.strokeRect(L,32,R-L,112);
+  x.setLineDash([4,4]);x.lineWidth=1.5;x.strokeStyle='#fff';x.beginPath();for(const u of[x0,x0+bw]){x.moveTo(u,22);x.lineTo(u,156);}x.stroke();x.setLineDash([]);
+  x.lineWidth=4;x.strokeStyle='#ff9a4d';x.beginPath();x.moveTo(x0,162);x.lineTo(L,162);x.moveTo(x0+bw,162);x.lineTo(R,162);x.stroke();
+  txt(x,'左の ξ',x0,181,'center','#ffb27a');txt(x,'右の ξ',x0+bw,181,'center','#ffb27a');
+  txt(x,'点線はもとの壁の場所',w/2,18,'center');
+  const m=Math.abs(r)<2?'箱の大きさ：ほぼ元どおり':r<0?'箱は縮んでいる → 圧力が高い':'箱はふくらんでいる → 圧力が低い';if(m!==lastE)$('oe1').textContent=lastE=m;
+});
+const arrow=(x,a,b,c,d,col)=>{const g=Math.atan2(d-b,c-a);x.strokeStyle=x.fillStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.beginPath();x.moveTo(c,d);x.lineTo(c-10*Math.cos(g-.45),d-10*Math.sin(g-.45));x.lineTo(c-10*Math.cos(g+.45),d-10*Math.sin(g+.45));x.fill();};
+setup('e2',(x,w,t)=>{
+  const sx=34,sy=160;
+  for(let i=0;i<8;i++){const r=(i*48+t*30)%384;x.strokeStyle=`rgba(255,255,255,${Math.max(0,.7-r/520)})`;x.lineWidth=5;x.beginPath();x.arc(sx,sy,r,0,7);x.stroke();}
+  x.fillStyle='#e2935a';x.beginPath();x.arc(sx,sy,13,0,7);x.fill();
+  const px=w*.5,py=108,ex=px+86,ey=py-58;
+  arrow(x,px,py,ex,py,'#8fe3e6');arrow(x,ex,py,ex,ey,'#ff9a4d');arrow(x,px,py,ex,ey,'#ffd23f');
+  x.fillStyle='#fff';x.beginPath();x.arc(px,py,5,0,7);x.fill();
+  txt(x,'ξ（よこ）',px+43,py+22,'center','#8fe3e6');txt(x,'η（たて）',ex+8,py-22,'left','#ffb27a');txt(x,'空気の動き',px+20,py-46,'right','#ffd23f');
+  txt(x,'ζ は画面から手前の向き',w-10,180,'right');
 });
 let t0=performance.now();
 const figs=ms=>{for(const id in fig){const o=fig[id],r=o.c.getBoundingClientRect();if(!o.w||r.bottom<0||r.top>innerHeight)continue;o.x.clearRect(0,0,o.w,190);o.fn(o.x,o.w,still.matches?(id==='c7'?100*0+2.4:.5):(ms-t0)/1000);}};
