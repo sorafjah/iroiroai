@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>筒の音の計算</title>
+<meta property="og:title" content="筒の音の計算"><meta property="og:description" content="筒の長さから、ドレミのどの音が出るかを計算できるようになるアプリ"><meta property="og:image" content="https://sorafjah.github.io/iroiroai/tsutsu/ogp.jpg"><meta property="og:url" content="https://sorafjah.github.io/iroiroai/tsutsu/"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="筒（パイプ・気柱）の長さや太さから、ドレミのどの音が出るかを計算できるようになる学習アプリ。筒の長さをスライダーで変えると音が鳴り、空気の動きと計算のとちゅうが見える。λやξなどの記号の説明、ドレミの筒、3段階の練習問題つき。音とは何か、Hz、波長、反射、ドレミの数字の決まり方まで、動く図で前の段階から順に読める。音響工学・気柱の共鳴・定在波・開口端補正の入門。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1718);--ink:light-dark(#10292b,#e9f3f2);--sub:light-dark(#47605f,#a5bdbb);--line:light-dark(#c9d8d6,#2b4244);--soft:light-dark(#fff1c9,#2c2a17);--teal:light-dark(#0a5f66,#6fd0d3);--hero:light-dark(#0a5f66,#07383d);--cop:#e2935a;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "BIZ UDPGothic","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.in{max-width:1000px;margin:auto}
+h1,h2{line-height:1.25;margin:0 0 .5em}h1{font-size:clamp(28px,6vw,44px)}h2{font-size:clamp(24px,5vw,34px)}h3{font-size:18px;margin:1.2em 0 .3em}
+p{margin:.5em 0;max-width:42em}
+button{font:inherit;font-weight:700;min-height:44px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sun);color:#10292b;border-color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=range]{width:100%;height:44px;accent-color:var(--sun);margin:0}
+b.m{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--teal);padding:8px max(3vw,8px);padding-top:max(8px,env(safe-area-inset-top))}
+.tabs div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:1000px;margin:auto}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.tabs a[aria-current=page]{background:var(--sun);border-color:var(--sun);color:#10292b}
+@media(min-width:640px){.tabs div{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pg[hidden]{display:none}
+.turn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:20px max(5vw,16px) 40px;max-width:1100px;margin:auto}
+.turn button:last-child{margin-left:auto;background:var(--sun);border-color:var(--sun);color:#10292b}
+</style>
+<nav class="tabs" aria-label="章"><div><a href="#tamesu">ためす</a><a href="#oto">音って何</a><a href="#naze">なんで？</a><a href="#shiki">式</a><a href="#renshu">練習</a><a href="#kigou">記号</a></div></nav>
+<div class="pg" id="p-tamesu" hidden>
+<style>
+.hero{background:var(--hero);color:#fff;padding-top:24px}
+#cv{display:block;width:100%;height:200px;color:#fff}
+.read{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:4px 0 10px}
+#note{font-size:clamp(40px,11vw,68px);font-weight:700;line-height:1.1;color:var(--sun)}
+#hz{font-size:18px}
+#play{background:var(--sun);color:#10292b;border-color:var(--sun);font-size:18px;min-height:52px;margin-left:auto}
+.ctl{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.ctl button{padding:0}
+.lab{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
+.hero label.ck{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px}
+.ck input{width:24px;height:24px;accent-color:var(--sun)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 28px}
+.cap{font-size:14px;margin:2px 0 8px;color:#d5ebe9;max-width:none}
+</style>
+<section class="hero band"><div class="in">
+<h1>この筒は、何の音？</h1>
+<div class="row" role="group" aria-label="筒の種類">
+<button id="kC">片方をふさぐ</button><button id="kO">両方あける</button></div>
+<canvas id="cv" role="img" aria-label="筒の中の空気の動き"></canvas>
+<p class="cap">白い点は空気、黄色い線は空気が左右に動く幅です。ゆっくりにして描いています。筒の太さは大きめに描いています。</p>
+<div class="read"><div><div id="note"></div><div id="hz"></div></div><button id="play">音を鳴らす</button></div>
+<div class="lab"><span>筒の長さ L</span><span id="vL"></span></div>
+<div class="ctl"><button id="Lm" aria-label="0.1cm短く">−</button><input id="L" type="range" min="15" max="100" step="0.1" aria-label="筒の長さ"><button id="Lp" aria-label="0.1cm長く">＋</button></div>
+<label class="ck"><input type="checkbox" id="fine">直径と気温も計算に入れる</label>
+<div class="two" id="fineBox">
+<div><div class="lab"><span>直径 d</span><span id="vd"></span></div><input id="d" type="range" min="1" max="10" step="0.5" aria-label="直径"></div>
+<div><div class="lab"><span>気温 t</span><span id="vt"></span></div><input id="t" type="range" min="0" max="40" step="1" aria-label="気温"></div>
+</div>
+</div></section>
+<style>
+.pipes{background:var(--hero);color:#fff}
+#ps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1.5vw,16px);align-items:start;margin-top:18px}
+#ps button{border:0;padding:0;display:block;color:#fff;font-size:15px;line-height:1.4}
+#ps span{display:block;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#b9683a,#f3b98a 35%,#d98650 70%,#a85a30);border-bottom:7px solid #10292b;margin:0 auto 6px;width:min(100%,52px)}
+#ps button.on span{background:var(--sun)}#ps small{font-size:13px;font-weight:400;display:block}
+</style>
+<section class="pipes band"><div class="in">
+<h2>ドレミの筒</h2>
+<p>片方をふさいだ筒を、この長さに切るとドレミになります（単位は cm）。さわると鳴ります。</p>
+<div id="ps"></div>
+<p>1オクターブ上のドは、長さがちょうど半分です。本物を作るときは、直径の 0.3倍だけ短く切ります。直径 1.3 cm なら約 0.4 cm です。</p>
+</div></section>
+</div>
+<div class="pg" id="p-oto" hidden>
+<style>
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--line);align-items:center}
+.st h3{font-size:21px;line-height:1.4;margin:0 0 .3em}.st p b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 65%,transparent) 0)}
+.st canvas{display:block;width:100%;height:190px;background:#07383d;border-radius:12px}
+.st .out{font-size:19px;font-weight:700;margin:8px 0;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}.keys button{padding:4px;line-height:1.35}.keys small{display:block;font-size:13px;font-weight:400}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+<h2>いちばん前から、順番に</h2>
+<p>「340 を波の長さでわる」が、どこから来たのかの話です。</p>
+
+<div class="st"><div><h3>音は、空気のゆれ</h3>
+<p>たいこの皮やスピーカーがふるえると、となりの空気が押されます。押された空気は、次の空気を押します。これがくり返されて、耳までとどきます。</p>
+<p>オレンジの点を見てください。空気のつぶは、<b>その場で行ったり来たりするだけ</b>です。遠くまで進むのは、ゆれのほうです。</p></div>
+<canvas id="c1" role="img" aria-label="スピーカーのゆれが空気を伝わる動き"></canvas></div>
+
+<div class="st"><div><h3>たくさんゆれると、高い音</h3>
+<p>1秒に何回ゆれるかを Hz（ヘルツ）で数えます。440 Hz なら、1秒に 440回です。<b>音の高さは、この回数だけで決まります。</b>強くゆらすと、高さは同じで音が大きくなります。</p></div>
+<div><canvas id="c2" role="img" aria-label="100分の1秒の間のゆれ"></canvas>
+<div class="row" id="b2" style="margin-top:10px"></div></div></div>
+
+<div class="st"><div><h3>ゆれは、1秒に約 340 m 進む</h3>
+<p>かみなりが光ってから 3秒後に音が聞こえたら、340 × 3 で、約 1 km はなれています。</p>
+<p>低い音も高い音も、進む速さは同じです。だから遠くの演奏を聞いても、低い音だけおくれて来ることはありません。</p></div>
+<div><p class="out">340 m × 3秒 = 1020 m</p><p style="margin:0">あたたかい空気のほうが、つぶが速く動いているので、音も少し速く伝わります。1℃ごとに 秒速 0.6 m 速くなります。</p></div></div>
+
+<div class="st"><div><h3>わり算の正体</h3>
+<p>1秒に 262回ゆれる音を考えます。1秒たつと、最初のゆれは 340 m 先まで進んでいます。その 340 m の中に、波が 262個ならんでいます。</p>
+<p>だから波1つ分の長さは <b>340 ÷ 262 = 約 1.3 m</b> です。逆に、波1つ分の長さが分かれば、340 をそれでわると回数が出ます。どちらも「速さ = 回数 × 波の長さ」の言いかえです。</p></div>
+<div><canvas id="c4" role="img" aria-label="波の長さと人の大きさの比較"></canvas>
+<p class="out" id="o4"></p><input id="f4" type="range" min="100" max="900" step="10" value="260" aria-label="1秒にゆれる回数"></div></div>
+
+<div class="st"><div><h3>なぜ筒は、決まった音だけ鳴るのか</h3>
+<p>筒の口をフーッと吹くと、いろいろな回数のゆれがまざって入ります。ゆれは筒の端ではね返り、中を行ったり来たりします。</p>
+<p>ブランコは、ちょうどよいタイミングで押すと大きくなります。筒も同じで、<b>はね返ってきたゆれと、次のゆれのタイミングが合う音だけ</b>が大きくなります。ほかの音は打ち消し合って消えます。</p>
+<p>行きの波と帰りの波を足すと、黄色い線のようになります。右へも左へも進まず、その場でゆれるだけの波です。これを定在波（ていざいは）と呼びます。</p></div>
+<canvas id="c5" role="img" aria-label="行きの波と帰りの波を足すと定在波になる"></canvas></div>
+</div></section>
+</div>
+<div class="pg" id="p-naze" hidden>
+<style>
+.why{background:var(--soft)}
+.why svg{width:100%;height:auto;display:block;color:var(--ink)}
+.why figure{margin:12px 0}.why figcaption{font-weight:700}
+</style>
+<section class="why band"><div class="in">
+<h2>なぜ「4倍」や「2倍」なのか</h2>
+<p>筒に入っているのは、波の一部だけです。ふさいだ側では、空気は壁にぶつかるので動けません。あいた側では、空気がいちばん大きく動きます。この2つに合う、いちばん長い波が鳴ります。</p>
+<div class="two">
+<figure><svg id="fC" viewBox="0 0 320 120" role="img" aria-label="片方をふさいだ筒には波の4分の1が入る"></svg><figcaption>片方をふさぐ：波の 1/4 が入る → λ = 4L</figcaption></figure>
+<figure><svg id="fO" viewBox="0 0 320 120" role="img" aria-label="両方あいた筒には波の2分の1が入る"></svg><figcaption>両方あける：波の 1/2 が入る → λ = 2L</figcaption></figure>
+</div>
+<p>同じ長さなら、ふさいだ筒のほうが波が2倍長くなり、音はちょうど1オクターブ低くなります。「ためす」の章の「片方をふさぐ」「両方あける」を切りかえて、聞きくらべてみてください。</p>
+</div></section>
+<section class="band"><div class="in">
+<h2>もう少し「なんで？」</h2>
+<div class="st"><div><h3>あいた口でも、はね返る</h3>
+<p>壁ではね返るのは想像しやすいですが、何もない口でも、はね返ります。</p>
+<p>ぎゅっと押された空気が口に着くと、外は広いので、ぱっと広がります。勢いで出すぎて、口のところの空気がうすくなります。今度はその<b>「うすい」が、筒の中へもどっていきます。</b></p>
+<p>つまり、あいた口では「濃い」と「うすい」が入れかわり、ふさいだ端ではそのままもどります。</p></div>
+<div><div class="row" style="margin-bottom:10px"><button id="pC">片方をふさぐ</button><button id="pO">両方あける</button></div>
+<canvas id="c7" role="img" aria-label="押された空気が筒の中を往復する動き"></canvas><p class="out" id="o7"></p></div></div>
+
+<div class="st"><div><h3>4倍と2倍を、往復で数える</h3>
+<p>最初とまったく同じ状態にもどるまでが、ゆれ1回分です。上の図で、もどるまでに進んだ長さを数えます。</p></div>
+<div><p><b>両方あける</b>：右の口で「うすい」に変わり、左の口で「濃い」にもどる。1往復なので <b>2L</b></p>
+<p><b>片方をふさぐ</b>：1往復では「うすい」のまま。もう1往復して「濃い」にもどるので <b>4L</b></p></div></div>
+
+<div class="st"><div><h3>なぜ長い筒は低い音なのか</h3>
+<p>長い筒は、行って帰るのに時間がかかります。1回のゆれに時間がかかると、1秒にゆれる回数が減ります。回数が少ないので、低い音になります。</p></div>
+<p>長さを2倍にすると、往復の時間も2倍です。回数は半分になり、音はちょうど1オクターブ下がります。</p></div>
+
+<div class="st"><div><h3>ドレミの数字は、どう決まったのか</h3>
+<p>回数が2倍になると、人の耳には「同じ音の高いほう」に聞こえます。これが1オクターブです。</p>
+<p>今の楽器の多くは、その間を 12段に分けています。1段上がるたびに、同じ数をかけます。12回かけて2倍になる数は <b>約 1.0595</b> です。基準は、ラを 440 Hz とする約束です。</p></div>
+<div class="keys" id="k8"></div></div>
+
+<div class="st"><div><h3>なぜ太さが関係するのか</h3>
+<p>口から出た空気は、筒の外でも少しだけ、まとまってゆれます。空気にとっては、<b>筒が見た目より少し長い</b>ことになります。</p></div>
+<p>口が太いほど、はみ出すかたまりも大きくなります。はみ出す長さは半径の約 0.6倍です。細い筒なら、ほとんど気にしなくて大丈夫です。</p></div>
+</div></section>
+</div>
+<div class="pg" id="p-shiki" hidden>
+<style>
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:14px 0}
+.fx div{border:3px solid var(--teal);border-radius:12px;padding:12px 16px}
+.fx b{display:block}.fx .big-eq{font-size:clamp(24px,6vw,30px);font-weight:700;margin:4px 0;font-variant-numeric:tabular-nums}
+.fx span{font-size:14px;color:var(--sub);display:block;line-height:1.6}
+a{color:var(--teal)}
+</style>
+<section class="band" style="padding-bottom:0"><div class="in">
+<h2>式のまとめ</h2>
+<p>使うのはこの式です。まず上の2つだけで解けます。</p>
+<div class="fx">
+<div><b>片方をふさいだ筒</b><p class="big-eq">f = V ÷ (4 × L)</p><span>例：L = 32.5 cm = 0.325 m<br>340 ÷ (4 × 0.325) = 262 Hz → ド</span></div>
+<div><b>両方あいた筒</b><p class="big-eq">f = V ÷ (2 × L)</p><span>例：L = 65 cm = 0.65 m<br>340 ÷ (2 × 0.65) = 262 Hz → ド</span></div>
+</div>
+<p><b>f</b> は1秒にゆれる回数（Hz）、<b>V</b> は音の速さ（340 m/s）、<b>L</b> は筒の長さです。<b>L は m に直してから</b>計算します。</p>
+<h3>直径 d が出てきたら（L を少し長くする）</h3>
+<div class="fx">
+<div><b>片方をふさいだ筒</b><p class="big-eq">L + 0.3 × d</p><span>これを L のかわりに使う</span></div>
+<div><b>両方あいた筒</b><p class="big-eq">L + 0.6 × d</p><span>口が2つなので、2倍足す</span></div>
+</div>
+<h3>ほかの形</h3>
+<div class="fx">
+<div><b>気温 t ℃ が出てきたら</b><p class="big-eq">V = 331.5 + 0.6 × t</p><span>例：15℃なら 340.5 m/s</span></div>
+<div><b>長さを知りたいとき（ふさいだ筒）</b><p class="big-eq">L = V ÷ (4 × f)</p><span>両方あいた筒は 4 を 2 にする</span></div>
+</div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:16px 0 0;padding:0;border-top:3px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps p{margin:0;font-size:15px;color:var(--sub)}
+.eq{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.eq em{font-style:normal;background:var(--sun);color:#10292b;padding:0 6px;border-radius:4px}
+@media(max-width:600px){.steps li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+<h3 style="font-size:22px;margin-top:36px">1つずつ計算してみる</h3>
+<p><a href="#tamesu">「ためす」</a>の筒の数字で計算しています。筒を変えると、ここも変わります。</p>
+<ol class="steps" id="steps"></ol>
+</div></section>
+</div>
+<div class="pg" id="p-renshu" hidden>
+<style>
+.q{font-size:19px;font-weight:700;line-height:1.7;margin:16px 0}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.ch button{min-height:56px;padding:6px}
+.ch .ok{background:var(--sun);color:#10292b;border-color:var(--sun)}.ch .ng{opacity:.55;text-decoration:line-through}
+#msg{font-weight:700;min-height:1.8em;margin-top:12px}
+.pr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child{text-align:left}thead th{border-bottom:3px solid var(--ink)}
+</style>
+<section class="band"><div class="in">
+<h2>練習問題</h2>
+<div class="fx" style="margin-top:0"><div><b>使う式</b><span>ふさぐ：<b style="display:inline">f = V ÷ (4 × L)</b>　あける：<b style="display:inline">f = V ÷ (2 × L)</b><br>L は m に直す。直径があるときは、L に 0.3d（両方あける筒は 0.6d）を足す。<br><a href="#shiki">式のくわしい説明を見る</a></span></div></div>
+<div class="row" role="group" aria-label="むずかしさ" id="lv"></div>
+<div class="pr"><div>
+<p class="q" id="q"></p>
+<div class="ch" id="ch"></div>
+<div id="msg" aria-live="polite"></div>
+<div class="row"><button id="hint">とちゅうの式を見る</button><button id="next">次の問題</button></div>
+<ol class="steps" id="hs" hidden></ol>
+</div><div>
+<h3 style="margin-top:16px">音の表（Hz）</h3>
+<table><thead><tr><th>音</th><th>低い</th><th>まん中</th><th>高い</th></tr></thead><tbody id="tb"></tbody></table>
+<p style="font-size:14px;color:var(--sub)">まん中のラ = 440 Hz が基準。1オクターブ上がると、数字は2倍になります。</p>
+</div></div>
+</div></section>
+</div>
+<div class="pg" id="p-kigou" hidden>
+<style>
+.sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 32px;margin-top:12px}
+.sym div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.sym i{font:italic 40px/1 "Times New Roman",serif;color:var(--teal);text-align:center}
+.sym b{display:block}.sym span{font-size:15px;line-height:1.6;display:block}
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;border-block:3px solid var(--ink);padding:14px 0}
+.big i{font:italic clamp(90px,24vw,150px)/1 "Times New Roman",serif;color:var(--teal);padding:0 10px}
+details{border-top:1px solid var(--line);margin-top:20px}summary{font-weight:700;min-height:44px;padding:10px 0;cursor:pointer}
+.f{font:italic 19px/1.7 "Times New Roman","BIZ UDPGothic",serif;margin:.4em 0;overflow-wrap:anywhere}
+</style>
+<section class="band"><div class="in">
+<h2>記号の読み方</h2>
+<div class="big"><i>ξ</i><div><b>クサイ（グザイ、クシーとも読む）</b><p>空気のつぶが、もとの場所からどれだけ動いたか。「ためす」の図の、黄色い線がこれです。音の高さを出すだけなら、ξ の値を計算する必要はありません。</p></div></div>
+<div class="sym" id="sym"></div>
+<details><summary>ξ の式から「4倍」「2倍」を出す（大学の書き方）</summary>
+<p>筒の中の空気は、次の波動方程式にしたがいます。c は音の速さです。</p>
+<p class="f">∂²ξ/∂t² = c² ∂²ξ/∂x²</p>
+<p>同じ場所でゆれ続ける解は、場所の関数と時間の関数のかけ算になります。k = 2π/λ、ω = 2πf です。</p>
+<h3>片方をふさいだ筒</h3>
+<p>ふさいだ端 x = 0 では動けないので ξ = 0。だから sin の形になります。</p>
+<p class="f">ξ = A sin(kx) cos(ωt)</p>
+<p>あいた端 x = L では、外の空気とつながっていて圧力の変化がほぼ 0 です。圧力の変化は ∂ξ/∂x に比例するので、傾きが 0 になります。</p>
+<p class="f">cos(kL) = 0 → kL = π/2 → 2πL/λ = π/2 → λ = 4L</p>
+<h3>両方あいた筒</h3>
+<p>両端で傾きが 0 なので、cos の形になります。</p>
+<p class="f">ξ = A cos(kx) cos(ωt)</p>
+<p class="f">sin(kL) = 0 → kL = π → λ = 2L</p>
+<p>kL には 3π/2 や 2π など、ほかの答えもあります。それが倍音です。ふつう耳が「この高さ」と感じるのは、いちばん低い音です。</p>
+</details>
+</div></section>
+</div>
+<div class="turn"><button id="bk"></button><button id="fw"></button></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const NM=['ド','ド♯','レ','レ♯','ミ','ファ','ファ♯','ソ','ソ♯','ラ','ラ♯','シ'],WH=[0,2,4,5,7,9,11];
+const OC={1:'3つ下の',2:'2つ下の',3:'低い',4:'まん中の',5:'高い',6:'2つ上の',7:'3つ上の'};
+const hz=m=>440*2**((m-69)/12);
+const name=m=>(OC[Math.floor(m/12)-1]||'')+NM[m%12];
+const r1=x=>(Math.round(x*10)/10).toFixed(1),r3=x=>(Math.round(x*1000)/1000).toFixed(3);
+let S={kind:'C',L:32.5,d:4,t:15,fine:false,lv:0,q:null,right:0,done:0};
+
+const calc=p=>{
+  const V=p.fine?331.5+.6*p.t:340,n=p.kind==='C'?1:2;
+  const add=p.fine?.3*p.d*n:0,Le=p.L+add,k=p.kind==='C'?4:2,lam=k*Le/100,f=V/lam;
+  const x=69+12*Math.log2(f/440),m=Math.round(x);
+  return{V,n,add,Le,k,lam,f,m,c:Math.round((x-m)*100)};
+};
+const stepsOf=p=>{
+  const r=calc(p),a=[];
+  a.push(['音の速さ V を決める',p.fine?'気温が高いほど、音は速く進みます。':'空気中の音は、1秒におよそ 340 m 進みます。',
+    p.fine?`V = 331.5 + 0.6 × ${p.t} = <em>${r1(r.V)} m/s</em>`:'V = <em>340 m/s</em>']);
+  if(p.fine)a.push(['筒の長さを少し足す',`空気は、あいた口から少し外まで動きます。口1つにつき、半径の約 0.6倍（直径の 0.3倍）を足します。${p.kind==='C'?'あいた口は1つです。':'あいた口は2つです。'}`,
+    `${r1(p.L)} + 0.3 × ${p.d}${r.n===2?' × 2':''} = <em>${r1(r.Le)} cm</em>`]);
+  a.push(['波1つ分の長さ λ を出す',p.kind==='C'?'片方をふさいだ筒なので、4倍します。':'両方あいた筒なので、2倍します。',
+    `λ = ${r.k} × ${r1(r.Le)} cm = <em>${r3(r.lam)} m</em>`]);
+  a.push(['1秒に何個の波が出るか f を出す','1秒に進む長さを、波1つ分の長さでわります。この数が音の高さです。',
+    `f = V ÷ λ = ${p.fine?r1(r.V):340} ÷ ${r3(r.lam)} = <em>${Math.round(r.f)} Hz</em>`]);
+  a.push(['表で近い音をさがす',`${name(r.m)}は ${Math.round(hz(r.m))} Hz です。`,`答え：<em>${name(r.m)}</em>`]);
+  return a.map(s=>`<li><div><b>${s[0]}</b><p>${s[1]}</p></div><div class="eq">${s[2]}</div></li>`);
+};
+
+let ac;
+const play=(f,kind)=>{
+  try{
+    if(navigator.audioSession)navigator.audioSession.type='playback';
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const t=ac.currentTime+.02,g=ac.createGain();g.connect(ac.destination);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.06);g.gain.setValueAtTime(.3,t+.9);g.gain.linearRampToValueAtTime(0,t+1.5);
+    (kind==='C'?[[1,1],[3,.3],[5,.12]]:[[1,.9],[2,.45],[3,.22],[4,.1]]).forEach(([n,a])=>{
+      const o=ac.createOscillator(),h=ac.createGain();o.frequency.value=f*n;h.gain.value=a*.6;o.connect(h).connect(g);o.start(t);o.stop(t+1.6);});
+  }catch(e){}
+};
+
+const draw=()=>{
+  const r=calc(S);
+  $('kC').setAttribute('aria-pressed',S.kind==='C');$('kO').setAttribute('aria-pressed',S.kind==='O');
+  $('L').value=S.L;$('d').value=S.d;$('t').value=S.t;$('fine').checked=S.fine;$('fineBox').hidden=!S.fine;$('fineBox').style.display=S.fine?'':'none';
+  $('vL').textContent=r1(S.L)+' cm';$('vd').textContent=r1(S.d)+' cm';$('vt').textContent=S.t+' ℃';
+  $('note').textContent=name(r.m);
+  $('hz').textContent=Math.round(r.f)+' Hz'+(Math.abs(r.c)<6?'（ぴったり）':r.c>0?'（少し高め）':'（少し低め）');
+  $('steps').innerHTML=stepsOf(S).join('');
+};
+
+const cv=$('cv'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let W=0;const H=200;
+const size=()=>{W=cv.clientWidth;const q=Math.min(devicePixelRatio||1,2);cv.width=W*q;cv.height=H*q;cx.setTransform(q,0,0,q,0,0);};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const frame=ms=>{
+  if(W){
+    const x0=10,len=S.L*(W-24)/100,h=62+S.d*(S.fine?5:0)+(S.fine?0:20),mid=88,top=mid-h/2,C=S.kind==='C';
+    const w=Math.cos(still.matches?0:ms/1000*3),xi=u=>C?Math.sin(u*Math.PI/2):Math.cos(u*Math.PI);
+    cx.clearRect(0,0,W,H);
+    cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(x0,top,len,h);
+    cx.fillStyle='rgba(255,255,255,.75)';
+    const nc=Math.max(6,Math.round(len/11)),amp=Math.min(11,len*.09);
+    for(let i=0;i<=nc;i++){const u=i/nc,x=x0+u*len+xi(u)*amp*w;for(let j=0;j<5;j++){cx.beginPath();cx.arc(x,top+h*(j+.5)/5,1.9,0,7);cx.fill();}}
+    const line=(s,a,lw)=>{cx.globalAlpha=a;cx.lineWidth=lw;cx.beginPath();for(let i=0;i<=50;i++){const u=i/50;cx.lineTo(x0+u*len,mid-xi(u)*s*(h/2-6));}cx.stroke();cx.globalAlpha=1;};
+    cx.strokeStyle='#ffd23f';line(1,.45,1.5);line(-1,.45,1.5);line(w,1,3.5);
+    cx.fillStyle='#e2935a';cx.fillRect(x0,top-8,len,8);cx.fillRect(x0,top+h,len,8);
+    cx.fillStyle='#f6c8a2';cx.fillRect(x0,top-8,len,2.5);cx.fillRect(x0,top+h,len,2.5);
+    if(C){cx.fillStyle='#e2935a';cx.fillRect(x0-8,top-8,8,h+16);}
+    const y=top+h+22;cx.strokeStyle=cx.fillStyle='#fff';cx.lineWidth=1.5;
+    cx.beginPath();cx.moveTo(x0,y-5);cx.lineTo(x0,y+5);cx.moveTo(x0,y);cx.lineTo(x0+len,y);cx.moveTo(x0+len,y-5);cx.lineTo(x0+len,y+5);cx.stroke();
+    cx.font='700 15px "BIZ UDPGothic",sans-serif';cx.textAlign='left';cx.fillText('L = '+r1(S.L)+' cm',x0,y+22);
+  }
+  figs(ms);requestAnimationFrame(frame);
+};
+
+const wave=(id,C)=>{
+  const a=14,T=292,p=C?T/4:T/2,fn=x=>C?Math.sin(x/T*2*Math.PI):Math.cos(x/T*2*Math.PI);
+  const path=(s,e)=>{let d='';for(let x=s;x<=e+.1;x+=2)d+=(d?'L':'M')+(a+x)+' '+(46-fn(x)*28).toFixed(1);return d;};
+  $(id).innerHTML=`<rect x="${a}" y="8" width="${p}" height="76" fill="#e2935a" opacity=".35"/><path d="M${a} 8h${p}M${a} 84h${p}${C?`M${a} 5v82`:''}" stroke="#b9683a" stroke-width="6" fill="none"/>
+  <path d="${path(0,T)}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="${path(0,p)}" fill="none" stroke="var(--teal)" stroke-width="5"/>
+  <path d="M${a} 100h${T}M${a} 95v10M${a+T} 95v10" stroke="currentColor" stroke-width="1.5"/><text x="${a+p/2}" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">L</text><text x="160" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">波1つ分 λ</text>`;
+};
+wave('fC',true);wave('fO',false);
+
+$('sym').innerHTML=[
+['λ','ラムダ','波1つ分の長さ（波長）。単位は m'],
+['f','エフ','1秒に出る波の数（振動数・周波数）。単位は Hz。大きいほど高い音'],
+['ν','ニュー','f と同じ意味で使う本もある'],
+['V','ブイ','音の速さ。c と書く本も多い。15℃で約 340 m/s'],
+['L','エル','筒の長さ'],
+['d','ディー','筒の直径。r なら半径'],
+['ΔL','デルタ エル','筒に足す長さ（開口端補正）。口1つにつき半径の約 0.6倍'],
+['ρ','ロー','空気の密度。音の速さや圧力の計算で出てくる'],
+['ω','オメガ','2πf のこと（角振動数）'],
+['k','ケー','2π/λ のこと（波数）']
+].map(s=>`<div><i>${s[0]}</i><p style="margin:0"><b>${s[1]}</b><span>${s[2]}</span></p></div>`).join('');
+
+$('ps').innerHTML=[60,62,64,65,67,69,71,72].map(m=>{const l=8500/hz(m);return`<button data-m="${m}" aria-label="${name(m)}"><span style="height:${(l*7).toFixed(0)}px"></span>${NM[m%12]}<small>${r1(l)}</small></button>`}).join('');
+$('ps').onclick=e=>{const b=e.target.closest('button');if(!b)return;play(hz(+b.dataset.m),'C');b.classList.add('on');setTimeout(()=>b.classList.remove('on'),900);};
+
+$('tb').innerHTML=WH.map(n=>`<tr><th>${NM[n]}</th>${[48,60,72].map(b=>`<td>${Math.round(hz(b+n))}</td>`).join('')}</tr>`).join('');
+
+const pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const LV=['直径なし・片方だけ','ふさぐ／あける','直径と気温も'];
+const newQ=()=>{
+  const kind=S.lv===0?'C':pick(['C','O']),fine=S.lv===2,prev=S.q&&S.q.m;
+  let m;do{const o=kind==='O'?60:pick([48,60]);m=o+pick(WH);}while(m===prev);
+  const d=fine?pick([2,3,4,5]):4,t=fine?pick([10,15,20,25,30]):15,V=fine?331.5+.6*t:340;
+  const L=Math.round((V/hz(m)/(kind==='C'?4:2)*100-(fine?.3*d*(kind==='C'?1:2):0))*10)/10;
+  const oct=kind==='C'?m+12:m-12,i=WH.indexOf(m%12),b=m-m%12;
+  const near=shuf([-2,-1,1,2].map(j=>i+j).filter(j=>j>=0&&j<7).map(j=>b+WH[j])).slice(0,2);
+  S.q={kind,fine,d,t,L,m,ch:shuf([m,oct,...near]),ng:[],hint:0,ok:false,oct};
+  showQ();
+};
+const showQ=()=>{
+  const q=S.q;
+  $('lv').innerHTML=LV.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===S.lv}">${x}</button>`).join('');
+  $('q').innerHTML=`長さ ${r1(q.L)} cm${q.fine?`、直径 ${q.d} cm`:''}で、${q.kind==='C'?'片方をふさいだ':'両方があいた'}筒があります。${q.fine?`気温は ${q.t} ℃です。`:'音の速さは 340 m/s です。'}何の音が出ますか。`;
+  $('ch').innerHTML=q.ch.map(m=>`<button data-m="${m}" class="${q.ok&&m===q.m?'ok':q.ng.includes(m)?'ng':''}">${name(m)}</button>`).join('');
+  $('msg').textContent=q.ok?`正解です。${name(q.m)}、${Math.round(calc(q).f)} Hz です。`:q.ng.length?(q.ng.at(-1)===q.oct?(q.kind==='C'?'1オクターブちがいます。片方をふさいだ筒は 4倍です。':'1オクターブちがいます。両方あいた筒は 2倍です。'):'ちがう音です。f を計算して、右か下の表で近い数字をさがしてみてください。'):'';
+  const st=stepsOf(q),n=q.ok?st.length:q.hint;
+  $('hs').hidden=!n;$('hs').innerHTML=st.slice(0,n).join('');
+  $('hint').disabled=n>=st.length;$('hint').style.opacity=n>=st.length?.4:1;$('hint').textContent=n?'次の式も見る':'とちゅうの式を見る';
+};
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b){S.lv=+b.dataset.i;newQ();}};
+$('ch').onclick=e=>{const b=e.target.closest('button'),q=S.q;if(!b||q.ok)return;const m=+b.dataset.m;play(hz(m),q.kind);if(m===q.m)q.ok=true;else if(!q.ng.includes(m))q.ng.push(m);else return;showQ();};
+$('hint').onclick=()=>{S.q.hint++;showQ();};
+$('next').onclick=newQ;
+
+const snd=()=>play(calc(S).f,S.kind);
+$('play').onclick=snd;
+$('kC').onclick=()=>{S.kind='C';draw();snd();};$('kO').onclick=()=>{S.kind='O';draw();snd();};
+for(const i of['L','d','t']){$(i).oninput=e=>{S[i]=+e.target.value;draw();};$(i).onchange=snd;}
+const nud=x=>{S.L=Math.min(100,Math.max(15,Math.round((S.L+x)*10)/10));draw();snd();};
+$('Lm').onclick=()=>nud(-.1);$('Lp').onclick=()=>nud(.1);
+$('fine').onchange=e=>{S.fine=e.target.checked;draw();};
+
+// ---- 前の段階の図 ----
+S.f2=440;S.f4=260;S.pk='C';
+const fig={};
+const setup=(id,fn)=>{const c=$(id),x=c.getContext('2d'),o={c,x,w:0,h:190,fn};const sz=()=>{o.w=c.clientWidth;const q=Math.min(devicePixelRatio||1,2);c.width=o.w*q;c.height=190*q;x.setTransform(q,0,0,q,0,0);x.lineJoin='round';};const r=new ResizeObserver(sz);r.observe(c);sz();fig[id]=o;};
+const curve=(x,w,fn,col,lw,a=1)=>{x.globalAlpha=a;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();for(let i=0;i<=w;i+=2)x.lineTo(i,fn(i));x.stroke();x.globalAlpha=1;};
+const txt=(x,s,a,b,al='left',col='#fff')=>{x.font='700 14px "BIZ UDPGothic",sans-serif';x.textAlign=al;x.fillStyle=col;x.fillText(s,a,b);};
+setup('c1',(x,w,t)=>{
+  const lam=150,k=2*Math.PI/lam,A=11,om=2.4,y0=26,sp=A*Math.sin(om*t);
+  for(let i=0;44+i*13<w+14;i++){const bx=44+i*13,X=bx+A*Math.sin(om*t-k*(bx-30));for(let j=0;j<8;j++){const hot=j===3&&i===Math.round((w*.55-44)/13);x.fillStyle=hot?'#ff9a4d':'rgba(255,255,255,.7)';x.beginPath();x.arc(X,y0+j*17,hot?7:2.4,0,7);x.fill();}}
+  x.fillStyle='#07383d';x.fillRect(0,0,24+sp,160);x.fillStyle='#e2935a';x.fillRect(14+sp,14,9,140);x.fillRect(0,64,14+sp,40);
+  txt(x,'ゆれは右へ進む →',w/2,180,'center');
+});
+setup('c2',(x,w)=>{
+  curve(x,w,i=>85-Math.sin(i/w*.01*S.f2*2*Math.PI)*52,'#ffd23f',3.5);
+  txt(x,'100分の1秒の間に '+(S.f2/100).toFixed(1)+'回',w/2,176,'center');
+});
+setup('c4',(x,w)=>{
+  const m=w/4,l=340/S.f4*m,by=150;
+  x.fillStyle='rgba(255,255,255,.35)';const h=Math.min(1.6*m,128),px=w-26;x.beginPath();x.arc(px,by-h+h*.08,h*.08,0,7);x.fill();
+  x.beginPath();x.roundRect(px-h*.12,by-h*.82,h*.24,h*.42,h*.06);x.fill();x.fillRect(px-h*.1,by-h*.42,h*.085,h*.42);x.fillRect(px+h*.015,by-h*.42,h*.085,h*.42);
+  curve(x,w,i=>72-Math.sin(i/l*2*Math.PI)*34,'#ffd23f',3.5);
+  x.strokeStyle='#ff9a4d';x.lineWidth=3;x.beginPath();x.moveTo(1.5,116);x.lineTo(1.5,130);x.moveTo(1.5,123);x.lineTo(l,123);x.moveTo(l,116);x.lineTo(l,130);x.stroke();
+  txt(x,'波1つ分',8,142,'left','#ffb27a');
+  x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1.5;x.beginPath();x.moveTo(0,by+4);x.lineTo(w,by+4);for(let i=0;i<=4;i++){x.moveTo(i*m,by);x.lineTo(i*m,by+9);}x.stroke();
+  for(let i=1;i<4;i++)txt(x,i+' m',i*m,178,'center');
+});
+setup('c5',(x,w,t)=>{
+  const k=2*Math.PI/(w*.8),o=1.7*t,a=26,g=i=>a*Math.sin(k*i-o),b=i=>a*Math.sin(k*i+o);
+  curve(x,w,i=>84-g(i),'#8fe3e6',2,.8);curve(x,w,i=>84-b(i),'#ff9a4d',2,.8);curve(x,w,i=>84-g(i)-b(i),'#ffd23f',4.5);
+  x.fillStyle='#fff';for(let i=0;i<=w;i+=w*.4){x.beginPath();x.arc(i,84,5,0,7);x.fill();}
+  txt(x,'行き →',10,176,'left','#8fe3e6');txt(x,'足した波',w/2,176,'center','#ffd23f');txt(x,'← 帰り',w-10,176,'right','#ffb27a');
+});
+let last7='';
+setup('c7',(x,w,t)=>{
+  const C=S.pk==='C',n=C?4:2,cyc=n+.7,u=t/1.5%cyc,d=Math.min(u,n),seg=Math.min(Math.floor(d),n-1),fr=d-seg,back=seg%2,end=u>=n;
+  const pos=back?1-fr:fr,sg=end?1:C?(seg===1||seg===2?-1:1):(seg===1?-1:1);
+  const a=26,b=w-26,X=a+pos*(b-a),y=36,h=90;
+  x.fillStyle='rgba(0,0,0,.3)';x.fillRect(a,y,b-a,h);
+  const col=sg>0?'255,210,63':'143,227,230',gr=x.createLinearGradient(X-44,0,X+44,0);gr.addColorStop(0,`rgba(${col},0)`);gr.addColorStop(.5,`rgba(${col},1)`);gr.addColorStop(1,`rgba(${col},0)`);
+  x.save();x.beginPath();x.rect(a,y,b-a,h);x.clip();x.fillStyle=gr;x.fillRect(X-44,y,88,h);x.restore();
+  txt(x,sg>0?'濃い':'うすい',Math.max(a+24,Math.min(b-24,X)),y+h/2+5,'center','#07282b');
+  x.fillStyle='#e2935a';x.fillRect(a,y-8,b-a,8);x.fillRect(a,y+h,b-a,8);if(C)x.fillRect(a-9,y-8,9,h+16);
+  txt(x,C?'ふさいだ端':'あいた口',4,168);txt(x,'あいた口',w-4,168,'right');
+  const m=end?`もとにもどった：進んだ長さは ${n}L`:`進んだ長さ：${d.toFixed(1)} L`;if(m!==last7)$('o7').textContent=last7=m;
+});
+let t0=performance.now();
+const figs=ms=>{for(const id in fig){const o=fig[id],r=o.c.getBoundingClientRect();if(!o.w||r.bottom<0||r.top>innerHeight)continue;o.x.clearRect(0,0,o.w,190);o.fn(o.x,o.w,still.matches?(id==='c7'?100*0+2.4:.5):(ms-t0)/1000);}};
+const ui=()=>{
+  $('b2').innerHTML=[110,220,440,880].map(f=>`<button data-f="${f}" aria-pressed="${f===S.f2}">${f} Hz</button>`).join('');
+  $('f4').value=S.f4;$('o4').textContent=`340 ÷ ${S.f4} = ${(340/S.f4).toFixed(2)} m`;
+  $('pC').setAttribute('aria-pressed',S.pk==='C');$('pO').setAttribute('aria-pressed',S.pk==='O');
+};
+$('b2').onclick=e=>{const b=e.target.closest('button');if(b){S.f2=+b.dataset.f;ui();play(S.f2,'O');}};
+$('f4').oninput=e=>{S.f4=+e.target.value;ui();};$('f4').onchange=()=>play(S.f4,'O');
+$('pC').onclick=()=>{S.pk='C';t0=performance.now();ui();};$('pO').onclick=()=>{S.pk='O';t0=performance.now();ui();};
+$('k8').innerHTML=Array.from({length:13},(_,i)=>60+i).map(m=>`<button data-m="${m}">${NM[m%12]}<small>${Math.round(hz(m))} Hz</small></button>`).join('');
+$('k8').onclick=e=>{const b=e.target.closest('button');if(b)play(hz(+b.dataset.m),'O');};
+
+const start=d=>{if(d&&d.kind)S={...S,...d};draw();ui();S.q?showQ():newQ();};
+// ---- 章の切りかえ ----
+const TABS=[['tamesu', 'ためす'], ['oto', '音って何'], ['naze', 'なんで？'], ['shiki', '式'], ['renshu', '練習'], ['kigou', '記号']];
+let cur='';
+const go=()=>{
+  let i=TABS.findIndex(t=>'#'+t[0]===location.hash);if(i<0)i=0;const id=TABS[i][0];
+  for(const [k] of TABS)$('p-'+k).hidden=k!==id;
+  document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const set=(b,j,f)=>{b.hidden=!TABS[j];if(TABS[j]){b.textContent=f(TABS[j][1]);b.onclick=()=>{location.hash=TABS[j][0];};}};
+  set($('bk'),i-1,n=>'← '+n);set($('fw'),i+1,n=>'次：'+n+' →');
+  if(cur&&cur!==id){scrollTo(0,0);t0=performance.now();}cur=id;
+};
+addEventListener('hashchange',go);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+draw();ui();newQ();requestAnimationFrame(frame);
+if(hot?.ready)hot.ready(start);
+go();
+window.__G={calc,get S(){return S},newQ};
+}
+</script>
+</body>
+</html>
