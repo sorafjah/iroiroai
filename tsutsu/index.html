@@ -203,6 +203,29 @@ a{color:var(--teal)}
 <div><b>音の圧力 p</b><p class="big-eq">p = −K <span class="fr"><span>∂ξ</span><span>∂x</span></span></p><span>場所によって ξ がちがうと、空気が押し縮められる。K は空気の縮みにくさ</span></div>
 </div>
 <p>何の音かを出すだけなら、この式は計算しなくて大丈夫です。この式を解くと、上の 4L と 2L が出てきます（<a href="#kigou">解き方は「記号」の章</a>）。</p>
+<style>
+.long{overflow-x:auto;font-size:19px;font-weight:700;padding:14px 4px;border:3px solid var(--teal);border-radius:12px;white-space:nowrap}
+.sum{font-size:clamp(22px,6vw,28px);font-weight:700;line-height:2.4;margin:8px 0;font-variant-numeric:tabular-nums}
+#box{display:block;width:100%;max-width:520px;height:auto;background:#07383d;border-radius:12px;margin:10px 0}
+.sl{max-width:520px}.sl label{display:flex;justify-content:space-between;font-weight:700;margin-top:8px}
+#vol{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<h3 style="margin-top:40px;font-size:22px">あの長い分数（3方向に広げた式）</h3>
+<p>空気の小さな箱が、どれだけふくらんだかを表します。</p>
+<div class="long" tabindex="0" role="math" aria-label="ふくらんだ後の体積から元の体積を引いて、元の体積でわる"><span class="fr"><span>(dx + <span class="fr"><span>∂ξ</span><span>∂x</span></span> dx)(dy + <span class="fr"><span>∂η</span><span>∂y</span></span> dy)(dz + <span class="fr"><span>∂ζ</span><span>∂z</span></span> dz) − dx dy dz</span><span>dx dy dz</span></span></div>
+<p><b>上</b>はふくらんだ後の体積 − 元の体積、<b>下</b>は元の体積です。横に長いので、指で横に動かせます。</p>
+<p>かけ算を開くと dx dy dz が全部消えて、とても小さい項を無視すると、こうなります。</p>
+<p class="sum"><span class="fr"><span>∂ξ</span><span>∂x</span></span> + <span class="fr"><span>∂η</span><span>∂y</span></span> + <span class="fr"><span>∂ζ</span><span>∂z</span></span></p>
+<h3>箱を伸ばしてみる</h3>
+<p>変化が見えるように、図は実際より大きく伸ばしています。点線が元の箱です。</p>
+<svg id="box" viewBox="0 0 340 260" role="img" aria-label="空気の箱がたて、よこ、高さに伸び縮みする図"></svg>
+<div class="sl">
+<label for="sx"><span>ξ：x の方向（よこ）</span><span id="vsx"></span></label><input id="sx" type="range" min="-10" max="10" step="1" value="1">
+<label for="sy"><span>η：y の方向（おく）</span><span id="vsy"></span></label><input id="sy" type="range" min="-10" max="10" step="1" value="2">
+<label for="sz"><span>ζ：z の方向（高さ）</span><span id="vsz"></span></label><input id="sz" type="range" min="-10" max="10" step="1" value="3">
+<p id="vol" aria-live="polite"></p>
+</div>
+<p><b>筒の中では</b>、空気は長さの方向にしか動かないと考えます。η と ζ が消えて、<span class="fr"><span>∂ξ</span><span>∂x</span></span> だけが残ります。</p>
 </div></section>
 
 <style>
@@ -365,6 +388,8 @@ $('sym').innerHTML=[
 ['L','エル','筒の長さ'],
 ['d','ディー','筒の直径。r なら半径'],
 ['ΔL','デルタ エル','筒に足す長さ（開口端補正）。口1つにつき半径の約 0.6倍'],
+['η','イータ','y の方向に空気が動いた長さ'],
+['ζ','ゼータ','z の方向に空気が動いた長さ'],
 ['ρ','ロー','空気の密度。音の速さや圧力の計算で出てくる'],
 ['ω','オメガ','2πf のこと（角振動数）'],
 ['k','ケー','2π/λ のこと（波数）']
@@ -466,6 +491,25 @@ $('k8').innerHTML=Array.from({length:13},(_,i)=>60+i).map(m=>`<button data-m="${
 $('k8').onclick=e=>{const b=e.target.closest('button');if(b)play(hz(+b.dataset.m),'O');};
 
 const start=d=>{if(d&&d.kind)S={...S,...d};draw();ui();};
+// ---- 空気の箱 ----
+const drawBox=()=>{
+  const v=['sx','sy','sz'].map(i=>+$(i).value),[a,b,c]=v;
+  const P=(x,y,z)=>[60+x+y*.55,215-z-y*.45];
+  const box=(w,d,h,dash)=>{
+    const q=(pts,fill)=>`<polygon points="${pts.map(p=>P(...p).join(',')).join(' ')}" fill="${dash?'none':fill}" stroke="${dash?'#fff':'#ffd23f'}" stroke-width="${dash?1.5:2.5}" ${dash?'stroke-dasharray="5 5"':''} stroke-linejoin="round"/>`;
+    return q([[0,0,0],[w,0,0],[w,0,h],[0,0,h]],'rgba(255,210,63,.22)')+q([[0,0,h],[w,0,h],[w,d,h],[0,d,h]],'rgba(255,210,63,.38)')+q([[w,0,0],[w,d,0],[w,d,h],[w,0,h]],'rgba(255,210,63,.12)');
+  };
+  const W=150,D=100,H=110,k=4;
+  $('box').innerHTML=box(W*(1+a*k/100),D*(1+b*k/100),H*(1+c*k/100))+box(W,D,H,true)
+    +'<g fill="#fff" font-size="15" font-weight="700"><text x="130" y="245">x（ξ）→</text><text x="262" y="236">y（η）↗</text><text x="10" y="140">z</text><text x="10" y="158">（ζ）</text><text x="12" y="120">↑</text></g>';
+  const t=x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+'%';
+  ['vsx','vsy','vsz'].forEach((id,i)=>$(id).textContent=t(v[i]));
+  const sum=a+b+c,real=((1+a/100)*(1+b/100)*(1+c/100)-1)*100;
+  $('vol').textContent=`足し算：${t(sum)}　／　きっちり計算した体積：${real>0?'+':real<0?'−':''}${Math.abs(real).toFixed(2)}%`;
+};
+for(const i of['sx','sy','sz'])$(i).oninput=drawBox;
+drawBox();
+
 // ---- 章の切りかえ ----
 const TABS=[['tamesu', 'ためす'], ['oto', '音って何'], ['naze', 'なんで？'], ['shiki', '式'], ['dainyu', '代入例'], ['kigou', '記号']];
 let cur='';
