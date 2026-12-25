@@ -133,10 +133,8 @@ async function main() {
 
   const cardHtml = (a) => {
     const url = safeUrl(a.url);
-    const marks = `${a.hebi ? '🌻' : ''}${a.star ? '⭐' : ''}`;
     const body =
       `<div class="card-body"><div class="card-top">` +
-      (marks ? `<span class="marks">${marks}</span>` : '') +
       `<span class="card-title">${escHtml(oneLine(a.title))}</span></div>` +
       `<div class="card-desc">${escHtml(oneLine(a.desc))}</div>` +
       (a.tool || isNew(a)
@@ -144,8 +142,8 @@ async function main() {
         : '') +
       `</div>`;
     return url
-      ? `<a class="card${a.hebi ? ' is-hebi' : ''}" href="${escHtml(url)}" target="_blank" rel="noopener">${body}</a>`
-      : `<div class="card${a.hebi ? ' is-hebi' : ''}">${body}</div>`;
+      ? `<a class="card" href="${escHtml(url)}" target="_blank" rel="noopener">${body}</a>`
+      : `<div class="card">${body}</div>`;
   };
 
   const listHtml = [...byCat.entries()]
