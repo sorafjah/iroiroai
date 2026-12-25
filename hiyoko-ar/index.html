@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ffd447'/%3E%3C/svg%3E"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>つくえにひよこ（AR）</title><meta name="description" content="印刷したカードにカメラを向けると、机の上でひよこが生まれて歩きだすARアプリ。ママ、ごはん、いけのカードをならべると、ひよこの動きが変わります。">
+<meta property="og:title" content="つくえにひよこ（AR）"><meta property="og:description" content="印刷したカードにカメラを向けると、机の上でひよこが生まれて歩きだします。"><meta property="og:type" content="website"><meta property="og:image" content="https://sorafjah.github.io/iroiroai/hiyoko-ar/ogp.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head><body data-v="start">
+<canvas id="c" aria-label="ひよこの いる つくえ"></canvas>
+<main id="start"><h1><span>つくえに</span><span>ひよこ</span></h1>
+<ol><li><svg viewBox="0 0 80 60"><path d="M16 14h48v32H16z" fill="#fff" stroke="#4a3322" stroke-width="3"/><path d="M23 20h17v17H23z" fill="#231815"/><path d="M27 24h4v4h-4zM33 28h4v5h-4z" fill="#fff"/><circle cx="53" cy="29" r="7" fill="#ffd447" stroke="#4a3322" stroke-width="2"/></svg><b>カードを<ruby>印刷<rt>いんさつ</rt></ruby></b></li>
+<li><svg viewBox="0 0 80 60"><path d="M8 50l12-14h40l12 14z" fill="#e3c092" stroke="#4a3322" stroke-width="3" stroke-linejoin="round"/><path d="M31 40h18l3 7H28z" fill="#fff" stroke="#4a3322" stroke-width="2"/><path d="M36 41.500h8l1 4H35z" fill="#231815"/><path d="M40 6v20m-7-7l7 8 7-8" fill="none" stroke="#e2571e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b><ruby>机<rt>つくえ</rt></ruby>に<ruby>置<rt>お</rt></ruby>く</b></li>
+<li><svg viewBox="0 0 80 60"><rect x="24" y="5" width="32" height="50" rx="5" fill="#fff" stroke="#4a3322" stroke-width="3"/><circle cx="40" cy="33" r="9" fill="#ffd447"/><circle cx="40" cy="22" r="7" fill="#ffd447"/><circle cx="37.500" cy="21" r="1.400" fill="#231815"/><circle cx="42.500" cy="21" r="1.400" fill="#231815"/><path d="M38.500 23.500h3l-1.500 2.500z" fill="#f28a1c"/></svg><b>カメラで<ruby>見<rt>み</rt></ruby>る</b></li></ol>
+<button id="go" class="p">カメラではじめる</button>
+<div class="two"><a class="q" href="cards.html">カードを<ruby>出<rt>だ</rt></ruby>す</a><button id="try" class="q">カードなしで<ruby>試<rt>ため</rt></ruby>す</button></div>
+<p class="s">カメラの<ruby>映像<rt>えいぞう</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>だけで<ruby>使<rt>つか</rt></ruby>います。<ruby>送<rt>おく</rt></ruby>ることも、のこすこともありません。</p></main>
+<p id="tip" role="status" hidden></p>
+<nav><button id="back" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="snd" aria-label="おと" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/><path class="w" d="M16.500 9c1.500 1.800 1.500 4.200 0 6M19 6.500c3 3.300 3 7.700 0 11"/><path class="x" d="M4 4l16 16"/></svg></button></nav>
+<footer><button id="egg"><svg viewBox="0 0 24 24"><path d="M12 3.500c3.500 0 6.200 5 6.200 9.300a6.200 6.200 0 01-12.400 0C5.800 8.500 8.500 3.500 12 3.500z"/></svg>たまご</button><button id="cam" aria-label="しゃしんを とる"></button><i></i></footer>
+<div id="ph" hidden><img alt="とった しゃしん"><div><button id="sv" class="p">しゃしんを ほぞん</button><button id="phx" class="q">とじる</button></div></div>
+<div id="err" hidden role="alertdialog"><p></p><button id="try2" class="p">カードなしで ためす</button><button id="errx" class="q">とじる</button></div>
+<script type="module" src="app.js"></script></body></html>
