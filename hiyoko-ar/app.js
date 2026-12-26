@@ -1,4 +1,4 @@
-import * as T from './lib/three.js';import {Detector} from './detect.js';import {Tracker} from './tracker.js';import {World,MAXC} from './world.js';import {markerSVG} from './codes.js';import {snd} from './sound.js';
+import * as T from './lib/three.js';import {Detector} from './detect.js';import {Tracker} from './tracker.js';import {World,MAXC} from './world.js';import {markerSVG} from './codes.js';import {snd} from './sound.js';import {load} from './zoo.js';
 const $=q=>document.querySelector(q),B=document.body,FK=.82;
 const R=new T.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.05,120);const W=new World(S);const trk=new Tracker();
@@ -34,7 +34,7 @@ function tick(dt){T0+=dt;if(mode==='ar'){arFrame();const lost=T0-trk.seen;W.root
 function loop(n){requestAnimationFrame(loop);const dt=Math.min(.1,(n-clock)/1000);clock=n;if(!hold&&dt>0)tick(dt)}let hold=false;
 function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 // ---- ヒント ----
-let tipT=0,tipI=0,cur='';const TIP={ar:['つくえを なぞると、ひよこが ついてくるよ','ひよこを さわってみてね','カメラを ひよこに ちかづけてみてね','「ごはん」の カードを となりに おいてみてね','「いけ」の カードを おいてみてね','「ママ」の カードを おいてみてね'],demo:['カードを ゆびで うごかせるよ','つくえを なぞると、ひよこが ついてくるよ','ひよこを さわってみてね']};
+let tipT=0,tipI=0,cur='';const TIP={ar:['つくえを なぞると、みんなが ついてくるよ','さわってみてね','カメラを ちかづけてみてね','「ごはん」の カードを となりに おいてみてね','「いけ」の カードを おいてみてね','「ママ」の カードを おいてみてね'],demo:['カードを ゆびで うごかせるよ','つくえを なぞると、みんなが ついてくるよ','「どうぶつ」で ほかの子に かえられるよ']};
 function say(s){if(s===cur)return;cur=s;const e=$('#tip');e.textContent=s;e.hidden=!s}
 function tips(lost){if(lost>.6)return say(trk.view?'カードが 見えないよ。もういちど うつしてね':'カードを うつしてね');
  if(cur.includes('うつしてね')&&!cur.includes('「')){say('');tipT=T0+(W.ch.length?1:4)}if(T0<tipT)return;const L=TIP[mode].filter((s,i)=>mode!=='ar'||!(i>=3&&W.cards[{3:2,4:3,5:1}[i]]));if(tipI>=L.length+1){say('');return}say(L[tipI%L.length]);tipI++;tipT=T0+7}
@@ -51,7 +51,12 @@ function view(v){B.dataset.v=v;tipI=0;tipT=T0+(v==='ar'?6:1.5);if(v==='start')sa
 $('#go').onclick=()=>{$('#err').hidden=true;startCam()};
 const demo=()=>{snd.start();$('#err').hidden=true;view('demo');demoOn(true)};$('#try').onclick=demo;$('#try2').onclick=demo;$('#errx').onclick=()=>$('#err').hidden=true;
 $('#back').onclick=()=>{stopCam();view('start');demoOn(false)};
-$('#egg').onclick=()=>{if(!W.cards[0]){say('「ひよこ」の カードを うつしてね');tipT=T0+3;return}if(!W.addEgg()){say(`ひよこは ${MAXC}わまで`);tipT=T0+3}else snd.pop()};
+$('#egg').onclick=()=>{if(!W.cards[0]){say('「ひよこ」の カードを うつしてね');tipT=T0+3;return}if(!W.addEgg()){say(`いちどに ${MAXC}まで`);tipT=T0+3}else snd.pop()};
+// ---- どうぶつを えらぶ ----
+const zoo=$('#zoo'),openZoo=o=>{zoo.hidden=!o;$('#zb').setAttribute('aria-expanded',o)};$('#zb').onclick=()=>openZoo(zoo.hidden);$('#c').addEventListener('pointerdown',()=>openZoo(false));
+let want='chick';async function pick(k){want=k;openZoo(false);say('よんでいます…');tipT=T0+30;try{await load(k)}catch(e){say('よみこめませんでした。もういちど えらんでね');tipT=T0+4;return}if(want!==k)return;say('');tipT=T0+4;W.setKind(k);zoo.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#egg span').textContent=k==='chick'?'たまご':'ふやす';try{localStorage.setItem('hiyoko-kind',k)}catch(e){}}
+zoo.onclick=e=>{const k=e.target.dataset.k;if(k){snd.start();pick(k)}};
+zoo.querySelector('[data-k=chick]').setAttribute('aria-pressed',true);try{const k=localStorage.getItem('hiyoko-kind');if(k&&k!=='chick'&&zoo.querySelector(`[data-k=${k}]`))pick(k)}catch(e){}
 $('#snd').onclick=()=>{snd.set(!snd.on);$('#snd').classList.toggle('off',!snd.on);$('#snd').setAttribute('aria-pressed',snd.on)};
 let shot=null;$('#cam').onclick=()=>{R.render(S,cam);R.domElement.toBlob(b=>{if(!b)return;shot=b;snd.shot();const i=$('#ph img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);$('#ph').hidden=false},'image/jpeg',.92)};
 $('#phx').onclick=()=>$('#ph').hidden=true;

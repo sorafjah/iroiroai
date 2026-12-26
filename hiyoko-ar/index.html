@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ffd447'/%3E%3C/svg%3E"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>つくえにひよこ（AR）</title><meta name="description" content="印刷したカードにカメラを向けると、机の上でひよこが生まれて歩きだすARアプリ。ママ、ごはん、いけのカードをならべると、ひよこの動きが変わります。">
+<title>つくえにひよこ（AR）</title><meta name="description" content="印刷したカードにカメラを向けると、机の上でひよこが生まれて歩きだすARアプリ。ぱんだ、ひつじ、コーギーにもかえられます。ママ、ごはん、いけのカードをならべると、ひよこの動きが変わります。">
 <meta property="og:title" content="つくえにひよこ（AR）"><meta property="og:description" content="印刷したカードにカメラを向けると、机の上でひよこが生まれて歩きだします。"><meta property="og:type" content="website"><meta property="og:image" content="https://sorafjah.github.io/iroiroai/hiyoko-ar/ogp.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css"></head><body data-v="start">
 <canvas id="c" aria-label="ひよこの いる つくえ"></canvas>
@@ -13,7 +13,8 @@
 <p class="s">カメラの<ruby>映像<rt>えいぞう</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>だけで<ruby>使<rt>つか</rt></ruby>います。<ruby>送<rt>おく</rt></ruby>ることも、のこすこともありません。</p></main>
 <p id="tip" role="status" hidden></p>
 <nav><button id="back" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="snd" aria-label="おと" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/><path class="w" d="M16.500 9c1.500 1.800 1.500 4.200 0 6M19 6.500c3 3.300 3 7.700 0 11"/><path class="x" d="M4 4l16 16"/></svg></button></nav>
-<footer><button id="egg"><svg viewBox="0 0 24 24"><path d="M12 3.500c3.500 0 6.200 5 6.200 9.300a6.200 6.200 0 01-12.400 0C5.800 8.500 8.500 3.500 12 3.500z"/></svg>たまご</button><button id="cam" aria-label="しゃしんを とる"></button><i></i></footer>
+<footer><button id="egg"><svg viewBox="0 0 24 24"><path d="M12 3.500c3.500 0 6.200 5 6.200 9.300a6.200 6.200 0 01-12.400 0C5.800 8.500 8.500 3.500 12 3.500z"/></svg><span>たまご</span></button><button id="cam" aria-label="しゃしんを とる"></button><button id="zb" aria-expanded="false">どうぶつ</button></footer>
+<div id="zoo" hidden><button data-k="chick">ひよこ</button><button data-k="panda">ぱんだ</button><button data-k="sheep">ひつじ</button><button data-k="corgi">コーギー</button><button data-k="mix">まぜる</button></div>
 <div id="ph" hidden><img alt="とった しゃしん"><div><button id="sv" class="p">しゃしんを ほぞん</button><button id="phx" class="q">とじる</button></div></div>
 <div id="err" hidden role="alertdialog"><p></p><button id="try2" class="p">カードなしで ためす</button><button id="errx" class="q">とじる</button></div>
 <script type="module" src="app.js"></script></body></html>
