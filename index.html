@@ -85,7 +85,7 @@ header p  { font-size: .73rem; opacity: .82; margin-top: 1px; }
   transition: all .15s; white-space: nowrap; user-select: none;
   flex-shrink: 0;
 }
-.toggle-btn.on-print { background: #fff8e1; border-color: var(--star-color); color: var(--star-color); font-weight: 700; }
+a.bbs-btn { text-decoration: none; }
 .toggle-btn.on-date { background: #e8f0fe; border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .toggle-btn[hidden] { display: none; }
 .toggle-btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -214,7 +214,7 @@ footer a { color: var(--accent); }
       <span>🔍</span>
       <input type="text" id="searchInput" placeholder="キーワードで検索…" oninput="render()">
     </div>
-    <button class="toggle-btn" id="printToggle" onclick="togglePrint()">🖨️プリント</button>
+    <a class="toggle-btn bbs-btn" href="https://sorafjah.github.io/iroiroai-bbs/" target="_blank" rel="noopener">掲示板：BBS</a>
     <button class="toggle-btn" id="dateToggle" hidden onclick="toggleDateSort()" title="「すべて」のときに、ジャンルをまとめず新しい順に並べます">🕒新しい順</button>
     <span class="result-count" id="resultCount"></span>
   </div>
@@ -648,7 +648,6 @@ const CATEGORIES = [
   '国語・英語', '算数・数学', '理科', '社会', 'くらし', 'みる・まねる', 'ツール・素材', '高校〜おとな', 'そのた', 'リンク', 'ゲーム',
 ];
 
-let printOnly = false;
 let newOnly   = true;   // 初期表示はNEWタブ
 let dateSort  = true;   // 「すべて」を新しい順1本で表示（ボタンで解除するとジャンル別）
 let activeCat = 'all';
@@ -730,27 +729,6 @@ function toggleDateSort() {
   render();
 }
 
-// プリントを作れる・印刷できるアプリかどうか（タイトルか説明文で判断）
-function isPrint(a) {
-  return /プリント|印刷/.test(`${a.title} ${a.desc}`);
-}
-
-function togglePrint() {
-  printOnly = !printOnly;
-  document.getElementById('printToggle').classList.toggle('on-print', printOnly);
-
-  // NEWを見ているときにONにしたら、「すべて」のプリントを出す
-  if (printOnly && newOnly) {
-    newOnly = false;
-    activeCat = 'all';
-    dateSort = true;
-    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-    const allBtn = document.querySelector('.cat-row .cat-btn');
-    if (allBtn) allBtn.classList.add('active');
-  }
-  render();
-}
-
 function isNew(dateStr) {
   if (!dateStr) return false;
   const d = new Date(dateStr);
@@ -822,9 +800,8 @@ function render() {
   // allAppsのcatを変換
   allApps.forEach(a => { if (CAT_MAP[a.cat]) a.cat = CAT_MAP[a.cat]; });
 
-  // 共通の絞り込み条件（プリント・検索語）
+  // 共通の絞り込み条件（検索語）
   function matchesFilters(a) {
-    if (printOnly && !isPrint(a)) return false;
     if (q) {
       const hay = [a.title, a.desc, a.tags, a.tool].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
